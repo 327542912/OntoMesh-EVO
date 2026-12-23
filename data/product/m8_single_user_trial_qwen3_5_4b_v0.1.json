@@ -1,0 +1,45 @@
+{
+  "format": "ontomesh-m8-single-user-trial/1",
+  "status": "PASS",
+  "model_id": "qwen3_5_4b_q4km",
+  "registry_sha256": "4636cd0c34f9d898bb6ab168b033acbbc893ddc1063b7558f2c1d03790616a8c",
+  "host": "127.0.0.1",
+  "port": 39791,
+  "model_load_seconds": 11.61,
+  "chat_seconds": 48.86,
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "service": "ontomesh-local",
+      "model_ready": true
+    }
+  },
+  "chat": {
+    "status_code": 200,
+    "body": {
+      "answer": "结论：是的，热启动继续训练（+8000 步）可继续降低验证损失。\n\n依据记忆数据，从 v11 权重热启动并额外训练 8000 步（如 v12b 实验），验证损失从 v11 的 5.851 降至 5.8060，bits/char 从 5.851 降至 5.772，降幅达 1.35%。该策略被确认为当前阶段唯一有效的性能提升杠杆，但收益呈现递减趋势且尚未达到平台期。\n\n来源节点：\n- [id=kn_15dcb9d93f9a]\n- [id=kn_7ba7591d5923]\n- [id=kn_7637a4acc622]",
+      "decision": "ANSWERABLE",
+      "session_id": "sess_d1f2350346ad4bbdaa1f4660e517c34e",
+      "turn_persisted": true,
+      "model_id": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/models/qwen3.5-4b-gguf/Qwen3.5-4B-Q4_K_M.gguf",
+      "refusal_reason": ""
+    }
+  },
+  "unauthenticated_rejected": true,
+  "session_turns": [
+    {
+      "turn_id": "turn_45d578dacb494cfaac3f0143d9a14794",
+      "turn_index": 1,
+      "decision": "ANSWERABLE",
+      "model_id": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/models/qwen3.5-4b-gguf/Qwen3.5-4B-Q4_K_M.gguf",
+      "adapter_id": "llamacpp",
+      "user_text": "热启动继续训练（+8000 步）可继续降低验证损失"
+    }
+  ],
+  "research_db_sha256_before": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+  "research_db_sha256_after": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+  "research_db_unchanged": true,
+  "token_recorded": false,
+  "note": "本地单用户试运行；不是 M5-C 晋级，不改变 step32 NOT_PROMOTED 状态。"
+}

@@ -1,0 +1,48 @@
+{
+  "format": "ontomesh-production-model-registry/1",
+  "approved_models": {
+    "qwen3_0.6b_base": {
+      "status": "APPROVED",
+      "role": "BASE",
+      "display_name": "Qwen3-0.6B base (fixed production baseline, local single-user trial)",
+      "model_path": "data/models/Qwen3-0.6B",
+      "weights_path": "data/models/Qwen3-0.6B/model.safetensors",
+      "weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "approval": {
+        "approved_by": "user:qiu",
+        "approved_at": "2026-12-23T08:32:30Z",
+        "approval_record": "data/product/production_model_approval_v0.1.json",
+        "candidate_preflight_sha256": "1f500abc98384b54ecf45ccb92ec56cbb4548ecb7190158a0f9c5201e1870a14"
+      },
+      "default_production": false,
+      "rollback_baseline": true
+    },
+    "qwen3_5_4b_q4km": {
+      "model_path": "models/qwen3.5-4b-gguf",
+      "weights_path": "models/qwen3.5-4b-gguf/Qwen3.5-4B-Q4_K_M.gguf",
+      "weights_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "adapter_kind": "llamacpp",
+      "inference": {
+        "n_ctx": 2048,
+        "n_threads": 2,
+        "n_batch": 128,
+        "disable_thinking": true,
+        "max_new_tokens": 320,
+        "temperature": 0.3,
+        "warmup": true
+      },
+      "status": "APPROVED",
+      "role": "BASE",
+      "display_name": "Qwen3.5-4B Q4_K_M GGUF (default production baseline, local single-user trial)",
+      "default_production": true,
+      "rollback_baseline": false,
+      "approval": {
+        "approved_by": "user:qiu",
+        "approved_at": "2026-12-23T09:14:59Z",
+        "approval_record": "data/product/production_model_approval_qwen3_5_4b_v0.1.json",
+        "candidate_preflight_sha256": "d75c381bddc9b234ece12f823c1d3be83a72f8bf313a32b82cd051c6b0a71540"
+      }
+    }
+  },
+  "note": "已由 user:qiu 于 2026-12-23T09:14:59Z 明确批准 qwen3_5_4b_q4km 为默认本地单用户生产基线；qwen3_0.6b_base 保留为回滚基线；step32/LoRA 实验 adapter 不得登记。"
+}

@@ -1,0 +1,36 @@
+{
+  "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/product/ontomesh_product_v0.1.db",
+  "exists": true,
+  "ok": true,
+  "checks": {
+    "application_id": true,
+    "schema_version": true,
+    "required_tables": true,
+    "no_research_tables": true,
+    "meta_format": true,
+    "meta_isolated": true,
+    "no_production_model_auto_wired": true
+  },
+  "application_id": 1330466865,
+  "schema_version": 2,
+  "tables": [
+    "assistant_events",
+    "assistant_sessions",
+    "assistant_turns",
+    "personal_task_events",
+    "personal_tasks",
+    "product_meta"
+  ],
+  "missing_tables": [],
+  "forbidden_research_tables": [],
+  "meta": {
+    "format": "ontomesh-product-db/1",
+    "schema_version": "2",
+    "deployment_line": "M8",
+    "research_db_isolated": "1",
+    "production_model_selected": "0",
+    "created_at_utc": "2026-12-23T08:16:23Z"
+  },
+  "sha256": "c5875ec5ef017ea26c096cb16ee3333e753122c6bec90175fbc302984935ebd1",
+  "size": 102400
+}

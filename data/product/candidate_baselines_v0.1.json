@@ -1,0 +1,38 @@
+{
+  "format": "ontomesh-candidate-baselines/1",
+  "candidates": {
+    "qwen3_0.6b_base": {
+      "display_name": "Qwen3-0.6B base (candidate only)",
+      "model_path": "data/models/Qwen3-0.6B",
+      "weights_path": "data/models/Qwen3-0.6B/model.safetensors",
+      "weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "license_file": "data/models/Qwen3-0.6B/LICENSE",
+      "production_approved": false,
+      "promotion_state": "CANDIDATE_NOT_APPROVED",
+      "notes": "仅候选基线预检；不是 step32 LoRA；未由 user:qiu 完成部署验收，不得自动登记为生产模型。"
+    },
+    "qwen3_5_4b_q4km": {
+      "display_name": "Qwen3.5-4B Q4_K_M GGUF (candidate only)",
+      "adapter_kind": "llamacpp",
+      "model_path": "models/qwen3.5-4b-gguf",
+      "weights_path": "models/qwen3.5-4b-gguf/Qwen3.5-4B-Q4_K_M.gguf",
+      "weights_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "license": "Apache-2.0",
+      "license_file": "models/qwen3.5-4b-gguf/LICENSE",
+      "source": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+      "inference": {
+        "n_ctx": 2048,
+        "n_threads": 2,
+        "n_batch": 128,
+        "disable_thinking": true,
+        "max_new_tokens": 320,
+        "temperature": 0.3,
+        "warmup": true
+      },
+      "production_approved": false,
+      "promotion_state": "CANDIDATE_NOT_APPROVED",
+      "notes": "Q4_K_M 量化候选；仅在 2 核 / 3.9GB 内存机器上做预检与单用户试运行，不代表已生产批准。"
+    }
+  },
+  "note": "候选清单不授予生产准入；生产准入仍以 production_model_registry_v0.1.json 显式登记为准。"
+}

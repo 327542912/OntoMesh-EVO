@@ -1,0 +1,52 @@
+{
+  "version": "v0.1",
+  "generated_at": "2026-12-22",
+  "environment": {
+    "cpu_count": 2,
+    "torch": "2.15.0+cpu",
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35"
+  },
+  "notes": [
+    "合成随机 token 仅用于测工程吞吐与内存，不用于任何能力/学习结论。",
+    "单次 step 测量，非基准保证；受线程数、内存带宽、调度影响。",
+    "本轮不下载预训练权重、不训练真实模型。"
+  ],
+  "results": [
+    {
+      "config": "smoke_96k",
+      "params": 95936,
+      "batch_size": 2,
+      "seq_len": 64,
+      "step_seconds": 0.005,
+      "tokens_per_second": 23587.0,
+      "peak_rss_mb": 304.5,
+      "step": "forward+backward+AdamW(1 step)",
+      "purpose": "engineering_capacity_only",
+      "cognitive_learning_claim": "none"
+    },
+    {
+      "config": "small_588k_d128_l4",
+      "params": 587904,
+      "batch_size": 2,
+      "seq_len": 64,
+      "step_seconds": 0.013,
+      "tokens_per_second": 10072.1,
+      "peak_rss_mb": 315.0,
+      "step": "forward+backward+AdamW(1 step)",
+      "purpose": "engineering_capacity_only",
+      "cognitive_learning_claim": "none"
+    },
+    {
+      "config": "small_1p87m_d192_l6",
+      "params": 1869120,
+      "batch_size": 2,
+      "seq_len": 64,
+      "step_seconds": 0.025,
+      "tokens_per_second": 5223.4,
+      "peak_rss_mb": 340.4,
+      "step": "forward+backward+AdamW(1 step)",
+      "purpose": "engineering_capacity_only",
+      "cognitive_learning_claim": "none"
+    }
+  ]
+}

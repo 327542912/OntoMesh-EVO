@@ -1,0 +1,152 @@
+{
+  "format": "ontomesh-blind-rubric-key/1",
+  "seed": 7,
+  "base_raw_sha256": "778e84b20a22cdd540dcca8df9fc29ca3ea5c7ac126bf94f10010c9cdf3cea32",
+  "lora_raw_sha256": "05447c2916ac7b73b13d07a6ac45313542e459ba8bd45e67d5b2ba03d192474f",
+  "mapping": {
+    "zhp_001": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_002": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_003": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_004": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_005": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_006": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_007": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_008": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_009": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_010": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_011": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_012": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_013": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_014": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_015": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_016": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_017": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_018": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_019": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_020": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_021": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_022": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_023": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_024": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_025": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_026": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_027": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_028": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_029": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_030": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_031": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_032": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_033": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_034": {
+      "A": "base",
+      "B": "lora"
+    },
+    "zhp_035": {
+      "A": "lora",
+      "B": "base"
+    },
+    "zhp_036": {
+      "A": "base",
+      "B": "lora"
+    }
+  }
+}

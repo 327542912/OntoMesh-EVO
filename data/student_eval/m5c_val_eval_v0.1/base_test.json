@@ -1,0 +1,131 @@
+{
+  "format": "ontomesh-qwen-research-eval/1",
+  "dataset": {
+    "path": "data/ontomesh-research_v0.3.0.json",
+    "sha256": "adbd957d26f0e1296c8c14ced49e98852ec5c603e3d39920b1e1b8d970e73b90",
+    "id": "ds_b3d43cccd7da",
+    "version": "v0.3.0",
+    "manifest_hash": "def51e6b87a6f64137989e3c3e3d5abc7a2bbdbecc831a4d6a5cf0e846099dc7"
+  },
+  "adapter_id": "qwen-local:Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+  "adapter_metadata": {
+    "model_id": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+    "model_dir": "data/models/Qwen3-0.6B",
+    "adapter_dir": null,
+    "is_adapter": false,
+    "adapter_id": "qwen-local:Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+    "device": "cpu"
+  },
+  "decoding": {
+    "do_sample": false,
+    "enable_thinking": false,
+    "max_new_tokens": 48
+  },
+  "splits": {
+    "test": {
+      "metrics": {
+        "n": 9,
+        "exact_match": 0.0,
+        "non_empty_rate": 1.0,
+        "avg_output_chars": 35.11
+      },
+      "by_type": {
+        "concept_classify": {
+          "n": 2,
+          "exact_match": 0.0,
+          "avg_output_chars": 25.5
+        },
+        "fact_qa": {
+          "n": 2,
+          "exact_match": 0.0,
+          "avg_output_chars": 68.5
+        },
+        "multi_step": {
+          "n": 2,
+          "exact_match": 0.0,
+          "avg_output_chars": 58.0
+        },
+        "relation_id": {
+          "n": 3,
+          "exact_match": 0.0,
+          "avg_output_chars": 4.0
+        }
+      },
+      "items": [
+        {
+          "id": "ts_3e8ddef4b51005c7",
+          "sample_type": "relation_id",
+          "expected": "PART_OF",
+          "prediction": "IS_A",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_4ef46e7c9563edfe",
+          "sample_type": "concept_classify",
+          "expected": "三通道 OntoMesh 架构",
+          "prediction": "这个描述对应的概念是：**Transformer架构**。",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_a0c7104ccf51e900",
+          "sample_type": "fact_qa",
+          "expected": "v11 末层三通道表征余弦相似度：cos(象,数)=0.058、cos(象,理)=0.019、cos(数,理)=−0.042，三通道表征近正交。",
+          "prediction": "三通道表征近正交（v11 末层）是指通过三个通道（通常为v1、v2、v3）进行的近正交表征，用于分析材料的结构和性能。具体",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_a7445dccd565290a",
+          "sample_type": "fact_qa",
+          "expected": "v11 注意力跨度（3 层）：象 12.14/9.98/8.66 tokens，数 7.50/3.46/5.57，理 15.89/12.09/10.18；无需显式加窗即可自发分化。",
+          "prediction": "三通道注意力视野自发分化（v11 三层）是指在视觉处理过程中，大脑在处理信息时，能够同时处理三个不同的通道（如视觉、听觉、运动等），并自发地将信息从这些",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_b98b94afd14a3faa",
+          "sample_type": "multi_step",
+          "expected": "三通道 OntoMesh 架构",
+          "prediction": "从「三通道表征近正交（v11 末层）」到「模型架构」的两步路径经过的节点是：\n\n**OntoMesh 架构**。",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_d115f4caa0c14be5",
+          "sample_type": "multi_step",
+          "expected": "三通道 OntoMesh 架构",
+          "prediction": "从「三通道注意力视野自发分化（v11 三层）」到「模型架构」的两步路径经过的节点是：\n\n**OntoMesh 架构**。",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_deba42963fe30cd0",
+          "sample_type": "relation_id",
+          "expected": "RELATED_TO",
+          "prediction": "IS_A",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_ea4d8942df6c2692",
+          "sample_type": "concept_classify",
+          "expected": "模型架构",
+          "prediction": "该描述对应的概念是：**模型架构与变体**。",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_fb6cb48cf350d41f",
+          "sample_type": "relation_id",
+          "expected": "RELATED_TO",
+          "prediction": "IS_A",
+          "exact_match": false,
+          "non_empty": true
+        }
+      ]
+    }
+  },
+  "note": "Qwen3 SFT/LoRA 机械回归指标（val/test 各仅 1 个来源组）；不构成通用能力结论。"
+}

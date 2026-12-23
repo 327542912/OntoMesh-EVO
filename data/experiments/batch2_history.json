@@ -1,0 +1,218 @@
+[
+  {
+    "hypothesis_title": "训练损失降到约 3.3 就说明模型已学到语言",
+    "hypothesis_content": "当训练集 loss 降到 3.3 附近时，模型已进入语义区间、学到了语言规律，可以作为架构有效的证据。",
+    "hypothesis_confidence": 0.62,
+    "experiment_id": "v5",
+    "conclusion_title": "v5（5000 条样本）过拟合假象：val 6.56",
+    "conclusion_content": "v5（5000 条样本，D=64/NL=3 约 0.69M 参数）：早期只看训练 loss 3.31–3.33 并误判为「已进入语义区间」。补设验证集后 val 6.56，泛化缺口 +3.23，属灾难性过拟合（随机基线 log3004≈8.0，只差 1.4）。教训：无验证集的训练 loss 不能作数；此前基于它的判断全部作废。",
+    "conclusion_confidence": 0.92,
+    "relation": "CONTRADICTS",
+    "outcome": "REFUTED",
+    "config": {
+      "data_size": 5000,
+      "D": 64,
+      "NL": 3,
+      "params": 690000,
+      "eval": "早期无验证集，后补"
+    },
+    "metrics": {
+      "train_loss": 3.33,
+      "val_loss": 6.56,
+      "generalization_gap": 3.23,
+      "random_baseline_log3004": 8.0
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v5.log",
+        "excerpt": "val 6.56",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v5",
+      "overfit",
+      "failed"
+    ]
+  },
+  {
+    "hypothesis_title": "把小模型容量提到 2.34M（D=128/NL=4）能在小数据上降低损失",
+    "hypothesis_content": "在 5000 条训练样本的定条件下，把 D=64/NL=3（约 0.69M 参数）扩到 D=128/NL=4（2.34M 参数）应能降低损失。",
+    "hypothesis_confidence": 0.6,
+    "experiment_id": "v7",
+    "conclusion_title": "v7（D=128/NL=4，2.34M 参数）小数据下欠拟合，负收益",
+    "conclusion_content": "v7（D=128/NL=4，2.34M 参数，5000 条样本）：FINAL loss 4.8313，总耗时 942s；劣于同数据上 D=64/NL=3（0.69M）的 3.31。原因是 24 万字配 2.34M 参数比例仅约 1:10，严重欠拟合——加容量必须配套加数据，否则是负收益。注意 v7 的 loss 为训练 loss，不能作为泛化结论。",
+    "conclusion_confidence": 0.85,
+    "relation": "CONTRADICTS",
+    "outcome": "REFUTED",
+    "config": {
+      "data_size": 5000,
+      "D": 128,
+      "NL": 4,
+      "params": 2340000,
+      "train_seconds": 942
+    },
+    "metrics": {
+      "final_train_loss": 4.8313,
+      "params": 2340000,
+      "train_seconds": 942,
+      "data_param_ratio": "约 1:10"
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v7_D128.log",
+        "excerpt": "FINAL loss 4.8313 参数 2.34M",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v7",
+      "capacity",
+      "failed"
+    ]
+  },
+  {
+    "hypothesis_title": "字符级训练数据从 5 千条扩到约 10 万条能持续降低验证损失",
+    "hypothesis_content": "在 2 核 CPU、字符表 3004 的固定架构下，语料从 5 千条扩到约 10 万条，验证损失应持续下降而不是因容量瓶颈饱和。",
+    "hypothesis_confidence": 0.7,
+    "experiment_id": "v9",
+    "conclusion_title": "v9（约 10 万条字符级）val 4.64，加数据有效但未饱和",
+    "conclusion_content": "v9（101,690 条样本，字符表 3004）：train 4.54 / val 4.64，泛化缺口 +0.11。对照 A 组（5 千条 val 6.56）与 B 组（2.4 万条 val 4.98），验证损失随数据量单调下降但未饱和；绝对水平仍不足以产出有意义生成（val 需 <2.5）。当时生成样例仍以「第章」「你你你」为主。",
+    "conclusion_confidence": 0.88,
+    "relation": "SUPPORTS",
+    "outcome": "SUPPORTED",
+    "config": {
+      "data_size": 101690,
+      "vocab": 3004,
+      "D": 64,
+      "NL": 3
+    },
+    "metrics": {
+      "train_loss": 4.54,
+      "val_loss": 4.64,
+      "generalization_gap": 0.11
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v9.log",
+        "excerpt": "v9 val 4.64",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v9",
+      "data-scaling"
+    ]
+  },
+  {
+    "hypothesis_title": "预处理只保留汉字、删除数字不会损害语言建模",
+    "hypothesis_content": "把语料中的非汉字字符（含数字）全部删掉只留汉字，不会影响字符级语言模型的验证损失与生成质量。",
+    "hypothesis_confidence": 0.6,
+    "experiment_id": "v10",
+    "conclusion_title": "v10（修复数字 bug：数字→◎）val 4.4925 / bits 6.481",
+    "conclusion_content": "v10（修复预处理 bug：数字串统一替换为 ◎ 并保留为独立 token，101,974 条，字符表 4004）：FINAL train 4.6149 / val 4.4925，bits/char 6.481，耗时 1578s；训练后期 val 曾出现 nan（13000、14000 步），末步恢复。原预处理 re.sub 删除所有非汉字字符，数字占百科字符 12.1%，把「1998年」削成「年」、制造「第章」假模式（百科残留 6654 次）；修复后同步数下 val 改善（9000 步：v9 4.75 → v10 4.60）。",
+    "conclusion_confidence": 0.88,
+    "relation": "CONTRADICTS",
+    "outcome": "REFUTED",
+    "config": {
+      "data_size": 101974,
+      "vocab": 4004,
+      "fix": "digits->◎ token",
+      "steps": 15000
+    },
+    "metrics": {
+      "train_loss": 4.6149,
+      "val_loss": 4.4925,
+      "bits_per_char": 6.481,
+      "train_seconds": 1578,
+      "val_nan_steps": [
+        13000,
+        14000
+      ]
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v10.log",
+        "excerpt": "step 14999 train 4.6149 val 4.4925",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v10",
+      "preprocess-bug",
+      "correction"
+    ]
+  },
+  {
+    "hypothesis_title": "三通道相互协同而非冗余：去掉任一通道都会显著变差",
+    "hypothesis_content": "象/数/理三通道不是冗余备份：eval-time 去掉或只保留任一通道，验证损失都会显著高于全通道基线。",
+    "hypothesis_confidence": 0.7,
+    "experiment_id": "v11_diag",
+    "conclusion_title": "v11 前向干预：三通道协同而非冗余",
+    "conclusion_content": "v11 eval-time 干预（不重训，基线 val 5.8852 / bits 5.851）：去数通道 PE → 19.6681；关数注意力 → 15.2318；关象注意力 → 7.3320；关理注意力 → 6.5102；关全部注意力 → 19.9164；只留象/数/理 → 18.1021 / 8.3283 / 18.2077。最好的单通道 8.3283 也远差于全通道 5.8852，说明三通道协同而非冗余。注意：零化消融只证「依赖」、不证「独立功能」，功能分工需 retrained ablation。",
+    "conclusion_confidence": 0.88,
+    "relation": "SUPPORTS",
+    "outcome": "SUPPORTED",
+    "config": {
+      "method": "eval-time forward intervention, no retraining",
+      "baseline_val": 5.8852
+    },
+    "metrics": {
+      "no_num_pe_val": 19.6681,
+      "no_num_attn_val": 15.2318,
+      "no_img_attn_val": 7.332,
+      "no_li_attn_val": 6.5102,
+      "only_best_channel_val": 8.3283,
+      "all_attn_off_val": 19.9164
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v11_diag_fixed.log",
+        "excerpt": "interventions",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v11",
+      "diagnostics",
+      "intervention"
+    ]
+  },
+  {
+    "hypothesis_title": "去掉数通道位置编码后模型只会变得不确定（接近均匀分布）",
+    "hypothesis_content": "去掉数通道的位置编码后，模型应退化为「不知道」的状态，即验证损失接近均匀分布基线 ln(V)≈9.01 nats/tok。",
+    "hypothesis_confidence": 0.6,
+    "experiment_id": "v11_diag_pe",
+    "conclusion_title": "去数通道 PE 后不是「不确定」而是「自信地错」",
+    "conclusion_content": "去数通道位置编码后 v11 val 19.6681 nats/tok，远差于均匀分布基线 ln(8192)≈9.01：模型并非退化为「不知道」（那应≈9.01），而是自信地给出错误预测。说明位置编码与数通道注意力是整套架构的承重墙，不能简单解释为「去掉位置信息就不确定」。",
+    "conclusion_confidence": 0.85,
+    "relation": "CONTRADICTS",
+    "outcome": "REFUTED",
+    "config": {
+      "intervention": "remove PE on number channel",
+      "vocab": 8192
+    },
+    "metrics": {
+      "val_after_removal": 19.6681,
+      "uniform_baseline_ln8192": 9.01
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v11_diag_fixed.log",
+        "excerpt": "去 数通道 PE val 19.6681",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v11",
+      "diagnostics",
+      "causal-nuance"
+    ]
+  }
+]

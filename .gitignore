@@ -1,0 +1,41 @@
+# model weights / checkpoints (download separately)
+models/
+data/models/
+*.gguf
+*.safetensors
+*.pt
+*.bin
+*.ckpt
+
+# local databases and backups
+*.db
+*.db-wal
+*.db-shm
+data/backups/
+data/product/*.bak
+
+# large local experiment artifacts
+data/m41_runs/
+data/m45_lora_runs/
+data/m5c_qwen_lora_runs/
+data/param_learning_v0.1/
+data/param_learning_v0.2/
+data/param_learning_v0.3/
+data/param_learning_v0.4/
+data/param_learning_v0.5/
+data/param_learning_v0.6/
+data/l1_fact_binding_v0.1/
+data/cpu_pilot/continuity_v0.1/
+data/diagnostics_v0.7/
+data/student_eval/m5b_baseline_v0.1/
+data/student_eval/m5c_lora_eval_v0.1/
+data/ontomesh_evo.db
+
+# caches / secrets
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+*.pem
+*.key

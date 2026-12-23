@@ -1,0 +1,10 @@
+[project]
+name = "ontomesh-evo"
+version = "0.1.0"
+description = "OntoMesh EVO：自主认知型独立中文模型 + 个人 AI 助手系统（M0/M1 记忆底座）"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

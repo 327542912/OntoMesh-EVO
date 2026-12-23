@@ -1,0 +1,21 @@
+{
+  "format": "ontomesh-production-model-approval/1",
+  "model_id": "qwen3_5_4b_q4km",
+  "approved_by": "user:qiu",
+  "approved_at_utc": "2026-12-23T09:14:59Z",
+  "approval_statement": "用户明确回复“同意”，同意将 qwen3_5_4b_q4km 登记为本地单用户生产基线。",
+  "scope": "LOCAL_SINGLE_USER_TRIAL",
+  "weights_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "candidate_preflight_report": "data/product/candidate_preflight_qwen3_5_4b_v0.3.json",
+  "candidate_preflight_sha256": "d75c381bddc9b234ece12f823c1d3be83a72f8bf313a32b82cd051c6b0a71540",
+  "previous_production_baseline": "qwen3_0.6b_base",
+  "rollback_baseline": "qwen3_0.6b_base",
+  "not_included": [
+    "lora_49a14a099fc93e7a",
+    "step32"
+  ],
+  "limitations": [
+    "CPU 单用户首轮问答约 49 秒",
+    "未完成 36 题正式探针，不构成 M5-C 晋级"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "version": "v0.1",
+  "checks": [
+    {
+      "name": "evidence:Qwen3-0.6B",
+      "passed": true,
+      "detail": {
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "bad": [],
+        "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      }
+    },
+    {
+      "name": "evidence:Qwen2.5-0.5B-Instruct",
+      "passed": true,
+      "detail": {
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "bad": [],
+        "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+      }
+    },
+    {
+      "name": "transformers_version",
+      "passed": true,
+      "detail": {
+        "installed": "5.24.1",
+        "required_for_qwen3": ">=4.51.0"
+      }
+    },
+    {
+      "name": "tokenizer:qwen3_0_6b",
+      "passed": true,
+      "detail": {
+        "bad_files": [],
+        "auto_tokenizer_class": "Qwen2Tokenizer",
+        "chat_template_ok": true,
+        "eos_token": "<|im_end|>",
+        "eos_token_id": 151645,
+        "pad_token": "<|endoftext|>",
+        "roundtrip_ok": true,
+        "encoded_tokens": 16
+      }
+    },
+    {
+      "name": "tokenizer:qwen25_0_5b_instruct",
+      "passed": true,
+      "detail": {
+        "bad_files": [],
+        "auto_tokenizer_class": "Qwen2Tokenizer",
+        "chat_template_ok": true,
+        "eos_token": "<|im_end|>",
+        "eos_token_id": 151645,
+        "pad_token": "<|endoftext|>",
+        "roundtrip_ok": true,
+        "encoded_tokens": 16
+      }
+    },
+    {
+      "name": "no_weight_files",
+      "passed": true,
+      "detail": {
+        "found": []
+      }
+    },
+    {
+      "name": "resource_numbers_are_estimates",
+      "passed": true,
+      "detail": {
+        "note": "显存/内存/磁盘均为预算估算，非保证值；受序列长度/batch/优化器/精度影响"
+      }
+    },
+    {
+      "name": "baseline_evaluation_marked_not_run",
+      "passed": true,
+      "detail": {
+        "required_before_finetune_claim": true,
+        "status": "NOT_RUN_BLOCKED_GPU",
+        "target": "未微调的 Qwen/Qwen3-0.6B @ c1899de289a04d12100db370d81485cdf75e47ca（固定 commit）",
+        "rule": "必须先保存未微调基线的冻结评估（含题型/来源组宏平均/失败原因），之后 LoRA checkpoint 只能与同一评估口径对照；无基线不得宣称微调增益。",
+        "blocked_reason": "当前 2C/4GB/无 GPU，且 B2 不授权下载权重或推理"
+      }
+    },
+    {
+      "name": "no_training_authorization",
+      "passed": true,
+      "detail": {
+        "does_not_grant": [
+          "下载权重",
+          "启动 Teacher/Student 推理",
+          "启动训练",
+          "模型晋级",
+          "调用云 API"
+        ]
+      }
+    }
+  ],
+  "all_passed": true,
+  "selection_status_before": "DRAFT_FOR_REVIEW",
+  "training_authorized": false,
+  "baseline_evaluation": {
+    "required_before_finetune_claim": true,
+    "status": "NOT_RUN_BLOCKED_GPU",
+    "target": "未微调的 Qwen/Qwen3-0.6B @ c1899de289a04d12100db370d81485cdf75e47ca（固定 commit）",
+    "rule": "必须先保存未微调基线的冻结评估（含题型/来源组宏平均/失败原因），之后 LoRA checkpoint 只能与同一评估口径对照；无基线不得宣称微调增益。",
+    "blocked_reason": "当前 2C/4GB/无 GPU，且 B2 不授权下载权重或推理"
+  },
+  "tokenizer_snapshot_manifest": "data/student_eval/tokenizer_snapshots/manifest.json",
+  "weight_files_present": [],
+  "transformers_installed": "5.24.1"
+}

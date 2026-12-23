@@ -1,0 +1,69 @@
+{
+  "version": "v0.1",
+  "generated_at": "2026-12-22",
+  "dataset": {
+    "file": "ontomesh-research_v0.3.0.json",
+    "sha256": "adbd957d26f0e1296c8c14ced49e98852ec5c603e3d39920b1e1b8d970e73b90",
+    "splits": {
+      "train": 64,
+      "val": 8,
+      "test": 9
+    },
+    "note": "test 9 未参与本轮测量（仅最终评估使用）；本轮用 val8 做验证与生成。"
+  },
+  "config": {
+    "params": 149184,
+    "model_config": {
+      "vocab_size": 259,
+      "d_model": 64,
+      "n_layers": 2,
+      "n_heads": 4,
+      "ffn_dim": 128,
+      "max_seq_len": 1024,
+      "dropout": 0.0
+    },
+    "max_seq_len": 256,
+    "steps": 40,
+    "batch_size": 4,
+    "generation_max_new_tokens": 16,
+    "greedy": true
+  },
+  "phase_seconds": {
+    "data_prepare": 2.6057,
+    "train": 0.9037,
+    "validation_loss": 0.022,
+    "generation_eval": 0.4039,
+    "checkpoint_save": 0.0151,
+    "total_pipeline": 3.951
+  },
+  "phase_share_pct": {
+    "data_prepare": 65.95,
+    "train": 22.87,
+    "validation_loss": 0.56,
+    "generation_eval": 10.22,
+    "checkpoint_save": 0.38
+  },
+  "training": {
+    "steps": 40,
+    "batch_size": 4,
+    "total_input_tokens": 40800,
+    "total_supervised_tokens": 11127,
+    "train_tokens_per_second": 45148.3,
+    "effective_tokens_per_second_with_all_overhead": 10326.5
+  },
+  "validation": {
+    "loss_mean": 4.0809,
+    "generated_samples": 8,
+    "generated_bytes": 384,
+    "generation_bytes_per_second": 950.8
+  },
+  "checkpoint": {
+    "size_mb": 1.733,
+    "save_seconds": 0.0151
+  },
+  "peak_rss_mb": 376.4,
+  "limits": [
+    "只做 40 步短训练、val8；Tiny GPT 输出不作能力/质量结论。",
+    "真实数据长度与截断会改变每 batch 有效 token 数与吞吐；这里 max_len=256 下实测。"
+  ]
+}

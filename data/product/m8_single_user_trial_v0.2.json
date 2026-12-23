@@ -1,0 +1,45 @@
+{
+  "format": "ontomesh-m8-single-user-trial/1",
+  "status": "PASS",
+  "model_id": "qwen3_0.6b_base",
+  "registry_sha256": "3a4a01fca3dc527e29eeda36a9671d0e013d450ec0b85304b24bd5a5bb61783a",
+  "host": "127.0.0.1",
+  "port": 39663,
+  "model_load_seconds": 18.27,
+  "chat_seconds": 8.9,
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "service": "ontomesh-local",
+      "model_ready": true
+    }
+  },
+  "chat": {
+    "status_code": 200,
+    "body": {
+      "answer": "是的，根据提供的信息，热启动继续训练（+8000 步）确实可以继续降低验证损失。这一策略在实验中得到了验证，并且其效果是持续的，收益逐渐减少但未达到平台状态。",
+      "decision": "ANSWERABLE",
+      "session_id": "sess_4be5740be5ec4b5f87e5a4f77ce13069",
+      "turn_persisted": true,
+      "model_id": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/models/Qwen3-0.6B",
+      "refusal_reason": ""
+    }
+  },
+  "unauthenticated_rejected": true,
+  "session_turns": [
+    {
+      "turn_id": "turn_a529bcf4280b4fafab4d732f7f1701c7",
+      "turn_index": 1,
+      "decision": "ANSWERABLE",
+      "model_id": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/models/Qwen3-0.6B",
+      "adapter_id": "hf",
+      "user_text": "热启动继续训练（+8000 步）可继续降低验证损失"
+    }
+  ],
+  "research_db_sha256_before": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+  "research_db_sha256_after": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+  "research_db_unchanged": true,
+  "token_recorded": false,
+  "note": "本地单用户试运行；不是 M5-C 晋级，不改变 step32 NOT_PROMOTED 状态。"
+}

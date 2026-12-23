@@ -1,0 +1,309 @@
+{
+  "version": "v0.1",
+  "status": "FROZEN",
+  "audited_at": "2026-12-22",
+  "audit_method": "HuggingFace 官方 API (api/models/<repo>?blobs=true) 获取 revision/license/safetensors 参数与文件字节数；raw LICENSE/README.md/config.json/tokenizer_config.json/generation_config.json 原文快照与 sha256；另存档 base model LICENSE/README。未下载任何权重。",
+  "candidates": [
+    {
+      "id": "Qwen3-0.6B",
+      "slug": "qwen3_0_6b",
+      "repo": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "license": "apache-2.0",
+      "license_type": "Apache License 2.0",
+      "base_model": null,
+      "base_license": "N/A（官方发布，模型卡未列独立 base_model）",
+      "params": 751632384,
+      "params_note": "HuggingFace API safetensors.parameters 实测总参数（BF16）",
+      "weights_bytes": 1503300328,
+      "layers": 28,
+      "hidden": 1024,
+      "heads": 16,
+      "kv_heads": 8,
+      "vocab": 151936,
+      "max_pos": 40960,
+      "arch": "Qwen3ForCausalLM",
+      "tokenizer_class": "Qwen2Tokenizer",
+      "eos": "<|im_end|>",
+      "chat_template": true,
+      "thinking_toggle": true,
+      "license_file": "data/student_eval/licenses/qwen3_0_6b__LICENSE",
+      "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "readme_file": "data/student_eval/licenses/qwen3_0_6b__README.md",
+      "readme_sha256": "1ab64a26fcb3b461423b89a433a8c858f1bf8d4086f979cbb3ff878d47cf20e9",
+      "config_file": "data/student_eval/licenses/qwen3_0_6b__config.json",
+      "config_sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+      "tokenizer_config_file": "data/student_eval/licenses/qwen3_0_6b__tokenizer_config.json",
+      "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "weight_format": "safetensors, BF16, 单分片",
+      "weights_gb": 1.5,
+      "min_resources": {
+        "cpu_4gb_note": "仅可保存/审核元数据；不建议加载 BF16 权重做常规训练；是否可 CPU 量化推理未验证",
+        "lora_gpu_est": {
+          "min_vram_gb": 12,
+          "ram_gb": 16,
+          "disk_gb": 12,
+          "note": "估算，需在获得 GPU 后以真实训练峰值显存校准",
+          "estimate_only": true
+        },
+        "full_sft_gpu_est": {
+          "min_vram_gb": 24,
+          "ram_gb": 16,
+          "disk_gb": 20,
+          "note": "估算，含 AdamW 状态/梯度/激活；未实测，不得当成已验证门槛",
+          "estimate_only": true
+        }
+      }
+    },
+    {
+      "id": "Qwen2.5-0.5B-Instruct",
+      "slug": "qwen25_0_5b_instruct",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "license": "apache-2.0",
+      "license_type": "Apache License 2.0",
+      "base_model": "Qwen/Qwen2.5-0.5B",
+      "base_license": "apache-2.0（base repo HF API cardData.license，LICENSE 原文已存档）",
+      "params": 494032768,
+      "params_note": "HuggingFace API safetensors.parameters 实测总参数（BF16）",
+      "weights_bytes": 988097824,
+      "layers": 24,
+      "hidden": 896,
+      "heads": 14,
+      "kv_heads": 2,
+      "vocab": 151936,
+      "max_pos": 32768,
+      "arch": "Qwen2ForCausalLM",
+      "tokenizer_class": "Qwen2Tokenizer",
+      "eos": "<|im_end|>",
+      "chat_template": true,
+      "license_file": "data/student_eval/licenses/qwen25_0_5b_instruct__LICENSE",
+      "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "readme_file": "data/student_eval/licenses/qwen25_0_5b_instruct__README.md",
+      "readme_sha256": "b19c806a904db6dc878a0462e70b551f6b7ac78dfbb88c2eb966ca2b9109ae15",
+      "config_file": "data/student_eval/licenses/qwen25_0_5b_instruct__config.json",
+      "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "tokenizer_config_file": "data/student_eval/licenses/qwen25_0_5b_instruct__tokenizer_config.json",
+      "tokenizer_config_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "weight_format": "safetensors, BF16, 单分片",
+      "weights_gb": 0.99,
+      "min_resources": {
+        "cpu_4gb_note": "仅可保存/审核元数据；不建议加载 BF16 权重做常规训练；是否可 CPU 量化推理未验证",
+        "lora_gpu_est": {
+          "min_vram_gb": 12,
+          "ram_gb": 16,
+          "disk_gb": 12,
+          "note": "估算，需在获得 GPU 后以真实训练峰值显存校准",
+          "estimate_only": true
+        },
+        "full_sft_gpu_est": {
+          "min_vram_gb": 24,
+          "ram_gb": 16,
+          "disk_gb": 20,
+          "note": "估算，含 AdamW 状态/梯度/激活；未实测，不得当成已验证门槛",
+          "estimate_only": true
+        }
+      }
+    },
+    {
+      "id": "Qwen2.5-1.5B-Instruct",
+      "slug": "qwen25_1_5b_instruct",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "license": "apache-2.0",
+      "license_type": "Apache License 2.0",
+      "base_model": "Qwen/Qwen2.5-1.5B",
+      "base_license": "apache-2.0（base repo HF API cardData.license，LICENSE 原文已存档）",
+      "params": 1543714304,
+      "params_note": "HuggingFace API safetensors.parameters 实测总参数（BF16）",
+      "weights_bytes": 3087467144,
+      "layers": 28,
+      "hidden": 1536,
+      "heads": 12,
+      "kv_heads": 2,
+      "vocab": 151936,
+      "max_pos": 32768,
+      "arch": "Qwen2ForCausalLM",
+      "tokenizer_class": "Qwen2Tokenizer",
+      "eos": "<|im_end|>",
+      "chat_template": true,
+      "license_file": "data/student_eval/licenses/qwen25_1_5b_instruct__LICENSE",
+      "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "readme_file": "data/student_eval/licenses/qwen25_1_5b_instruct__README.md",
+      "readme_sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+      "config_file": "data/student_eval/licenses/qwen25_1_5b_instruct__config.json",
+      "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "tokenizer_config_file": "data/student_eval/licenses/qwen25_1_5b_instruct__tokenizer_config.json",
+      "tokenizer_config_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "weight_format": "safetensors, BF16, 单分片",
+      "weights_gb": 3.09,
+      "min_resources": {
+        "cpu_4gb_note": "仅可保存/审核元数据；不建议加载 BF16 权重做常规训练；是否可 CPU 量化推理未验证",
+        "lora_gpu_est": {
+          "min_vram_gb": 16,
+          "ram_gb": 16,
+          "disk_gb": 12,
+          "note": "估算，需在获得 GPU 后以真实训练峰值显存校准",
+          "estimate_only": true
+        },
+        "full_sft_gpu_est": {
+          "min_vram_gb": 24,
+          "ram_gb": 16,
+          "disk_gb": 20,
+          "note": "估算，含 AdamW 状态/梯度/激活；未实测，不得当成已验证门槛",
+          "estimate_only": true
+        }
+      }
+    },
+    {
+      "id": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "slug": "r1_distill_qwen_1_5b",
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+      "license": "mit",
+      "license_type": "MIT License",
+      "base_model": "Qwen/Qwen2.5-Math-1.5B",
+      "base_license": "apache-2.0（base repo HF API cardData.license，LICENSE 原文已存档）",
+      "params": 1777088000,
+      "params_note": "HuggingFace API safetensors.parameters 实测总参数（BF16）",
+      "weights_bytes": 3554214621,
+      "layers": 28,
+      "hidden": 1536,
+      "heads": 12,
+      "kv_heads": 2,
+      "vocab": 151936,
+      "max_pos": 131072,
+      "arch": "Qwen2ForCausalLM",
+      "tokenizer_class": "LlamaTokenizerFast",
+      "eos": "<｜end▁of▁sentence｜>",
+      "chat_template": true,
+      "license_file": "data/student_eval/licenses/r1_distill_qwen_1_5b__LICENSE",
+      "license_sha256": "1c8f573e830ca9b3ebfeb7ace1823146e22b66f99ee223840e7637c9e745e1c7",
+      "readme_file": "data/student_eval/licenses/r1_distill_qwen_1_5b__README.md",
+      "readme_sha256": "d26d26ddb518fee60c6c6bf7a708bd751b1619d93a4944f188143693d956c77f",
+      "config_file": "data/student_eval/licenses/r1_distill_qwen_1_5b__config.json",
+      "config_sha256": "37bd455e9679d2959536270fed49d25cc7c290a64f6e52abb97c71345a9cee41",
+      "tokenizer_config_file": "data/student_eval/licenses/r1_distill_qwen_1_5b__tokenizer_config.json",
+      "tokenizer_config_sha256": "8ac8c85fb242563c2260baec0909debd69d718af6a0b3d90e6cab62b4d341cd5",
+      "weight_format": "safetensors, BF16, 单分片",
+      "weights_gb": 3.55,
+      "min_resources": {
+        "cpu_4gb_note": "仅可保存/审核元数据；不建议加载 BF16 权重做常规训练；是否可 CPU 量化推理未验证",
+        "lora_gpu_est": {
+          "min_vram_gb": 16,
+          "ram_gb": 16,
+          "disk_gb": 12,
+          "note": "估算，需在获得 GPU 后以真实训练峰值显存校准",
+          "estimate_only": true
+        },
+        "full_sft_gpu_est": {
+          "min_vram_gb": 24,
+          "ram_gb": 16,
+          "disk_gb": 20,
+          "note": "估算，含 AdamW 状态/梯度/激活；未实测，不得当成已验证门槛",
+          "estimate_only": true
+        }
+      }
+    }
+  ],
+  "decision": {
+    "primary": {
+      "id": "Qwen3-0.6B",
+      "repo": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "license": "apache-2.0",
+      "reasons": [
+        "Apache-2.0 原文已核，无额外商用/再分发门槛",
+        "752M 参数、1.50GB BF16 权重，是候选中可覆盖“预训练中文底座 + 可落地小规模 SFT”的最小现实档",
+        "官方模型卡声明 100+ 语言与中文能力；建议用 enable_thinking=False 做非思考式结构化知识问答，降低冗长 CoT 干扰",
+        "Qwen2Tokenizer + Qwen3ForCausalLM，当前 transformers 5.24.1 支持该架构"
+      ]
+    },
+    "fallback": {
+      "id": "Qwen2.5-0.5B-Instruct",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "license": "apache-2.0",
+      "reasons": [
+        "494M/0.99GB 更小，若 GPU 显存或 CPU 侧仅做冒烟，可作为更低资源备选",
+        "四候选里最小，但与 Qwen3-0.6B 相比推理能力与新鲜度较弱"
+      ]
+    },
+    "excluded": [
+      {
+        "id": "Qwen2.5-1.5B-Instruct",
+        "reason": "许可清楚但 1.54B/3.09GB，起步阶段资源占用约 2 倍；保留为后续扩规模候选，不作为 B2 首选"
+      },
+      {
+        "id": "DeepSeek-R1-Distill-Qwen-1.5B",
+        "reason": "许可链 MIT+Apache 无硬伤，但 1.78B/3.55GB 且为数学推理蒸馏模型（base Qwen2.5-Math-1.5B），长 CoT 与本研究结构化事实/纠错问答不匹配；tokenizer_class=LlamaTokenizerFast 与 Qwen 系不同，增加加载面"
+      }
+    ]
+  },
+  "chinese_capability_eval_plan": {
+    "status": "方案已定，尚未执行（无 GPU/未下载权重）",
+    "held_out": "使用冻结 v0.3.0 的 test 9 题（仅 1 来源组，不能宣称跨组泛化）",
+    "tests": [
+      "中文指令遵循：30 条人工编写的概念解释/事实纠错题（与训练集来源组隔离，需另行冻结）",
+      "结构化知识：v0.3.0 全部题型 zero-shot 与 few-shot，记录 exact_match/来源组宏平均/拒答率",
+      "长上下文/稳定性：2048/4096 token 输入下重复率、语言混杂、截断率",
+      "非思考模式与思考模式对照（Qwen3 enable_thinking=False/True），记录输出 token 数与延迟"
+    ],
+    "scoring": "按题型、来源组宏平均、失败类型分列；不合成单一总分；exact_match 仅作机械回归，不替代人工盲评。"
+  },
+  "training_plan": {
+    "base_dataset": "ontomesh-research v0.3.0；export sha256 adbd957d26f0e1296c8c14ced49e98852ec5c603e3d39920b1e1b8d970e73b90；81 samples/15 source groups",
+    "usage": "仅用 train 64 做 SFT；val 8 只做 checkpoint 选择/早停；test 9 仅在最终一次评估使用；禁止把 val/test 混入训练或调参。",
+    "method_phase1": "LoRA（rank 16–32，target q/k/v/o/gate/up/down）优先，bf16；数据量仅 64 条，只验证管线与过拟合/遗忘现象，不宣称获得泛化知识；全参数 SFT 待 GPU 24GB 且数据扩容后再议。",
+    "format": "官方 chat_template；Qwen3 设 enable_thinking=False；prompt tokens 不计 loss，仅 assistant answer tokens 计 loss；max_length 先 1024（超长截断需登记）。",
+    "data_expansion": "不得伪造或合成无证据样本；后续新增真实实验/概念需走 load_research_corpus→build_dataset→audit，提升独立来源组数后再谈泛化。",
+    "traceability": "每次训练登记：base repo+revision+license sha256、dataset export sha256、split manifest hash、LoRA/全参配置、seed、checkpoint sha256、eval 结果与失败原因。"
+  },
+  "gpu_unblock_conditions": {
+    "student_lora": "单卡 NVIDIA GPU >=12GB VRAM（估算最低；16GB 更稳）、>=16GB RAM、>=12GB 可用磁盘；需运行 gpu_env_check 与显存实测后确认。",
+    "student_full_sft": "单卡 >=24GB VRAM、>=32GB RAM、>=20GB 磁盘（估算）。",
+    "teacher_benchmark": "仍按既有 ADR-004 要求 >=24GB VRAM 运行 DeepSeek-R1-Distill-Qwen-7B 等本地 MIT 权重；当前 BLOCKED_GPU 不变。",
+    "forbidden_now": "不下载权重、不调用云 API、不配置 DEEPSEEK_API_KEY、不启动 Teacher 推理、不把 smoke 结果称为蒸馏成功。"
+  },
+  "sources": [
+    "https://huggingface.co/api/models/Qwen/Qwen3-0.6B?blobs=true",
+    "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca",
+    "https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct?blobs=true",
+    "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct?blobs=true",
+    "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B?blobs=true",
+    "https://huggingface.co/api/models/Qwen/Qwen2.5-Math-1.5B"
+  ],
+  "accepted_by_user": "2026-12-22 有条件接受主选 Qwen3-0.6B、备选 Qwen2.5-0.5B-Instruct；仅接受选型，不构成下载/训练/晋级授权。",
+  "tokenizer_requirement": {
+    "loader": "transformers.AutoTokenizer.from_pretrained(local_snapshot_dir, revision pinned, local_files_only=True, trust_remote_code=False)",
+    "no_hardcoded_class": true,
+    "snapshot_dir": "data/student_eval/tokenizer_snapshots/",
+    "snapshot_manifest": "data/student_eval/tokenizer_snapshots/manifest.json",
+    "checks": [
+      "chat_template 可渲染",
+      "特殊 token id 为整数",
+      "中文/英文编码解码一致"
+    ],
+    "transformers_min_for_primary": "4.51.0"
+  },
+  "baseline_evaluation": {
+    "required_before_finetune_claim": true,
+    "status": "NOT_RUN_BLOCKED_GPU",
+    "target": "未微调的 Qwen/Qwen3-0.6B @ c1899de289a04d12100db370d81485cdf75e47ca（固定 commit）",
+    "rule": "必须先保存未微调基线的冻结评估（含题型/来源组宏平均/失败原因），之后 LoRA checkpoint 只能与同一评估口径对照；无基线不得宣称微调增益。",
+    "blocked_reason": "当前 2C/4GB/无 GPU，且 B2 不授权下载权重或推理"
+  },
+  "approval_boundary": {
+    "freezes": "仅冻结学生候选、revision、许可证证据与选型依据",
+    "does_not_grant": [
+      "下载权重",
+      "启动 Teacher/Student 推理",
+      "启动训练",
+      "模型晋级",
+      "调用云 API"
+    ],
+    "training_requires": "独立训练授权 + GPU 环境门禁通过 + 未微调基线评估已保存"
+  },
+  "frozen_at": "2026-12-22",
+  "preflight_report": "data/student_eval/student-preflight-v0.1.json"
+}

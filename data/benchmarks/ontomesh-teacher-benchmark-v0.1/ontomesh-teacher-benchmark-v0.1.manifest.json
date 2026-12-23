@@ -1,0 +1,75 @@
+{
+  "benchmark": "ontomesh-teacher-benchmark",
+  "version": "v0.1",
+  "protocol_version": "teacher_benchmark_freeze_v1",
+  "frozen_at": "2026-12-21T23:36:05Z",
+  "immutable": true,
+  "source_dataset": {
+    "name": "ontomesh-research",
+    "version": "v0.2.0",
+    "dataset_id": "ds_27e1c52bae5a",
+    "manifest_hash": "8f8843b62760b6ac97202eb0049c0216508d58b904850b69020d2641aec2fa74",
+    "split_used": "train",
+    "selection": "stratified_stable_hash_v1",
+    "quota": {
+      "relation_id": 5,
+      "fact_qa": 5,
+      "hypothesis_judge": 4,
+      "experiment_analysis": 6,
+      "correction": 4
+    },
+    "seed_policy": "sha256(benchmark|version|sample_id) 排序取前 quota 条"
+  },
+  "counts": {
+    "total": 24,
+    "by_type": {
+      "relation_id": 5,
+      "fact_qa": 5,
+      "hypothesis_judge": 4,
+      "experiment_analysis": 6,
+      "correction": 4
+    },
+    "source_groups": 13
+  },
+  "files": {
+    "questions": {
+      "name": "ontomesh-teacher-benchmark-v0.1.questions.json",
+      "sha256": "ca997f26b72476a9c8c1ec0eb0f8fb6515c81e6fc2dc7c072418aebe17e1bd07",
+      "contains_answers": false
+    },
+    "answer_key": {
+      "name": "ontomesh-teacher-benchmark-v0.1.answer_key.json",
+      "sha256": "107b24ddb0b8216f04ca039bb9e89db67ce072be15e9464a5097870a81c3dcfa",
+      "contains_answers": true,
+      "send_to_teacher": false
+    }
+  },
+  "item_ids": [
+    "tq_04379339651c",
+    "tq_1093d804a7a4",
+    "tq_115ecb2393a1",
+    "tq_156ce25f9634",
+    "tq_34e0a19a91e6",
+    "tq_0612bddb93ce",
+    "tq_12edc5f06b48",
+    "tq_426bffc1d91f",
+    "tq_6c9a8b407c20",
+    "tq_d782635cb363",
+    "tq_236b226eb19a",
+    "tq_4813c8e2cf35",
+    "tq_6254672c1c22",
+    "tq_62df37eef8d9",
+    "tq_01afb82411b7",
+    "tq_45a5221b365d",
+    "tq_5fd5e639a52d",
+    "tq_8f445f60c0bb",
+    "tq_8fdee6d7bf42",
+    "tq_98910e72ca37",
+    "tq_0fcfeda5af2c",
+    "tq_34b82f9d9009",
+    "tq_47c47777d0ec",
+    "tq_589374a8bc30"
+  ],
+  "answer_key_sha256": "cca8efc317e67ce5783b0038719a967d7465e6977e4f45a57cf706388eea0bd4",
+  "content_digest": "bfd7d557195e36fa6626feede98c6618d9e94a2ea203de4b853e9e28fa5fba7b"
+}

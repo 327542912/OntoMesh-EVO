@@ -1,0 +1,61 @@
+{
+  "format": "ontomesh-qwen-sft-fit/1",
+  "status": "COMPLETED_TRAIN_FIT_ONLY",
+  "model_id": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca+lora:lora_49a14a099fc93e7a",
+  "adapter_id": "qwen-local:Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca+lora:lora_49a14a099fc93e7a+lora:step_000032",
+  "sft_dir": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_sft_v0.1",
+  "sft_jsonl_sha256": "47f42ee486a4ff547f5a56f142c29efc8a43acd0ef93f9c5f9e2f16a90cad610",
+  "n_samples": 64,
+  "supervised_tokens": 5471,
+  "total_nll": 53824.575027,
+  "avg_nll_per_token": 9.83816,
+  "perplexity": 18735.2172,
+  "token_accuracy": 0.0409,
+  "correct_tokens": 224,
+  "per_sample_type": {
+    "concept_classify": {
+      "n_samples": 10,
+      "n_tokens": 83,
+      "avg_nll_per_token": 10.240819,
+      "token_accuracy": 0.0
+    },
+    "correction": {
+      "n_samples": 6,
+      "n_tokens": 1807,
+      "avg_nll_per_token": 9.69518,
+      "token_accuracy": 0.0421
+    },
+    "experiment_analysis": {
+      "n_samples": 10,
+      "n_tokens": 2634,
+      "avg_nll_per_token": 9.730541,
+      "token_accuracy": 0.0452
+    },
+    "fact_qa": {
+      "n_samples": 3,
+      "n_tokens": 309,
+      "avg_nll_per_token": 8.60679,
+      "token_accuracy": 0.0388
+    },
+    "hypothesis_judge": {
+      "n_samples": 9,
+      "n_tokens": 444,
+      "avg_nll_per_token": 8.967716,
+      "token_accuracy": 0.0293
+    },
+    "multi_step": {
+      "n_samples": 7,
+      "n_tokens": 96,
+      "avg_nll_per_token": 14.427956,
+      "token_accuracy": 0.0417
+    },
+    "relation_id": {
+      "n_samples": 19,
+      "n_tokens": 98,
+      "avg_nll_per_token": 18.356149,
+      "token_accuracy": 0.0
+    }
+  },
+  "elapsed_s": 35.98,
+  "note": "冻结 train64 上的 teacher-forced 拟合指标；仅说明训练记忆/拟合，不等于泛化或知识吸收，不自动晋级。"
+}

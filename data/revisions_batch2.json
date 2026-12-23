@@ -1,0 +1,18 @@
+[
+  {
+    "node_title": "三通道 OntoMesh 在同参数量下优于 vanilla Transformer",
+    "expected_type": "HYPOTHESIS",
+    "changes": {
+      "content": "把表征拆成象/数/理三通道独立注意力并融合，在相同数据、tokenizer、随机种子与步数下，参数量对齐时应比标准 vanilla Transformer 取得更低的 bits/char。（2026-12-21 修订：在 2 核 CPU / 约 1.36M 参数 / bits/char>5.5 的范围内已被 baseM、v14-A 反驳；原表述保留于修订历史，更大规模验证须按 GPU 契约重新预注册。）"
+    },
+    "reason": "被 baseM、v14-A 反驳后限定适用范围；原表述保留在修订历史中",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3 已证结论 B / §5 开放问题",
+        "license": "internal"
+      }
+    ]
+  }
+]

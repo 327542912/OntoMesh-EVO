@@ -1,0 +1,5 @@
+{
+  "format": "ontomesh-reviewer-public-keys/1",
+  "trusted_reviewers": {},
+  "note": "空模板：仅由独立控制器登记已核验的评审 Ed25519 公钥（key_id -> reviewer_id/status/public_key_pem）。本项目未伪造任何真实评审身份。"
+}

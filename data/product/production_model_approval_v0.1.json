@@ -1,0 +1,14 @@
+{
+  "format": "ontomesh-production-model-approval/1",
+  "model_id": "qwen3_0.6b_base",
+  "approved_by": "user:qiu",
+  "approved_at_utc": "2026-12-23T08:32:30Z",
+  "approval_statement": "用户明确回复“我同意了”，同意将 qwen3_0.6b_base 作为固定生产基线用于本地单用户试运行。",
+  "scope": "LOCAL_SINGLE_USER_TRIAL",
+  "candidate_preflight_report": "data/product/candidate_preflight_qwen3_base_v0.1.json",
+  "candidate_preflight_sha256": "1f500abc98384b54ecf45ccb92ec56cbb4548ecb7190158a0f9c5201e1870a14",
+  "not_included": [
+    "lora_49a14a099fc93e7a",
+    "step32"
+  ]
+}

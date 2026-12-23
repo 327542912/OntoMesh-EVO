@@ -1,0 +1,32 @@
+{
+  "format": "ontomesh-continual-cycle/1",
+  "base_model_id": "ckpt_2d723b662457df84",
+  "base_content_sha256": "sha256:f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "adapter_model_id": "lora_49a14a099fc93e7a",
+  "adapter_content_sha256": "sha256:e964e6a55cadde870a3af190115f9a2e382c9883ad04ff20a0ea973802ea6a98",
+  "cycle_config": {
+    "run_name": "qwen3_0.6b_lora_r8_a16_seed7_64steps",
+    "selected_step": 32,
+    "seed": 7,
+    "rank": 8,
+    "alpha": 16.0,
+    "steps": 64,
+    "batch_size": 1,
+    "lr": 0.0001,
+    "dtype": "bfloat16",
+    "purpose": "M6 首个 CPU 周期元数据（不宣称已完成知识内化）"
+  },
+  "parent": null,
+  "cycle_id": "cyc_0df5fc9435ab2529",
+  "identity_sha256": "sha256:0df5fc9435ab25291d64886f5f8929bd22942c59074eecab78717abdf30ff4e7",
+  "created_at": "2026-12-23T06:24:52Z",
+  "status": "TRAINED_EVAL_PENDING",
+  "lineage": {
+    "depth": 0,
+    "root_cycle_id": "cyc_0df5fc9435ab2529",
+    "parent_cycle_id": null
+  },
+  "auto_promotion": false,
+  "human_decision_required": true,
+  "note": "周期记录仅描述一个独立 Adapter；不自动晋级、不自动合并参数、不修改知识节点状态。"
+}

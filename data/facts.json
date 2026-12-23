@@ -1,0 +1,92 @@
+[
+  {
+    "node_type": "FACT",
+    "title": "三通道表征近正交（v11 末层）",
+    "content": "v11 末层三通道表征余弦相似度：cos(象,数)=0.058、cos(象,理)=0.019、cos(数,理)=−0.042，三通道表征近正交。",
+    "confidence": 0.9,
+    "tags": [
+      "v11",
+      "diagnostics"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v11_diag_fixed.log",
+        "excerpt": "cos values",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "FACT",
+    "title": "三通道注意力视野自发分化（v11 三层）",
+    "content": "v11 注意力跨度（3 层）：象 12.14/9.98/8.66 tokens，数 7.50/3.46/5.57，理 15.89/12.09/10.18；无需显式加窗即可自发分化。",
+    "confidence": 0.88,
+    "tags": [
+      "v11",
+      "diagnostics"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v11_diag_fixed.log",
+        "excerpt": "attention span",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "FACT",
+    "title": "去掉数通道位置编码会使 v11 崩溃",
+    "content": "eval-time 干预：去数通道 PE → 19.67 nats/tok（崩，均匀基线 ln8192≈9.01）；关数注意力 → 15.23；关象 → 7.33；关理 → 6.51；关全部注意力 → 19.92。说明模型依赖三通道，但零化消融只证依赖、不证独立功能。",
+    "confidence": 0.88,
+    "tags": [
+      "v11",
+      "intervention"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v11_diag_fixed.log",
+        "excerpt": "interventions",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "FACT",
+    "title": "参数对齐后 vanilla 反超三通道（封存判决）",
+    "content": "同数据/tokenizer/seed=7/15000 步下，baseM（1.3582M）bits/char 5.803 优于 v11（1.3569M）5.851，且 baseM 快约 25.6%。结论：「三通道同参数量下优于 vanilla」当前无证据支持、方向为负；三通道架构消融只允许在 GPU 阶段按契约重启。",
+    "confidence": 0.92,
+    "tags": [
+      "sealed",
+      "verdict"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3 三档结论",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "FACT",
+    "title": "跨词表模型比较只能使用 bits/char",
+    "content": "v10 字级（V=4004）与 v11 BPE（V=8192）的 val nats/tok 不可直接比较，唯一可比指标是 bits/char；v11 的 bpc 公式曾把 va/ln2/CPT 误写成乘 CPT，正确为除以 CPT（1.4511），真值 5.852。",
+    "confidence": 0.9,
+    "tags": [
+      "methodology",
+      "correction"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§4 自我纠错总账",
+        "license": "internal"
+      }
+    ]
+  }
+]

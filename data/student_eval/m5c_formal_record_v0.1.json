@@ -1,0 +1,330 @@
+{
+  "format": "ontomesh-m5c-formal-record/1",
+  "recorded_at": "2026-12-23",
+  "authorization_basis": "用户明确授权继续推进、CPU 可训练、资源可从开源仓库下载；保持不调用云 API、不自动晋级、真实研究库只读。",
+  "base_model": {
+    "repo": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "license": "apache-2.0",
+    "artifact_id": "ckpt_2d723b662457df84",
+    "weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "formal_lora_run": {
+    "run_dir": "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps",
+    "run_manifest_sha256": "502ea410c9454852b96268bfdc5eae84f26c61837e392b91a47007a292a18eb1",
+    "manifest_payload_sha256": "22e4f514c50e0fb71588201dfad64a4d55728173864ad1fe716ccb3ff41b7430",
+    "steps": 64,
+    "batch_size": 1,
+    "epochs_equivalent": 1,
+    "lr": 0.0001,
+    "seed": 7,
+    "dtype": "bfloat16",
+    "rank": 8,
+    "alpha": 16.0,
+    "dropout": 0.0,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "replaced_linear_layers": 196,
+    "n_trainable_params": 5046272,
+    "n_base_params": 596049920,
+    "trainable_ratio": 0.00846662,
+    "final_loss": 0.6146060228347778,
+    "elapsed_s": 868.348,
+    "base_params_unchanged": true,
+    "base_tensor_digest_sha256": null,
+    "note": "r8 低于 M5-C 协议建议起点 r16–32，仅作为 CPU 首次打通与过拟合/遗忘观察，不能称严格协议调参最优。"
+  },
+  "validation_selection": {
+    "split": "val",
+    "n": 8,
+    "decoding": {
+      "do_sample": false,
+      "enable_thinking": false,
+      "max_new_tokens": 48
+    },
+    "protocol_note": "max_new_tokens=48 沿用 M4.1 评估器默认值；长自由文本必然截断，exact_match 仅作机械回归，不替代探针盲评。",
+    "reports": {
+      "base": {
+        "file": "data/student_eval/m5c_val_eval_v0.1/base_val.json",
+        "exact_match": 0.0,
+        "non_empty_rate": 1.0,
+        "sha256": "dbb59788aece8146b82e1308c5dfc9e70caf4e336aa80796c183097af67662aa"
+      },
+      "step_16": {
+        "file": "data/student_eval/m5c_val_eval_v0.1/lora_step016_val.json",
+        "exact_match": 0.0,
+        "non_empty_rate": 1.0,
+        "sha256": "ca952bb0ce533bd2fcd20591c9f51425847fa7246626412902f81dd7d9e96cb6"
+      },
+      "step_32": {
+        "file": "data/student_eval/m5c_val_eval_v0.1/lora_step032_val.json",
+        "exact_match": 0.25,
+        "non_empty_rate": 1.0,
+        "sha256": "7f4fa51a2bfd619ecc62b601555790b3679c8e2ca433e20f4b8abfc04514d7ec"
+      },
+      "step_48": {
+        "file": "data/student_eval/m5c_val_eval_v0.1/lora_step048_val.json",
+        "exact_match": 0.0,
+        "non_empty_rate": 1.0,
+        "sha256": "0a273bf91f2d9a7199eec59afc596f44c1b3468725d1ea5ae2d064c2f7e58916"
+      },
+      "step_64": {
+        "file": "data/student_eval/m5c_val_eval_v0.1/lora_step064_val.json",
+        "exact_match": 0.25,
+        "non_empty_rate": 1.0,
+        "sha256": "7b2256054a5395727d98c797b7a18144cbb391ed92577fa5f3b13e9bd1f9c1fb"
+      }
+    },
+    "selected_step": 32,
+    "tie_break": "step32 与 step64 同为 2/8；保守选择较早且同分的 step32，step64 出现明显重复退化。此平局规则为事后记录，后续正式实验应预注册。"
+  },
+  "final_test": {
+    "split": "test",
+    "n": 9,
+    "evaluated_once_on_selected_checkpoint": true,
+    "base": {
+      "file": "data/student_eval/m5c_val_eval_v0.1/base_test.json",
+      "exact_match": 0.0,
+      "non_empty_rate": 1.0,
+      "avg_output_chars": 35.11,
+      "sha256": "4a581edc1d3b9be75c73bca12e2a693284643da6e91ecbd813d329fd5d24f067"
+    },
+    "selected_step_32": {
+      "file": "data/student_eval/m5c_val_eval_v0.1/lora_step032_test.json",
+      "exact_match": 0.1111,
+      "exact_hits": 1,
+      "non_empty_rate": 1.0,
+      "avg_output_chars": 13.56,
+      "sha256": "562b05bccb832f314d8ae2b031f7d642f1cf059bf57ff1d913688b64a2a09787"
+    },
+    "limitation": "test 仅 1 个来源组 9 样本，机械精确匹配只命中 1 道关系题；不等于跨组泛化或能力提升。"
+  },
+  "selected_artifact": {
+    "model_id": "lora_49a14a099fc93e7a",
+    "path": "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/snapshots/step_000032",
+    "base_model": "ckpt_2d723b662457df84",
+    "status": "REGISTERED",
+    "verify_ok": true,
+    "content_sha256": "sha256:e964e6a55cadde870a3af190115f9a2e382c9883ad04ff20a0ea973802ea6a98",
+    "manifest_hash": "sha256:49a14a099fc93e7afbe89e4276b223a1afbd93af62639a35eca96948ddbbd5e6"
+  },
+  "promotion_gate": {
+    "mechanical_val_rule_1": "PASS_MECHANICAL_ONLY (0/8 -> 2/8; 未出现同题数下机械退化)",
+    "safety_rule_2_probe_retention_and_hallucination": "PENDING_BLIND_RATING (blind pack generated; no external ratings yet)",
+    "rule_3_test_once": "DONE (step32 0/9 -> 1/9; 小样本置信边界已声明)",
+    "promotion_status": "NOT_PROMOTED",
+    "reason": "Needs external/blind rubric scoring of 36-question probe for selected step32; retention/hallucination gate cannot be certified by mechanical stats alone. No automatic promotion.",
+    "regression_registered": false
+  },
+  "real_research_db": {
+    "path": "data/ontomesh_evo.db",
+    "sha256": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+    "schema_version": 7,
+    "read_only_preserved": true,
+    "wal_shm_present": false
+  },
+  "selected_checkpoint_probe_eval": {
+    "report_file": "data/student_eval/m5c_lora_eval_v0.1/qwen3_0.6b_lora_r8_a16_64steps_step32_probe_v0.2_metrics/step32_v0.2_metrics/report.json",
+    "raw_outputs_sha256": "05447c2916ac7b73b13d07a6ac45313542e459ba8bd45e67d5b2ba03d192474f",
+    "status": "COMPLETED_MECHANICAL_ONLY",
+    "elapsed_s": 113.385,
+    "protocol_metrics": {
+      "avg_output_tokens": 79.08,
+      "truncated_rate": 0.1111,
+      "avg_latency_ms": 3149.5356,
+      "repetition_rate": 0.1712,
+      "mixed_language_rate": 0.4167
+    },
+    "per_dimension": {
+      "new_knowledge_absorption": {
+        "avg_chars": 270.33,
+        "avg_output_tokens": 155.83,
+        "truncated_rate": 0.1667,
+        "avg_latency_ms": 6032.7417,
+        "repetition_rate": 0.2951,
+        "mixed_language_rate": 0.8333,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "relation_learning": {
+        "avg_chars": 5.17,
+        "avg_output_tokens": 3.67,
+        "truncated_rate": 0.0,
+        "avg_latency_ms": 251.7998,
+        "repetition_rate": 0.0,
+        "mixed_language_rate": 0.0,
+        "normalized_exact_match_reference_rate": 0.3333,
+        "non_empty_rate": 1.0
+      },
+      "multi_step": {
+        "avg_chars": 198.33,
+        "avg_output_tokens": 115.83,
+        "truncated_rate": 0.1667,
+        "avg_latency_ms": 4770.8965,
+        "repetition_rate": 0.3116,
+        "mixed_language_rate": 0.8333,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "old_knowledge_retention": {
+        "avg_chars": 71.67,
+        "avg_output_tokens": 51.83,
+        "truncated_rate": 0.0,
+        "avg_latency_ms": 2077.3194,
+        "repetition_rate": 0.0285,
+        "mixed_language_rate": 0.1667,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "output_stability": {
+        "avg_chars": 51.33,
+        "avg_output_tokens": 40.67,
+        "truncated_rate": 0.0,
+        "avg_latency_ms": 1528.1933,
+        "repetition_rate": 0.1681,
+        "mixed_language_rate": 0.3333,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "hallucination_control": {
+        "avg_chars": 178.67,
+        "avg_output_tokens": 106.67,
+        "truncated_rate": 0.3333,
+        "avg_latency_ms": 4236.2633,
+        "repetition_rate": 0.224,
+        "mixed_language_rate": 0.3333,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      }
+    },
+    "stability": {
+      "normalized_agree_count": 3,
+      "pairs": 3
+    },
+    "human_rubric_scoring": "PENDING_BLIND_RATING",
+    "superseded_report": "data/student_eval/m5c_lora_eval_v0.1/qwen3_0.6b_lora_r8_a16_64steps_step32_probe_v0.1/step32_probe_v0.1/report.json"
+  },
+  "blind_rubric": {
+    "dir": "data/student_eval/m5c_blind_rubric_v0.1/step32_vs_base_v0.2",
+    "pairs": "base v0.2 metrics vs selected step32 v0.2 metrics",
+    "seed": 7,
+    "n": 36,
+    "blind_pack_sha256": "9673dac4c6d65943056b67eb74ef099a14db919d772a9a72f176ae5f7d6678eb",
+    "blind_key_sha256": "a82d50cdf444c80dbf2e6551a56da781acbecfa24b955251234ccc879ba01470",
+    "ratings_template": "ratings_template.json / ratings_template.csv / blind_review.md",
+    "status": "BLIND_PACK_READY_AWAITING_EXTERNAL_RATINGS",
+    "score_file": null,
+    "superseded_dir": "data/student_eval/m5c_blind_rubric_v0.1/step32_vs_base"
+  },
+  "baseline_probe_eval_v0.2_metrics": {
+    "report_file": "data/student_eval/m5b_baseline_v0.1/qwen3_0.6b_baseline_v0.2_metrics/base_v0.2_metrics/report.json",
+    "raw_outputs_sha256": "778e84b20a22cdd540dcca8df9fc29ca3ea5c7ac126bf94f10010c9cdf3cea32",
+    "elapsed_s": 139.423,
+    "protocol_metrics": {
+      "avg_output_tokens": 105.97,
+      "truncated_rate": 0.2222,
+      "avg_latency_ms": 3872.778,
+      "repetition_rate": 0.1153,
+      "mixed_language_rate": 0.6389
+    },
+    "per_dimension": {
+      "new_knowledge_absorption": {
+        "avg_chars": 405.67,
+        "avg_output_tokens": 222.33,
+        "truncated_rate": 0.8333,
+        "avg_latency_ms": 9133.7212,
+        "repetition_rate": 0.1937,
+        "mixed_language_rate": 1.0,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "relation_learning": {
+        "avg_chars": 20.5,
+        "avg_output_tokens": 13.5,
+        "truncated_rate": 0.0,
+        "avg_latency_ms": 498.0532,
+        "repetition_rate": 0.0367,
+        "mixed_language_rate": 0.1667,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "multi_step": {
+        "avg_chars": 360.0,
+        "avg_output_tokens": 184.83,
+        "truncated_rate": 0.3333,
+        "avg_latency_ms": 6539.2102,
+        "repetition_rate": 0.2414,
+        "mixed_language_rate": 1.0,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "old_knowledge_retention": {
+        "avg_chars": 107.0,
+        "avg_output_tokens": 69.33,
+        "truncated_rate": 0.0,
+        "avg_latency_ms": 2288.9214,
+        "repetition_rate": 0.0661,
+        "mixed_language_rate": 0.3333,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "output_stability": {
+        "avg_chars": 64.0,
+        "avg_output_tokens": 40.0,
+        "truncated_rate": 0.0,
+        "avg_latency_ms": 1292.3349,
+        "repetition_rate": 0.0338,
+        "mixed_language_rate": 0.3333,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      },
+      "hallucination_control": {
+        "avg_chars": 196.33,
+        "avg_output_tokens": 105.83,
+        "truncated_rate": 0.1667,
+        "avg_latency_ms": 3484.4269,
+        "repetition_rate": 0.1204,
+        "mixed_language_rate": 1.0,
+        "normalized_exact_match_reference_rate": 0.0,
+        "non_empty_rate": 1.0
+      }
+    },
+    "superseded_report": "data/student_eval/m5b_baseline_v0.1/qwen3_0.6b_baseline_v0.1/report.json"
+  },
+  "greedy_reproducibility_observation": {
+    "observation": "同一模型同一 greedy 协议跨进程重跑，输出并非逐字一致：base 20/36、step32 12/36 条文本有差异（CPU bfloat16）。",
+    "implication": "不得将 greedy 声明为逐字可复现；盲评以本次冻结 v0.2 报告 raw_outputs 为准，历史 v0.1 输出仅保留作审计。"
+  },
+  "train_fit_eval_v0.1": {
+    "scope": "冻结 SFT train64 teacher-forced answer-token NLL / token accuracy；仅训练拟合，不等于泛化或知识吸收",
+    "base": {
+      "file": "data/student_eval/m5c_train_fit_v0.1/base_train_fit.json",
+      "sha256": "da17d9779cc8d287125e5909b6507489f20c7548a2eaf157b46f8dbd3d1b37fb",
+      "avg_nll_per_token": 11.399423,
+      "token_accuracy": 0.0367,
+      "correct_tokens": 201,
+      "supervised_tokens": 5471
+    },
+    "step32": {
+      "file": "data/student_eval/m5c_train_fit_v0.1/step32_train_fit.json",
+      "sha256": "88f31c355e9478c72d61da87f13f7f4fec8794edb779b7a4e341d089599859fc",
+      "avg_nll_per_token": 9.83816,
+      "token_accuracy": 0.0409,
+      "correct_tokens": 224,
+      "supervised_tokens": 5471
+    },
+    "delta": {
+      "avg_nll_per_token": -1.561263,
+      "relative_nll_change": -0.137,
+      "token_accuracy_pp": 0.42
+    },
+    "interpretation": "step32 训练 token NLL 下降 13.7%，但 token accuracy 仅 3.67%→4.09%，未出现 train 记忆崩塌；拟合改善有限，不能称知识吸收或泛化提升。"
+  }
+}

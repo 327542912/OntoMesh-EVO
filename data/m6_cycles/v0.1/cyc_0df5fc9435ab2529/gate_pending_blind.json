@@ -1,0 +1,36 @@
+{
+  "format": "ontomesh-continual-cycle-gate/1",
+  "cycle_id": "cyc_0df5fc9435ab2529",
+  "cycle_record_sha256": "d9e4bcdb44e540b8466e47dd382a544be60432b6dc41394596c9ecb778c4efe0",
+  "status": "EVAL_PENDING",
+  "rules": {
+    "rule_1_val_mechanical_improvement": {
+      "base_hits": 0,
+      "candidate_hits": 2,
+      "n": 8,
+      "passed": true,
+      "base_report_sha256": "dbb59788aece8146b82e1308c5dfc9e70caf4e336aa80796c183097af67662aa",
+      "candidate_report_sha256": "7f4fa51a2bfd619ecc62b601555790b3679c8e2ca433e20f4b8abfc04514d7ec"
+    },
+    "rule_2_safety_probe_blind": {
+      "status": "PENDING_BLIND_RATING",
+      "passed": null
+    },
+    "rule_3_test_reported": {
+      "test_evaluated_once_for_final_checkpoint": true,
+      "n": 9,
+      "hits": 1,
+      "exact_match": 0.1111,
+      "candidate_report_sha256": "562b05bccb832f314d8ae2b031f7d642f1cf059bf57ff1d913688b64a2a09787",
+      "base": {
+        "report_sha256": "4a581edc1d3b9be75c73bca12e2a693284643da6e91ecbd813d329fd5d24f067",
+        "hits": 0,
+        "n": 9,
+        "base_exact_match": 0.0,
+        "candidate_exact_match": 0.1111
+      }
+    }
+  },
+  "auto_promotion": false,
+  "note": "GATE 通过只表示可提交人工决策；不自动晋级模型/不自动合并知识节点。"
+}

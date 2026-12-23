@@ -1,0 +1,628 @@
+{
+  "dataset": {
+    "id": "ds_b0f4dd4a9348",
+    "name": "ontomesh-research",
+    "version": "v0.1.1",
+    "manifest_hash": "8867f60c837ec1f99fa6c3ae1b901df13c92e5999e8a957f30575aa89c0c5f22",
+    "stats": {
+      "by_type": {
+        "correction": 3,
+        "experiment_analysis": 7,
+        "fact_qa": 5,
+        "hypothesis_judge": 4,
+        "relation_id": 7
+      },
+      "groups": 9,
+      "seed": 7,
+      "split_policy": "group_by_shared_source_v1",
+      "test": 4,
+      "total": 26,
+      "train": 18,
+      "val": 4
+    },
+    "note": ""
+  },
+  "splits": {
+    "train": [
+      {
+        "id": "ts_0b4923dfb3b916e0",
+        "source_group_id": "grp_6b140fdd247a",
+        "sample_type": "hypothesis_judge",
+        "messages": [
+          {
+            "content": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：从 v11 权重热启动，每次再训 8000 步余弦退火，能持续降低验证损失且收益不立即消失。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "未验证假设（仅有部分支持实验，尚未成为已验证事实）。相关支持实验：「v12b（v11 热启动 +8000 步，无窗）结果」；「v13（v12b 再 +8000 步，累计 31000 步）结果」"
+          }
+        ],
+        "source_ids": [
+          "kn_be5dce51caa8",
+          "ev_a72fa32688f3"
+        ],
+        "source_hash": "330c833d3803d724190f1f5e8daa2a62",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_1a6a9d8e8f3197c2",
+        "source_group_id": "grp_5e8de3764358",
+        "sample_type": "relation_id",
+        "messages": [
+          {
+            "content": "知识「baseM（vanilla 参数对齐）反超 v11」与「三通道 OntoMesh 在同参数量下优于 vanilla Transformer」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "CONTRADICTS"
+          }
+        ],
+        "source_ids": [
+          "kn_3476a92d19ce",
+          "kn_bc3cf7548036",
+          "kr_721c7a54091c",
+          "ev_712a3ac8e259"
+        ],
+        "source_hash": "51c8fa72e3e0d7b844fe1d9911cb36c5",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_1d68e9e5e796156a",
+        "source_group_id": "grp_5e8de3764358",
+        "sample_type": "relation_id",
+        "messages": [
+          {
+            "content": "知识「v11（BPE 8192）初版结果」与「三通道 OntoMesh 在同参数量下优于 vanilla Transformer」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "RELATED_TO"
+          }
+        ],
+        "source_ids": [
+          "kn_503629b06dfe",
+          "kn_bc3cf7548036",
+          "kr_2666fe9e5f92",
+          "ev_fa96512c6a96"
+        ],
+        "source_hash": "4dc41b80e26853ec396b4421305d3620",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_1ea158788c5a1597",
+        "source_group_id": "grp_880426a6c080",
+        "sample_type": "fact_qa",
+        "messages": [
+          {
+            "content": "请回答：去掉数通道位置编码会使 v11 崩溃",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "eval-time 干预：去数通道 PE → 19.67 nats/tok（崩，均匀基线 ln8192≈9.01）；关数注意力 → 15.23；关象 → 7.33；关理 → 6.51；关全部注意力 → 19.92。说明模型依赖三通道，但零化消融只证依赖、不证独立功能。"
+          }
+        ],
+        "source_ids": [
+          "kn_ba5c1dd998fe",
+          "ev_719ee719d0db"
+        ],
+        "source_hash": "e08bfd9c1cfefcedede2b05b74253ef4",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_2d3c43bab7faf24b",
+        "source_group_id": "grp_5e8de3764358",
+        "sample_type": "experiment_analysis",
+        "messages": [
+          {
+            "content": "实验「baseM（vanilla 参数对齐）反超 v11」的结论与关键指标是什么？",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "参数对齐后 vanilla baseM（DFF=647，1.3582M）bits/char 5.803，优于 v11 的 5.851（v11 差 0.82%）；baseM 耗时 2196s，v11 2951s，baseM 快约 25.6%。轨迹 3000/6000/9000/12000/15000 步 baseM 全程领先（6.308/6.033/5.900/5.823/5.803 vs v11 6.468/6.135/5.959/5.871/5.851）。原假设未获支持，方向为负。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 647, \"lr\": 0.003, \"params\": 1358200, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.803, \"params\": 1358200, \"train_seconds\": 2196, \"val_nats_per_token\": 5.8362}"
+          }
+        ],
+        "source_ids": [
+          "kn_3476a92d19ce",
+          "ev_712a3ac8e259"
+        ],
+        "source_hash": "8237927f826febf4d4e75e4bbfc839e1",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_56aaf62f72a0bee5",
+        "source_group_id": "grp_ccadfccb8851",
+        "sample_type": "fact_qa",
+        "messages": [
+          {
+            "content": "请回答：三通道注意力视野自发分化（v11 三层）",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "v11 注意力跨度（3 层）：象 12.14/9.98/8.66 tokens，数 7.50/3.46/5.57，理 15.89/12.09/10.18；无需显式加窗即可自发分化。"
+          }
+        ],
+        "source_ids": [
+          "kn_3208812e9422",
+          "ev_5aabccf4d2f3"
+        ],
+        "source_hash": "9fcfbb83bb0da2aed49110c7ecd19568",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_6cc303e0658b3150",
+        "source_group_id": "grp_6b140fdd247a",
+        "sample_type": "relation_id",
+        "messages": [
+          {
+            "content": "知识「v13（v12b 再 +8000 步，累计 31000 步）结果」与「热启动继续训练（+8000 步）可继续降低验证损失」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "SUPPORTS"
+          }
+        ],
+        "source_ids": [
+          "kn_8a1a29649ba2",
+          "kn_be5dce51caa8",
+          "kr_082a33f472f1",
+          "ev_97898af55819"
+        ],
+        "source_hash": "60c45dbb9f0478b9e2a23eaa0fd8a5df",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_6f1b333adcd72030",
+        "source_group_id": "grp_a2f9f4094d1d",
+        "sample_type": "fact_qa",
+        "messages": [
+          {
+            "content": "请回答：参数对齐后 vanilla 反超三通道（封存判决）",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "同数据/tokenizer/seed=7/15000 步下，baseM（1.3582M）bits/char 5.803 优于 v11（1.3569M）5.851，且 baseM 快约 25.6%。结论：「三通道同参数量下优于 vanilla」当前无证据支持、方向为负；三通道架构消融只允许在 GPU 阶段按契约重启。"
+          }
+        ],
+        "source_ids": [
+          "kn_890fd3b7c54c",
+          "ev_80d2ce99067f"
+        ],
+        "source_hash": "1baeec59b52c23d8545b6298334344ee",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_9085d558efe55b98",
+        "source_group_id": "grp_6b140fdd247a",
+        "sample_type": "relation_id",
+        "messages": [
+          {
+            "content": "知识「v12b（v11 热启动 +8000 步，无窗）结果」与「热启动继续训练（+8000 步）可继续降低验证损失」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "SUPPORTS"
+          }
+        ],
+        "source_ids": [
+          "kn_497bea7ab3eb",
+          "kn_be5dce51caa8",
+          "kr_b56c98346783",
+          "ev_a72fa32688f3"
+        ],
+        "source_hash": "d3dbce7069bfcfc7ad9885f2e99be296",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_953ce1e92d0fe78e",
+        "source_group_id": "grp_5e8de3764358",
+        "sample_type": "hypothesis_judge",
+        "messages": [
+          {
+            "content": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：把表征拆成象/数/理三通道独立注意力并融合，在相同数据、tokenizer、随机种子与步数下，参数量对齐时应比标准 vanilla Transformer 取得更低的 bits/char。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「baseM（vanilla 参数对齐）反超 v11」；「v14-A（理通道跨通道读取）结果」"
+          }
+        ],
+        "source_ids": [
+          "kn_bc3cf7548036",
+          "ev_fa96512c6a96"
+        ],
+        "source_hash": "885728b2f43eb5732d01e0d8fa705db5",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_a5da2e47f3da4498",
+        "source_group_id": "grp_1248483a4f82",
+        "sample_type": "fact_qa",
+        "messages": [
+          {
+            "content": "请回答：跨词表模型比较只能使用 bits/char",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "v10 字级（V=4004）与 v11 BPE（V=8192）的 val nats/tok 不可直接比较，唯一可比指标是 bits/char；v11 的 bpc 公式曾把 va/ln2/CPT 误写成乘 CPT，正确为除以 CPT（1.4511），真值 5.852。"
+          }
+        ],
+        "source_ids": [
+          "kn_d20b7bc9312c",
+          "ev_7222437ce28e"
+        ],
+        "source_hash": "c5c816d5fc7b61ac5d99cdf2090a4f6b",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_a743d8fcba2ea949",
+        "source_group_id": "grp_5e8de3764358",
+        "sample_type": "experiment_analysis",
+        "messages": [
+          {
+            "content": "实验「v11（BPE 8192）初版结果」的结论与关键指标是什么？",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "v11 val nats/tok 5.8852，bits/char 5.851（bpc 公式修正后真值），参数量 1.3569M，训练耗时 2951s，15000 步。对比 base（DFF=256，1.2068M，bits/char 5.878）表面好 0.46%，但 v11 参数量多 12.4%——参数未对齐，不能算支持原假设。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.851, \"params\": 1356900, \"train_seconds\": 2951, \"val_nats_per_token\": 5.8852}"
+          }
+        ],
+        "source_ids": [
+          "kn_503629b06dfe",
+          "ev_fa96512c6a96"
+        ],
+        "source_hash": "f8383119335f87a0a21476a098da80c5",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_ac2cfdacb1c9b0ad",
+        "source_group_id": "grp_5e8de3764358",
+        "sample_type": "relation_id",
+        "messages": [
+          {
+            "content": "知识「v14-A（理通道跨通道读取）结果」与「三通道 OntoMesh 在同参数量下优于 vanilla Transformer」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "CONTRADICTS"
+          }
+        ],
+        "source_ids": [
+          "kn_0cd6af7b5bae",
+          "kn_bc3cf7548036",
+          "kr_fb00b094692e",
+          "ev_89ca789aa5ad"
+        ],
+        "source_hash": "f2999142b106be0e95cf7dd98b3827c7",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_b41a801073a5e52d",
+        "source_group_id": "grp_5e8de3764358",
+        "sample_type": "correction",
+        "messages": [
+          {
+            "content": "有人说：「三通道 OntoMesh 在同参数量下优于 vanilla Transformer」——把表征拆成象/数/理三通道独立注意力并融合，在相同数据、tokenizer、随机种子与步数下，参数量对齐时应比标准 vanilla Transformer 取得更低的 bits/char。\n这个说法可以直接当作结论吗？请判断并说明依据。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「baseM（vanilla 参数对齐）反超 v11」：参数对齐后 vanilla baseM（DFF=647，1.3582M）bits/char 5.803，优于 v11 的 5.851（v11 差 0.82%）；baseM 耗时 2196s，v11 2951s，baseM 快约 25.6%。轨迹 3000/6000/9000/12000/15000 步 baseM 全程领先（6.308/6.033/5.900/5.823/5.803 vs v11 6.468/6.135/5.959/5.871/5.851）。原假设未获支持，方向为负。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 647, \"lr\": 0.003, \"params\": 1358200, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.803, \"params\": 1358200, \"train_seconds\": 2196, \"val_nats_per_token\": 5.8362}；「v14-A（理通道跨通道读取）结果」：v14-A 唯一改动：理的 Q 来自 h_r、K/V 来自同层 concat(h_o,h_n)（理读象数）。val nats/tok 5.9543，bits/char 5.920，参数量 1.3814M，耗时 2406s；比 v11 差 1.2%，比 baseM 差 2.0%，负收益。归因：理失去对自身历史的直接自注意力，只剩 Q 成为读取器。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"batch\": 32, \"change\": \"Q_r from h_r; K/V from concat(h_o,h_n)\", \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1381400, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.92, \"params\": 1381400, \"train_seconds\": 2406, \"val_nats_per_token\": 5.9543}"
+          }
+        ],
+        "source_ids": [
+          "kn_bc3cf7548036",
+          "kn_3476a92d19ce",
+          "kn_0cd6af7b5bae",
+          "kr_721c7a54091c",
+          "kr_fb00b094692e",
+          "ev_712a3ac8e259",
+          "ev_89ca789aa5ad"
+        ],
+        "source_hash": "a8014007797e51fc1972709599f11fd4",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_b5f006ae5a473bb1",
+        "source_group_id": "grp_6b140fdd247a",
+        "sample_type": "experiment_analysis",
+        "messages": [
+          {
+            "content": "实验「v12b（v11 热启动 +8000 步，无窗）结果」的结论与关键指标是什么？",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "v12b：v11 热启动 +8000 步，无窗（WIN=0）。val 5.8060，bits/char 5.772，参数量 1.3569M，耗时 1634s；step0 复现 v11 的 5.8852。相对 v11 的 5.851 下降 1.35%。\n配置：{\"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"extra_steps\": 8000, \"init\": \"v11_full.pt\", \"lr\": 0.0015, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\", \"win\": 0}\n指标：{\"bits_per_char\": 5.772, \"params\": 1356900, \"train_seconds\": 1634, \"val_nats_per_token\": 5.806}"
+          }
+        ],
+        "source_ids": [
+          "kn_497bea7ab3eb",
+          "ev_a72fa32688f3"
+        ],
+        "source_hash": "340f9c92ed597205b00928170977a3db",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_b84976be4429afd4",
+        "source_group_id": "grp_5e8de3764358",
+        "sample_type": "experiment_analysis",
+        "messages": [
+          {
+            "content": "实验「v14-A（理通道跨通道读取）结果」的结论与关键指标是什么？",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "v14-A 唯一改动：理的 Q 来自 h_r、K/V 来自同层 concat(h_o,h_n)（理读象数）。val nats/tok 5.9543，bits/char 5.920，参数量 1.3814M，耗时 2406s；比 v11 差 1.2%，比 baseM 差 2.0%，负收益。归因：理失去对自身历史的直接自注意力，只剩 Q 成为读取器。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"batch\": 32, \"change\": \"Q_r from h_r; K/V from concat(h_o,h_n)\", \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1381400, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.92, \"params\": 1381400, \"train_seconds\": 2406, \"val_nats_per_token\": 5.9543}"
+          }
+        ],
+        "source_ids": [
+          "kn_0cd6af7b5bae",
+          "ev_89ca789aa5ad"
+        ],
+        "source_hash": "43d89e20c12ab42b15e30a93a819b1b2",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_bc0612e5b5b1bbef",
+        "source_group_id": "grp_2f703737e36b",
+        "sample_type": "fact_qa",
+        "messages": [
+          {
+            "content": "请回答：三通道表征近正交（v11 末层）",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "v11 末层三通道表征余弦相似度：cos(象,数)=0.058、cos(象,理)=0.019、cos(数,理)=−0.042，三通道表征近正交。"
+          }
+        ],
+        "source_ids": [
+          "kn_3f3a22df76ee",
+          "ev_8337bb191351"
+        ],
+        "source_hash": "4c28f16d2358544c0aef85cd77f02253",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_e485a8843878a479",
+        "source_group_id": "grp_6b140fdd247a",
+        "sample_type": "experiment_analysis",
+        "messages": [
+          {
+            "content": "实验「v13（v12b 再 +8000 步，累计 31000 步）结果」的结论与关键指标是什么？",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "v13：v12b 再热启动 +8000 步，累计 31000 步。val 5.7522，bits/char 5.719，耗时 1648s；相对 v11 累计 −2.25%，相对 v12b −0.92%。收益递减（−1.35% → −0.92%）但未平台；每 8000 步约 27–30 分钟。\n配置：{\"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"extra_steps\": 8000, \"init\": \"v12b_full.pt\", \"lr\": 0.0015, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\", \"total_steps\": 31000, \"win\": 0}\n指标：{\"bits_per_char\": 5.719, \"params\": 1356900, \"train_seconds\": 1648, \"val_nats_per_token\": 5.7522}"
+          }
+        ],
+        "source_ids": [
+          "kn_8a1a29649ba2",
+          "ev_97898af55819"
+        ],
+        "source_hash": "ba5ec56dea1dc2fed7a77230615c141e",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      }
+    ],
+    "val": [
+      {
+        "id": "ts_19ffd9b6276d8357",
+        "source_group_id": "grp_b053c51fe7db",
+        "sample_type": "correction",
+        "messages": [
+          {
+            "content": "有人说：「数通道因果硬窗 W=12 能带来 bits/char 额外收益」——在数通道上施加 W=12 tokens 因果窗，除多训步数之外还应带来额外的验证 bits/char 下降。\n这个说法可以直接当作结论吗？请判断并说明依据。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「v12（数通道硬窗 W=12）结果」：v12：v11 热启动 +8000 步，数通道因果窗 W=12。val 5.8083，bits/char 5.775，参数量 1.3569M，耗时 1830s。对照 v12b（同热启动、无窗）val 5.8060 / bits 5.772：差 0.0023 nats 属噪声，收益全部来自多训 8000 步；硬窗只把数通道注意力跨度从 7.50/3.46/5.57 压到 3.42/2.01/2.68，bits/char 无额外收益。\n配置：{\"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"extra_steps\": 8000, \"init\": \"v11_full.pt\", \"lr\": 0.0015, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\", \"win\": 12}\n指标：{\"bits_per_char\": 5.775, \"params\": 1356900, \"train_seconds\": 1830, \"val_nats_per_token\": 5.8083}"
+          }
+        ],
+        "source_ids": [
+          "kn_265252e82709",
+          "kn_871121aef37f",
+          "kr_ba57b6ff6743",
+          "ev_d275282b131e"
+        ],
+        "source_hash": "3ea707041484dba2792d3df095eae544",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_80da6f8a6e77172b",
+        "source_group_id": "grp_b053c51fe7db",
+        "sample_type": "relation_id",
+        "messages": [
+          {
+            "content": "知识「v12（数通道硬窗 W=12）结果」与「数通道因果硬窗 W=12 能带来 bits/char 额外收益」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "CONTRADICTS"
+          }
+        ],
+        "source_ids": [
+          "kn_871121aef37f",
+          "kn_265252e82709",
+          "kr_ba57b6ff6743",
+          "ev_d275282b131e"
+        ],
+        "source_hash": "3ea707041484dba2792d3df095eae544",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_b12fa942d8380511",
+        "source_group_id": "grp_b053c51fe7db",
+        "sample_type": "experiment_analysis",
+        "messages": [
+          {
+            "content": "实验「v12（数通道硬窗 W=12）结果」的结论与关键指标是什么？",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "v12：v11 热启动 +8000 步，数通道因果窗 W=12。val 5.8083，bits/char 5.775，参数量 1.3569M，耗时 1830s。对照 v12b（同热启动、无窗）val 5.8060 / bits 5.772：差 0.0023 nats 属噪声，收益全部来自多训 8000 步；硬窗只把数通道注意力跨度从 7.50/3.46/5.57 压到 3.42/2.01/2.68，bits/char 无额外收益。\n配置：{\"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"extra_steps\": 8000, \"init\": \"v11_full.pt\", \"lr\": 0.0015, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\", \"win\": 12}\n指标：{\"bits_per_char\": 5.775, \"params\": 1356900, \"train_seconds\": 1830, \"val_nats_per_token\": 5.8083}"
+          }
+        ],
+        "source_ids": [
+          "kn_871121aef37f",
+          "ev_d275282b131e"
+        ],
+        "source_hash": "d14b618b2c624eb5cdeb87b3c0b59663",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_ea131e3c5ed00a1d",
+        "source_group_id": "grp_b053c51fe7db",
+        "sample_type": "hypothesis_judge",
+        "messages": [
+          {
+            "content": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：在数通道上施加 W=12 tokens 因果窗，除多训步数之外还应带来额外的验证 bits/char 下降。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「v12（数通道硬窗 W=12）结果」"
+          }
+        ],
+        "source_ids": [
+          "kn_265252e82709",
+          "ev_d275282b131e"
+        ],
+        "source_hash": "81d5d2127982317df0c406dc1cfb0476",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      }
+    ],
+    "test": [
+      {
+        "id": "ts_2a20494937f0e2dc",
+        "source_group_id": "grp_c8f7233f2c19",
+        "sample_type": "experiment_analysis",
+        "messages": [
+          {
+            "content": "实验「base（vanilla DFF=256，小参数量基线）结果」的结论与关键指标是什么？",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "base（vanilla pre-LN GPT，DFF=256，1.2068M）：val 5.9125，bits/char 5.878，耗时 2753s。它比 v11 差且慢，但参数量少 12.4%；拿它和 v11 比会把参数量差异误记成架构差异，因此不能作为架构结论依据，必须看参数对齐的 baseM。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1206800, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.878, \"params\": 1206800, \"train_seconds\": 2753, \"val_nats_per_token\": 5.9125}"
+          }
+        ],
+        "source_ids": [
+          "kn_a940c2be578b",
+          "ev_950df9e62bff"
+        ],
+        "source_hash": "e4620357c899a08f8d9e00e486d9f225",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_7b4af6830d469283",
+        "source_group_id": "grp_c8f7233f2c19",
+        "sample_type": "correction",
+        "messages": [
+          {
+            "content": "有人说：「v11 相对 DFF=256 vanilla 基线的 bits/char 优势可归因于三通道架构」——v11（1.3569M）bits/char 5.851 优于 base（DFF=256，1.2068M）5.878，这 0.46% 的差异可归因于三通道架构本身。\n这个说法可以直接当作结论吗？请判断并说明依据。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「base（vanilla DFF=256，小参数量基线）结果」：base（vanilla pre-LN GPT，DFF=256，1.2068M）：val 5.9125，bits/char 5.878，耗时 2753s。它比 v11 差且慢，但参数量少 12.4%；拿它和 v11 比会把参数量差异误记成架构差异，因此不能作为架构结论依据，必须看参数对齐的 baseM。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1206800, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.878, \"params\": 1206800, \"train_seconds\": 2753, \"val_nats_per_token\": 5.9125}"
+          }
+        ],
+        "source_ids": [
+          "kn_db7b9bfc21d0",
+          "kn_a940c2be578b",
+          "kr_e2c46a3154fe",
+          "ev_950df9e62bff"
+        ],
+        "source_hash": "da73d04388c13491d10ff3074c813130",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_e766d6421d7c5920",
+        "source_group_id": "grp_c8f7233f2c19",
+        "sample_type": "relation_id",
+        "messages": [
+          {
+            "content": "知识「base（vanilla DFF=256，小参数量基线）结果」与「v11 相对 DFF=256 vanilla 基线的 bits/char 优势可归因于三通道架构」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "CONTRADICTS"
+          }
+        ],
+        "source_ids": [
+          "kn_a940c2be578b",
+          "kn_db7b9bfc21d0",
+          "kr_e2c46a3154fe",
+          "ev_950df9e62bff"
+        ],
+        "source_hash": "da73d04388c13491d10ff3074c813130",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      },
+      {
+        "id": "ts_f08bc57d28c453d7",
+        "source_group_id": "grp_c8f7233f2c19",
+        "sample_type": "hypothesis_judge",
+        "messages": [
+          {
+            "content": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：v11（1.3569M）bits/char 5.851 优于 base（DFF=256，1.2068M）5.878，这 0.46% 的差异可归因于三通道架构本身。",
+            "role": "user"
+          },
+          {
+            "role": "assistant",
+            "content": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「base（vanilla DFF=256，小参数量基线）结果」"
+          }
+        ],
+        "source_ids": [
+          "kn_db7b9bfc21d0",
+          "ev_950df9e62bff"
+        ],
+        "source_hash": "28fb6679f6876b45d02b946ce393acb6",
+        "transformation_version": "0.1.1",
+        "license": "internal"
+      }
+    ]
+  }
+}

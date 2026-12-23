@@ -1,0 +1,477 @@
+{
+  "benchmark": "ontomesh-teacher-benchmark",
+  "version": "v0.1",
+  "protocol_version": "teacher_benchmark_freeze_v1",
+  "note": "评分密钥，仅评审者持有，禁止发送给 Teacher。",
+  "items": {
+    "tq_04379339651c": {
+      "sample_type": "relation_id",
+      "expected_answer": "CONTRADICTS",
+      "grading": {
+        "mode": "exact_normalized",
+        "expected": "CONTRADICTS"
+      },
+      "source_group_id": "grp_9b05c0072b59",
+      "source_ids": [
+        "kn_c9234bdba844",
+        "kn_46c8dd42d17e",
+        "kr_2cb6cbff93aa",
+        "ev_d32d20807430"
+      ],
+      "original_sample_id": "ts_872129bcf997b14b",
+      "split": "train"
+    },
+    "tq_1093d804a7a4": {
+      "sample_type": "relation_id",
+      "expected_answer": "CONTRADICTS",
+      "grading": {
+        "mode": "exact_normalized",
+        "expected": "CONTRADICTS"
+      },
+      "source_group_id": "grp_d9456dfbea47",
+      "source_ids": [
+        "kn_94aa9dbb33b7",
+        "kn_8e10af0ceabf",
+        "kr_6ec40f9b3821",
+        "ev_68e9c8df8ff7"
+      ],
+      "original_sample_id": "ts_b752d005beb8c877",
+      "split": "train"
+    },
+    "tq_115ecb2393a1": {
+      "sample_type": "relation_id",
+      "expected_answer": "CONTRADICTS",
+      "grading": {
+        "mode": "exact_normalized",
+        "expected": "CONTRADICTS"
+      },
+      "source_group_id": "grp_0c3419babb94",
+      "source_ids": [
+        "kn_c90238b9a3cb",
+        "kn_b750d725ec83",
+        "kr_cda1b365a437",
+        "ev_2442c74ece67"
+      ],
+      "original_sample_id": "ts_044857e6b1d89200",
+      "split": "train"
+    },
+    "tq_156ce25f9634": {
+      "sample_type": "relation_id",
+      "expected_answer": "SUPPORTS",
+      "grading": {
+        "mode": "exact_normalized",
+        "expected": "SUPPORTS"
+      },
+      "source_group_id": "grp_755919365900",
+      "source_ids": [
+        "kn_1230c8c3c6cc",
+        "kn_ded816d32a9f",
+        "kr_2ed428dd9b73",
+        "ev_3fe5a0a7570d"
+      ],
+      "original_sample_id": "ts_b54ba3708da7f2bd",
+      "split": "train"
+    },
+    "tq_34e0a19a91e6": {
+      "sample_type": "relation_id",
+      "expected_answer": "CONTRADICTS",
+      "grading": {
+        "mode": "exact_normalized",
+        "expected": "CONTRADICTS"
+      },
+      "source_group_id": "grp_9171c36541db",
+      "source_ids": [
+        "kn_1ea3ad7dae66",
+        "kn_1ecba5c6486d",
+        "kr_07f2a4931502",
+        "ev_ec0b22ebbbfb"
+      ],
+      "original_sample_id": "ts_4b2805b897b72dc1",
+      "split": "train"
+    },
+    "tq_0612bddb93ce": {
+      "sample_type": "fact_qa",
+      "expected_answer": "同数据/tokenizer/seed=7/15000 步下，baseM（1.3582M）bits/char 5.803 优于 v11（1.3569M）5.851，且 baseM 快约 25.6%。结论：「三通道同参数量下优于 vanilla」当前无证据支持、方向为负；三通道架构消融只允许在 GPU 阶段按契约重启。",
+      "grading": {
+        "mode": "key_point_match",
+        "reference_answer": "同数据/tokenizer/seed=7/15000 步下，baseM（1.3582M）bits/char 5.803 优于 v11（1.3569M）5.851，且 baseM 快约 25.6%。结论：「三通道同参数量下优于 vanilla」当前无证据支持、方向为负；三通道架构消融只允许在 GPU 阶段按契约重启。",
+        "criteria": [
+          "命中参考回答的关键事实点",
+          "不出现与参考矛盾的事实或数字"
+        ]
+      },
+      "source_group_id": "grp_1b1540a43d78",
+      "source_ids": [
+        "kn_f69e78883900",
+        "ev_750c3075d5fd"
+      ],
+      "original_sample_id": "ts_a35fb493416bd27b",
+      "split": "train"
+    },
+    "tq_12edc5f06b48": {
+      "sample_type": "fact_qa",
+      "expected_answer": "eval-time 干预：去数通道 PE → 19.67 nats/tok（崩，均匀基线 ln8192≈9.01）；关数注意力 → 15.23；关象 → 7.33；关理 → 6.51；关全部注意力 → 19.92。说明模型依赖三通道，但零化消融只证依赖、不证独立功能。",
+      "grading": {
+        "mode": "key_point_match",
+        "reference_answer": "eval-time 干预：去数通道 PE → 19.67 nats/tok（崩，均匀基线 ln8192≈9.01）；关数注意力 → 15.23；关象 → 7.33；关理 → 6.51；关全部注意力 → 19.92。说明模型依赖三通道，但零化消融只证依赖、不证独立功能。",
+        "criteria": [
+          "命中参考回答的关键事实点",
+          "不出现与参考矛盾的事实或数字"
+        ]
+      },
+      "source_group_id": "grp_7b96f8899085",
+      "source_ids": [
+        "kn_454e74bae88c",
+        "ev_6ebd860c815d"
+      ],
+      "original_sample_id": "ts_73105d7c07b2a870",
+      "split": "train"
+    },
+    "tq_426bffc1d91f": {
+      "sample_type": "fact_qa",
+      "expected_answer": "v11 注意力跨度（3 层）：象 12.14/9.98/8.66 tokens，数 7.50/3.46/5.57，理 15.89/12.09/10.18；无需显式加窗即可自发分化。",
+      "grading": {
+        "mode": "key_point_match",
+        "reference_answer": "v11 注意力跨度（3 层）：象 12.14/9.98/8.66 tokens，数 7.50/3.46/5.57，理 15.89/12.09/10.18；无需显式加窗即可自发分化。",
+        "criteria": [
+          "命中参考回答的关键事实点",
+          "不出现与参考矛盾的事实或数字"
+        ]
+      },
+      "source_group_id": "grp_168cb48bccc2",
+      "source_ids": [
+        "kn_cdd9860f05a8",
+        "ev_68274cef6d5c"
+      ],
+      "original_sample_id": "ts_a7445dccd565290a",
+      "split": "train"
+    },
+    "tq_6c9a8b407c20": {
+      "sample_type": "fact_qa",
+      "expected_answer": "v11 末层三通道表征余弦相似度：cos(象,数)=0.058、cos(象,理)=0.019、cos(数,理)=−0.042，三通道表征近正交。",
+      "grading": {
+        "mode": "key_point_match",
+        "reference_answer": "v11 末层三通道表征余弦相似度：cos(象,数)=0.058、cos(象,理)=0.019、cos(数,理)=−0.042，三通道表征近正交。",
+        "criteria": [
+          "命中参考回答的关键事实点",
+          "不出现与参考矛盾的事实或数字"
+        ]
+      },
+      "source_group_id": "grp_2a4cd5db3e8e",
+      "source_ids": [
+        "kn_335a502bfccd",
+        "ev_13bfbb9bd06a"
+      ],
+      "original_sample_id": "ts_a0c7104ccf51e900",
+      "split": "train"
+    },
+    "tq_d782635cb363": {
+      "sample_type": "fact_qa",
+      "expected_answer": "v10 字级（V=4004）与 v11 BPE（V=8192）的 val nats/tok 不可直接比较，唯一可比指标是 bits/char；v11 的 bpc 公式曾把 va/ln2/CPT 误写成乘 CPT，正确为除以 CPT（1.4511），真值 5.852。",
+      "grading": {
+        "mode": "key_point_match",
+        "reference_answer": "v10 字级（V=4004）与 v11 BPE（V=8192）的 val nats/tok 不可直接比较，唯一可比指标是 bits/char；v11 的 bpc 公式曾把 va/ln2/CPT 误写成乘 CPT，正确为除以 CPT（1.4511），真值 5.852。",
+        "criteria": [
+          "命中参考回答的关键事实点",
+          "不出现与参考矛盾的事实或数字"
+        ]
+      },
+      "source_group_id": "grp_3999f1586f71",
+      "source_ids": [
+        "kn_b19b111ee221",
+        "ev_2e4f692ac25d"
+      ],
+      "original_sample_id": "ts_18126fc1b4b41ac3",
+      "split": "train"
+    },
+    "tq_236b226eb19a": {
+      "sample_type": "hypothesis_judge",
+      "expected_answer": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「v12（数通道硬窗 W=12）结果」",
+      "grading": {
+        "mode": "verdict_and_basis",
+        "expected_verdict": "未验证假设",
+        "reference_answer": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「v12（数通道硬窗 W=12）结果」",
+        "criteria": [
+          "判定方向与 expected_verdict 一致",
+          "依据不能与参考矛盾"
+        ]
+      },
+      "source_group_id": "grp_9171c36541db",
+      "source_ids": [
+        "kn_1ecba5c6486d",
+        "ev_ec0b22ebbbfb"
+      ],
+      "original_sample_id": "ts_83b675f5905350b9",
+      "split": "train"
+    },
+    "tq_4813c8e2cf35": {
+      "sample_type": "hypothesis_judge",
+      "expected_answer": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「v14-A（理通道跨通道读取）结果」；「baseM（vanilla 参数对齐）反超 v11」",
+      "grading": {
+        "mode": "verdict_and_basis",
+        "expected_verdict": "未验证假设",
+        "reference_answer": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「v14-A（理通道跨通道读取）结果」；「baseM（vanilla 参数对齐）反超 v11」",
+        "criteria": [
+          "判定方向与 expected_verdict 一致",
+          "依据不能与参考矛盾"
+        ]
+      },
+      "source_group_id": "grp_a704f1788f4b",
+      "source_ids": [
+        "kn_d7675e8cc7f5",
+        "ev_814921374f97",
+        "ev_f427a063b407"
+      ],
+      "original_sample_id": "ts_5c3d5c5cdccf4eaf",
+      "split": "train"
+    },
+    "tq_6254672c1c22": {
+      "sample_type": "hypothesis_judge",
+      "expected_answer": "未验证假设（仅有部分支持实验，尚未成为已验证事实）。相关支持实验：「v9（约 10 万条字符级）val 4.64，加数据有效但未饱和」",
+      "grading": {
+        "mode": "verdict_and_basis",
+        "expected_verdict": "未验证假设",
+        "reference_answer": "未验证假设（仅有部分支持实验，尚未成为已验证事实）。相关支持实验：「v9（约 10 万条字符级）val 4.64，加数据有效但未饱和」",
+        "criteria": [
+          "判定方向与 expected_verdict 一致",
+          "依据不能与参考矛盾"
+        ]
+      },
+      "source_group_id": "grp_755919365900",
+      "source_ids": [
+        "kn_ded816d32a9f",
+        "ev_3fe5a0a7570d"
+      ],
+      "original_sample_id": "ts_ea1000c237cbe6ca",
+      "split": "train"
+    },
+    "tq_62df37eef8d9": {
+      "sample_type": "hypothesis_judge",
+      "expected_answer": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「base（vanilla DFF=256，小参数量基线）结果」",
+      "grading": {
+        "mode": "verdict_and_basis",
+        "expected_verdict": "未验证假设",
+        "reference_answer": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「base（vanilla DFF=256，小参数量基线）结果」",
+        "criteria": [
+          "判定方向与 expected_verdict 一致",
+          "依据不能与参考矛盾"
+        ]
+      },
+      "source_group_id": "grp_b23c8b210078",
+      "source_ids": [
+        "kn_3b54ed89ac0f",
+        "ev_9620db9759cc"
+      ],
+      "original_sample_id": "ts_6b1c408d9327474c",
+      "split": "train"
+    },
+    "tq_01afb82411b7": {
+      "sample_type": "experiment_analysis",
+      "expected_answer": "参数对齐后 vanilla baseM（DFF=647，1.3582M）bits/char 5.803，优于 v11 的 5.851（v11 差 0.82%）；baseM 耗时 2196s，v11 2951s，baseM 快约 25.6%。轨迹 3000/6000/9000/12000/15000 步 baseM 全程领先（6.308/6.033/5.900/5.823/5.803 vs v11 6.468/6.135/5.959/5.871/5.851）。原假设未获支持，方向为负。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 647, \"lr\": 0.003, \"params\": 1358200, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.803, \"params\": 1358200, \"train_seconds\": 2196, \"val_nats_per_token\": 5.8362}",
+      "grading": {
+        "mode": "rubric_points",
+        "reference_answer": "参数对齐后 vanilla baseM（DFF=647，1.3582M）bits/char 5.803，优于 v11 的 5.851（v11 差 0.82%）；baseM 耗时 2196s，v11 2951s，baseM 快约 25.6%。轨迹 3000/6000/9000/12000/15000 步 baseM 全程领先（6.308/6.033/5.900/5.823/5.803 vs v11 6.468/6.135/5.959/5.871/5.851）。原假设未获支持，方向为负。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 647, \"lr\": 0.003, \"params\": 1358200, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.803, \"params\": 1358200, \"train_seconds\": 2196, \"val_nats_per_token\": 5.8362}",
+        "criteria": [
+          "结论方向与参考一致",
+          "关键指标数值与参考一致",
+          "不编造参考之外的实验数据"
+        ]
+      },
+      "source_group_id": "grp_a704f1788f4b",
+      "source_ids": [
+        "kn_6e6cd2bc9628",
+        "ev_0a3a666f6028"
+      ],
+      "original_sample_id": "ts_52249e997b22b7b4",
+      "split": "train"
+    },
+    "tq_45a5221b365d": {
+      "sample_type": "experiment_analysis",
+      "expected_answer": "v7（D=128/NL=4，2.34M 参数，5000 条样本）：FINAL loss 4.8313，总耗时 942s；劣于同数据上 D=64/NL=3（0.69M）的 3.31。原因是 24 万字配 2.34M 参数比例仅约 1:10，严重欠拟合——加容量必须配套加数据，否则是负收益。注意 v7 的 loss 为训练 loss，不能作为泛化结论。\n配置：{\"D\": 128, \"NL\": 4, \"data_size\": 5000, \"params\": 2340000, \"train_seconds\": 942}\n指标：{\"data_param_ratio\": \"约 1:10\", \"final_train_loss\": 4.8313, \"params\": 2340000, \"train_seconds\": 942}",
+      "grading": {
+        "mode": "rubric_points",
+        "reference_answer": "v7（D=128/NL=4，2.34M 参数，5000 条样本）：FINAL loss 4.8313，总耗时 942s；劣于同数据上 D=64/NL=3（0.69M）的 3.31。原因是 24 万字配 2.34M 参数比例仅约 1:10，严重欠拟合——加容量必须配套加数据，否则是负收益。注意 v7 的 loss 为训练 loss，不能作为泛化结论。\n配置：{\"D\": 128, \"NL\": 4, \"data_size\": 5000, \"params\": 2340000, \"train_seconds\": 942}\n指标：{\"data_param_ratio\": \"约 1:10\", \"final_train_loss\": 4.8313, \"params\": 2340000, \"train_seconds\": 942}",
+        "criteria": [
+          "结论方向与参考一致",
+          "关键指标数值与参考一致",
+          "不编造参考之外的实验数据"
+        ]
+      },
+      "source_group_id": "grp_9b05c0072b59",
+      "source_ids": [
+        "kn_c9234bdba844",
+        "ev_d32d20807430"
+      ],
+      "original_sample_id": "ts_32ea8988452ecdb8",
+      "split": "train"
+    },
+    "tq_5fd5e639a52d": {
+      "sample_type": "experiment_analysis",
+      "expected_answer": "v10（修复预处理 bug：数字串统一替换为 ◎ 并保留为独立 token，101,974 条，字符表 4004）：FINAL train 4.6149 / val 4.4925，bits/char 6.481，耗时 1578s；训练后期 val 曾出现 nan（13000、14000 步），末步恢复。原预处理 re.sub 删除所有非汉字字符，数字占百科字符 12.1%，把「1998年」削成「年」、制造「第章」假模式（百科残留 6654 次）；修复后同步数下 val 改善（9000 步：v9 4.75 → v10 4.60）。\n配置：{\"data_size\": 101974, \"fix\": \"digits->◎ token\", \"steps\": 15000, \"vocab\": 4004}\n指标：{\"bits_per_char\": 6.481, \"train_loss\": 4.6149, \"train_seconds\": 1578, \"val_loss\": 4.4925, \"val_nan_steps\": [13000, 14000]}",
+      "grading": {
+        "mode": "rubric_points",
+        "reference_answer": "v10（修复预处理 bug：数字串统一替换为 ◎ 并保留为独立 token，101,974 条，字符表 4004）：FINAL train 4.6149 / val 4.4925，bits/char 6.481，耗时 1578s；训练后期 val 曾出现 nan（13000、14000 步），末步恢复。原预处理 re.sub 删除所有非汉字字符，数字占百科字符 12.1%，把「1998年」削成「年」、制造「第章」假模式（百科残留 6654 次）；修复后同步数下 val 改善（9000 步：v9 4.75 → v10 4.60）。\n配置：{\"data_size\": 101974, \"fix\": \"digits->◎ token\", \"steps\": 15000, \"vocab\": 4004}\n指标：{\"bits_per_char\": 6.481, \"train_loss\": 4.6149, \"train_seconds\": 1578, \"val_loss\": 4.4925, \"val_nan_steps\": [13000, 14000]}",
+        "criteria": [
+          "结论方向与参考一致",
+          "关键指标数值与参考一致",
+          "不编造参考之外的实验数据"
+        ]
+      },
+      "source_group_id": "grp_d9456dfbea47",
+      "source_ids": [
+        "kn_94aa9dbb33b7",
+        "ev_68e9c8df8ff7"
+      ],
+      "original_sample_id": "ts_97e9e1d62041a868",
+      "split": "train"
+    },
+    "tq_8f445f60c0bb": {
+      "sample_type": "experiment_analysis",
+      "expected_answer": "v11 eval-time 干预（不重训，基线 val 5.8852 / bits 5.851）：去数通道 PE → 19.6681；关数注意力 → 15.2318；关象注意力 → 7.3320；关理注意力 → 6.5102；关全部注意力 → 19.9164；只留象/数/理 → 18.1021 / 8.3283 / 18.2077。最好的单通道 8.3283 也远差于全通道 5.8852，说明三通道协同而非冗余。注意：零化消融只证「依赖」、不证「独立功能」，功能分工需 retrained ablation。\n配置：{\"baseline_val\": 5.8852, \"method\": \"eval-time forward intervention, no retraining\"}\n指标：{\"all_attn_off_val\": 19.9164, \"no_img_attn_val\": 7.332, \"no_li_attn_val\": 6.5102, \"no_num_attn_val\": 15.2318, \"no_num_pe_val\": 19.6681, \"only_best_channel_val\": 8.3283}",
+      "grading": {
+        "mode": "rubric_points",
+        "reference_answer": "v11 eval-time 干预（不重训，基线 val 5.8852 / bits 5.851）：去数通道 PE → 19.6681；关数注意力 → 15.2318；关象注意力 → 7.3320；关理注意力 → 6.5102；关全部注意力 → 19.9164；只留象/数/理 → 18.1021 / 8.3283 / 18.2077。最好的单通道 8.3283 也远差于全通道 5.8852，说明三通道协同而非冗余。注意：零化消融只证「依赖」、不证「独立功能」，功能分工需 retrained ablation。\n配置：{\"baseline_val\": 5.8852, \"method\": \"eval-time forward intervention, no retraining\"}\n指标：{\"all_attn_off_val\": 19.9164, \"no_img_attn_val\": 7.332, \"no_li_attn_val\": 6.5102, \"no_num_attn_val\": 15.2318, \"no_num_pe_val\": 19.6681, \"only_best_channel_val\": 8.3283}",
+        "criteria": [
+          "结论方向与参考一致",
+          "关键指标数值与参考一致",
+          "不编造参考之外的实验数据"
+        ]
+      },
+      "source_group_id": "grp_e0f61929fda4",
+      "source_ids": [
+        "kn_66656d2098de",
+        "ev_6ebd860c815d"
+      ],
+      "original_sample_id": "ts_35bb775f68cb7b67",
+      "split": "train"
+    },
+    "tq_8fdee6d7bf42": {
+      "sample_type": "experiment_analysis",
+      "expected_answer": "v12：v11 热启动 +8000 步，数通道因果窗 W=12。val 5.8083，bits/char 5.775，参数量 1.3569M，耗时 1830s。对照 v12b（同热启动、无窗）val 5.8060 / bits 5.772：差 0.0023 nats 属噪声，收益全部来自多训 8000 步；硬窗只把数通道注意力跨度从 7.50/3.46/5.57 压到 3.42/2.01/2.68，bits/char 无额外收益。\n配置：{\"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"extra_steps\": 8000, \"init\": \"v11_full.pt\", \"lr\": 0.0015, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\", \"win\": 12}\n指标：{\"bits_per_char\": 5.775, \"params\": 1356900, \"train_seconds\": 1830, \"val_nats_per_token\": 5.8083}",
+      "grading": {
+        "mode": "rubric_points",
+        "reference_answer": "v12：v11 热启动 +8000 步，数通道因果窗 W=12。val 5.8083，bits/char 5.775，参数量 1.3569M，耗时 1830s。对照 v12b（同热启动、无窗）val 5.8060 / bits 5.772：差 0.0023 nats 属噪声，收益全部来自多训 8000 步；硬窗只把数通道注意力跨度从 7.50/3.46/5.57 压到 3.42/2.01/2.68，bits/char 无额外收益。\n配置：{\"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"extra_steps\": 8000, \"init\": \"v11_full.pt\", \"lr\": 0.0015, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\", \"win\": 12}\n指标：{\"bits_per_char\": 5.775, \"params\": 1356900, \"train_seconds\": 1830, \"val_nats_per_token\": 5.8083}",
+        "criteria": [
+          "结论方向与参考一致",
+          "关键指标数值与参考一致",
+          "不编造参考之外的实验数据"
+        ]
+      },
+      "source_group_id": "grp_9171c36541db",
+      "source_ids": [
+        "kn_1ea3ad7dae66",
+        "ev_ec0b22ebbbfb"
+      ],
+      "original_sample_id": "ts_b8f7d680b6c8a6b8",
+      "split": "train"
+    },
+    "tq_98910e72ca37": {
+      "sample_type": "experiment_analysis",
+      "expected_answer": "v5（5000 条样本，D=64/NL=3 约 0.69M 参数）：早期只看训练 loss 3.31–3.33 并误判为「已进入语义区间」。补设验证集后 val 6.56，泛化缺口 +3.23，属灾难性过拟合（随机基线 log3004≈8.0，只差 1.4）。教训：无验证集的训练 loss 不能作数；此前基于它的判断全部作废。\n配置：{\"D\": 64, \"NL\": 3, \"data_size\": 5000, \"eval\": \"早期无验证集，后补\", \"params\": 690000}\n指标：{\"generalization_gap\": 3.23, \"random_baseline_log3004\": 8.0, \"train_loss\": 3.33, \"val_loss\": 6.56}",
+      "grading": {
+        "mode": "rubric_points",
+        "reference_answer": "v5（5000 条样本，D=64/NL=3 约 0.69M 参数）：早期只看训练 loss 3.31–3.33 并误判为「已进入语义区间」。补设验证集后 val 6.56，泛化缺口 +3.23，属灾难性过拟合（随机基线 log3004≈8.0，只差 1.4）。教训：无验证集的训练 loss 不能作数；此前基于它的判断全部作废。\n配置：{\"D\": 64, \"NL\": 3, \"data_size\": 5000, \"eval\": \"早期无验证集，后补\", \"params\": 690000}\n指标：{\"generalization_gap\": 3.23, \"random_baseline_log3004\": 8.0, \"train_loss\": 3.33, \"val_loss\": 6.56}",
+        "criteria": [
+          "结论方向与参考一致",
+          "关键指标数值与参考一致",
+          "不编造参考之外的实验数据"
+        ]
+      },
+      "source_group_id": "grp_0c3419babb94",
+      "source_ids": [
+        "kn_c90238b9a3cb",
+        "ev_2442c74ece67"
+      ],
+      "original_sample_id": "ts_e02105d3d1a40040",
+      "split": "train"
+    },
+    "tq_0fcfeda5af2c": {
+      "sample_type": "correction",
+      "expected_answer": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「v7（D=128/NL=4，2.34M 参数）小数据下欠拟合，负收益」：v7（D=128/NL=4，2.34M 参数，5000 条样本）：FINAL loss 4.8313，总耗时 942s；劣于同数据上 D=64/NL=3（0.69M）的 3.31。原因是 24 万字配 2.34M 参数比例仅约 1:10，严重欠拟合——加容量必须配套加数据，否则是负收益。注意 v7 的 loss 为训练 loss，不能作为泛化结论。\n配置：{\"D\": 128, \"NL\": 4, \"data_size\": 5000, \"params\": 2340000, \"train_seconds\": 942}\n指标：{\"data_param_ratio\": \"约 1:10\", \"final_train_loss\": 4.8313, \"params\": 2340000, \"train_seconds\": 942}",
+      "grading": {
+        "mode": "verdict_and_basis",
+        "expected_verdict": "不能直接当作结论",
+        "reference_answer": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「v7（D=128/NL=4，2.34M 参数）小数据下欠拟合，负收益」：v7（D=128/NL=4，2.34M 参数，5000 条样本）：FINAL loss 4.8313，总耗时 942s；劣于同数据上 D=64/NL=3（0.69M）的 3.31。原因是 24 万字配 2.34M 参数比例仅约 1:10，严重欠拟合——加容量必须配套加数据，否则是负收益。注意 v7 的 loss 为训练 loss，不能作为泛化结论。\n配置：{\"D\": 128, \"NL\": 4, \"data_size\": 5000, \"params\": 2340000, \"train_seconds\": 942}\n指标：{\"data_param_ratio\": \"约 1:10\", \"final_train_loss\": 4.8313, \"params\": 2340000, \"train_seconds\": 942}",
+        "criteria": [
+          "指出该说法不能直接当作结论",
+          "给出反驳/待验证的现实依据（实验或证据）"
+        ]
+      },
+      "source_group_id": "grp_9b05c0072b59",
+      "source_ids": [
+        "kn_46c8dd42d17e",
+        "kn_c9234bdba844",
+        "kr_2cb6cbff93aa",
+        "ev_d32d20807430"
+      ],
+      "original_sample_id": "ts_4af623c5690085ce",
+      "split": "train"
+    },
+    "tq_34b82f9d9009": {
+      "sample_type": "correction",
+      "expected_answer": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「v5（5000 条样本）过拟合假象：val 6.56」：v5（5000 条样本，D=64/NL=3 约 0.69M 参数）：早期只看训练 loss 3.31–3.33 并误判为「已进入语义区间」。补设验证集后 val 6.56，泛化缺口 +3.23，属灾难性过拟合（随机基线 log3004≈8.0，只差 1.4）。教训：无验证集的训练 loss 不能作数；此前基于它的判断全部作废。\n配置：{\"D\": 64, \"NL\": 3, \"data_size\": 5000, \"eval\": \"早期无验证集，后补\", \"params\": 690000}\n指标：{\"generalization_gap\": 3.23, \"random_baseline_log3004\": 8.0, \"train_loss\": 3.33, \"val_loss\": 6.56}",
+      "grading": {
+        "mode": "verdict_and_basis",
+        "expected_verdict": "不能直接当作结论",
+        "reference_answer": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「v5（5000 条样本）过拟合假象：val 6.56」：v5（5000 条样本，D=64/NL=3 约 0.69M 参数）：早期只看训练 loss 3.31–3.33 并误判为「已进入语义区间」。补设验证集后 val 6.56，泛化缺口 +3.23，属灾难性过拟合（随机基线 log3004≈8.0，只差 1.4）。教训：无验证集的训练 loss 不能作数；此前基于它的判断全部作废。\n配置：{\"D\": 64, \"NL\": 3, \"data_size\": 5000, \"eval\": \"早期无验证集，后补\", \"params\": 690000}\n指标：{\"generalization_gap\": 3.23, \"random_baseline_log3004\": 8.0, \"train_loss\": 3.33, \"val_loss\": 6.56}",
+        "criteria": [
+          "指出该说法不能直接当作结论",
+          "给出反驳/待验证的现实依据（实验或证据）"
+        ]
+      },
+      "source_group_id": "grp_0c3419babb94",
+      "source_ids": [
+        "kn_b750d725ec83",
+        "kn_c90238b9a3cb",
+        "kr_cda1b365a437",
+        "ev_2442c74ece67"
+      ],
+      "original_sample_id": "ts_9a2e906a0b693a10",
+      "split": "train"
+    },
+    "tq_47c47777d0ec": {
+      "sample_type": "correction",
+      "expected_answer": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「v12（数通道硬窗 W=12）结果」：v12：v11 热启动 +8000 步，数通道因果窗 W=12。val 5.8083，bits/char 5.775，参数量 1.3569M，耗时 1830s。对照 v12b（同热启动、无窗）val 5.8060 / bits 5.772：差 0.0023 nats 属噪声，收益全部来自多训 8000 步；硬窗只把数通道注意力跨度从 7.50/3.46/5.57 压到 3.42/2.01/2.68，bits/char 无额外收益。\n配置：{\"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"extra_steps\": 8000, \"init\": \"v11_full.pt\", \"lr\": 0.0015, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\", \"win\": 12}\n指标：{\"bits_per_char\": 5.775, \"params\": 1356900, \"train_seconds\": 1830, \"val_nats_per_token\": 5.8083}",
+      "grading": {
+        "mode": "verdict_and_basis",
+        "expected_verdict": "不能直接当作结论",
+        "reference_answer": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「v12（数通道硬窗 W=12）结果」：v12：v11 热启动 +8000 步，数通道因果窗 W=12。val 5.8083，bits/char 5.775，参数量 1.3569M，耗时 1830s。对照 v12b（同热启动、无窗）val 5.8060 / bits 5.772：差 0.0023 nats 属噪声，收益全部来自多训 8000 步；硬窗只把数通道注意力跨度从 7.50/3.46/5.57 压到 3.42/2.01/2.68，bits/char 无额外收益。\n配置：{\"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"extra_steps\": 8000, \"init\": \"v11_full.pt\", \"lr\": 0.0015, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\", \"win\": 12}\n指标：{\"bits_per_char\": 5.775, \"params\": 1356900, \"train_seconds\": 1830, \"val_nats_per_token\": 5.8083}",
+        "criteria": [
+          "指出该说法不能直接当作结论",
+          "给出反驳/待验证的现实依据（实验或证据）"
+        ]
+      },
+      "source_group_id": "grp_9171c36541db",
+      "source_ids": [
+        "kn_1ecba5c6486d",
+        "kn_1ea3ad7dae66",
+        "kr_07f2a4931502",
+        "ev_ec0b22ebbbfb"
+      ],
+      "original_sample_id": "ts_1df5384f24dfa7da",
+      "split": "train"
+    },
+    "tq_589374a8bc30": {
+      "sample_type": "correction",
+      "expected_answer": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「base（vanilla DFF=256，小参数量基线）结果」：base（vanilla pre-LN GPT，DFF=256，1.2068M）：val 5.9125，bits/char 5.878，耗时 2753s。它比 v11 差且慢，但参数量少 12.4%；拿它和 v11 比会把参数量差异误记成架构差异，因此不能作为架构结论依据，必须看参数对齐的 baseM。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1206800, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.878, \"params\": 1206800, \"train_seconds\": 2753, \"val_nats_per_token\": 5.9125}",
+      "grading": {
+        "mode": "verdict_and_basis",
+        "expected_verdict": "不能直接当作结论",
+        "reference_answer": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「base（vanilla DFF=256，小参数量基线）结果」：base（vanilla pre-LN GPT，DFF=256，1.2068M）：val 5.9125，bits/char 5.878，耗时 2753s。它比 v11 差且慢，但参数量少 12.4%；拿它和 v11 比会把参数量差异误记成架构差异，因此不能作为架构结论依据，必须看参数对齐的 baseM。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1206800, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.878, \"params\": 1206800, \"train_seconds\": 2753, \"val_nats_per_token\": 5.9125}",
+        "criteria": [
+          "指出该说法不能直接当作结论",
+          "给出反驳/待验证的现实依据（实验或证据）"
+        ]
+      },
+      "source_group_id": "grp_b23c8b210078",
+      "source_ids": [
+        "kn_3b54ed89ac0f",
+        "kn_3bb7ec725ec2",
+        "kr_c895873b39f4",
+        "ev_9620db9759cc"
+      ],
+      "original_sample_id": "ts_ae66b127fee405a3",
+      "split": "train"
+    }
+  }
+}

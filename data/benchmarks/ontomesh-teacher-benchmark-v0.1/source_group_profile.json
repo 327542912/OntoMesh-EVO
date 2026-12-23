@@ -1,0 +1,159 @@
+{
+  "benchmark": "ontomesh-teacher-benchmark",
+  "version": "v0.1",
+  "total_items": 24,
+  "source_groups": 13,
+  "by_type": {
+    "relation_id": 5,
+    "fact_qa": 5,
+    "hypothesis_judge": 4,
+    "experiment_analysis": 6,
+    "correction": 4
+  },
+  "per_group": [
+    {
+      "group_id": "grp_9171c36541db",
+      "items": 4,
+      "share": 0.1667,
+      "by_type": {
+        "correction": 1,
+        "experiment_analysis": 1,
+        "hypothesis_judge": 1,
+        "relation_id": 1
+      },
+      "example_prompt": "知识「v12（数通道硬窗 W=12）结果」与「数通道因果硬窗 W=12 能带来 bits/char 额外收益」之间是什么关系？只答一个关系类型（可选：IS_A/"
+    },
+    {
+      "group_id": "grp_0c3419babb94",
+      "items": 3,
+      "share": 0.125,
+      "by_type": {
+        "correction": 1,
+        "experiment_analysis": 1,
+        "relation_id": 1
+      },
+      "example_prompt": "知识「v5（5000 条样本）过拟合假象：val 6.56」与「训练损失降到约 3.3 就说明模型已学到语言」之间是什么关系？只答一个关系类型（可选：IS_A/"
+    },
+    {
+      "group_id": "grp_9b05c0072b59",
+      "items": 3,
+      "share": 0.125,
+      "by_type": {
+        "correction": 1,
+        "experiment_analysis": 1,
+        "relation_id": 1
+      },
+      "example_prompt": "知识「v7（D=128/NL=4，2.34M 参数）小数据下欠拟合，负收益」与「把小模型容量提到 2.34M（D=128/NL=4）能在小数据上降低损失」之间是"
+    },
+    {
+      "group_id": "grp_755919365900",
+      "items": 2,
+      "share": 0.0833,
+      "by_type": {
+        "hypothesis_judge": 1,
+        "relation_id": 1
+      },
+      "example_prompt": "知识「v9（约 10 万条字符级）val 4.64，加数据有效但未饱和」与「字符级训练数据从 5 千条扩到约 10 万条能持续降低验证损失」之间是什么关系？只答"
+    },
+    {
+      "group_id": "grp_a704f1788f4b",
+      "items": 2,
+      "share": 0.0833,
+      "by_type": {
+        "experiment_analysis": 1,
+        "hypothesis_judge": 1
+      },
+      "example_prompt": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：把表征拆成象/数/理三通道独立注意力并融合，在相同数据、tokenizer、随机种子与步数下，参数"
+    },
+    {
+      "group_id": "grp_b23c8b210078",
+      "items": 2,
+      "share": 0.0833,
+      "by_type": {
+        "correction": 1,
+        "hypothesis_judge": 1
+      },
+      "example_prompt": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：v11（1.3569M）bits/char 5.851 优于 base（DFF=256，1.206"
+    },
+    {
+      "group_id": "grp_d9456dfbea47",
+      "items": 2,
+      "share": 0.0833,
+      "by_type": {
+        "experiment_analysis": 1,
+        "relation_id": 1
+      },
+      "example_prompt": "知识「v10（修复数字 bug：数字→◎）val 4.4925 / bits 6.481」与「预处理只保留汉字、删除数字不会损害语言建模」之间是什么关系？只答一"
+    },
+    {
+      "group_id": "grp_168cb48bccc2",
+      "items": 1,
+      "share": 0.0417,
+      "by_type": {
+        "fact_qa": 1
+      },
+      "example_prompt": "请回答：三通道注意力视野自发分化（v11 三层）"
+    },
+    {
+      "group_id": "grp_1b1540a43d78",
+      "items": 1,
+      "share": 0.0417,
+      "by_type": {
+        "fact_qa": 1
+      },
+      "example_prompt": "请回答：参数对齐后 vanilla 反超三通道（封存判决）"
+    },
+    {
+      "group_id": "grp_2a4cd5db3e8e",
+      "items": 1,
+      "share": 0.0417,
+      "by_type": {
+        "fact_qa": 1
+      },
+      "example_prompt": "请回答：三通道表征近正交（v11 末层）"
+    },
+    {
+      "group_id": "grp_3999f1586f71",
+      "items": 1,
+      "share": 0.0417,
+      "by_type": {
+        "fact_qa": 1
+      },
+      "example_prompt": "请回答：跨词表模型比较只能使用 bits/char"
+    },
+    {
+      "group_id": "grp_7b96f8899085",
+      "items": 1,
+      "share": 0.0417,
+      "by_type": {
+        "fact_qa": 1
+      },
+      "example_prompt": "请回答：去掉数通道位置编码会使 v11 崩溃"
+    },
+    {
+      "group_id": "grp_e0f61929fda4",
+      "items": 1,
+      "share": 0.0417,
+      "by_type": {
+        "experiment_analysis": 1
+      },
+      "example_prompt": "实验「v11 前向干预：三通道协同而非冗余」的结论与关键指标是什么？"
+    }
+  ],
+  "largest_group": {
+    "group_id": "grp_9171c36541db",
+    "items": 4,
+    "share": 0.1667,
+    "by_type": {
+      "correction": 1,
+      "experiment_analysis": 1,
+      "hypothesis_judge": 1,
+      "relation_id": 1
+    },
+    "example_prompt": "知识「v12（数通道硬窗 W=12）结果」与「数通道因果硬窗 W=12 能带来 bits/char 额外收益」之间是什么关系？只答一个关系类型（可选：IS_A/"
+  },
+  "top3_groups_items": 10,
+  "top3_share": 0.4167,
+  "concentration_note": "最大来源组贡献 4/24 题；前 3 个来源组合计 10/24 题（42%）。题目按任务类型分层，不保证来源组均衡；单一来源组的多道题不是独立样本，类别得分单题波动大，本基准只适合小规模候选筛选，不适合精确排名。",
+  "addendum": "GPT 第四轮审阅后增补；冻结文件（questions/answer_key/manifest）哈希未变。"
+}

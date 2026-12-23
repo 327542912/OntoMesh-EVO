@@ -1,0 +1,198 @@
+{
+  "version": "v0.1",
+  "generated_at": "2026-12-23",
+  "all_passed": true,
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "m4_freeze_record",
+      "passed": true,
+      "detail": {
+        "file": "M4_冻结记录_v1.0.md"
+      }
+    },
+    {
+      "name": "dataset_v030_hash",
+      "passed": true,
+      "detail": {
+        "sha256": "adbd957d26f0e1296c8c14ced49e98852ec5c603e3d39920b1e1b8d970e73b90",
+        "expected": "adbd957d26f0e1296c8c14ced49e98852ec5c603e3d39920b1e1b8d970e73b90"
+      }
+    },
+    {
+      "name": "student_selection_frozen",
+      "passed": true,
+      "detail": {
+        "status": "FROZEN",
+        "primary": "Qwen/Qwen3-0.6B",
+        "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+        "baseline_status": {
+          "required_before_finetune_claim": true,
+          "status": "NOT_RUN_BLOCKED_GPU",
+          "target": "未微调的 Qwen/Qwen3-0.6B @ c1899de289a04d12100db370d81485cdf75e47ca（固定 commit）",
+          "rule": "必须先保存未微调基线的冻结评估（含题型/来源组宏平均/失败原因），之后 LoRA checkpoint 只能与同一评估口径对照；无基线不得宣称微调增益。",
+          "blocked_reason": "当前 2C/4GB/无 GPU，且 B2 不授权下载权重或推理"
+        }
+      }
+    },
+    {
+      "name": "chinese_probe_frozen",
+      "passed": true,
+      "detail": {
+        "sha256": "f552988e3ac0b89da519d114883cd316d1697e0b4e2a063911ff6d173a13405e",
+        "n": 36,
+        "counts": {
+          "new_knowledge_absorption": 6,
+          "relation_learning": 6,
+          "multi_step": 6,
+          "old_knowledge_retention": 6,
+          "output_stability": 6,
+          "hallucination_control": 6
+        },
+        "prompt_overlap_with_train": [],
+        "source_group_id": "probe_zh_v1",
+        "authoring_provenance": "由助手依据冻结项目文档人工编写，用于 M5 准备；尚未由外部专家复核，不宣称为外部基准。"
+      }
+    },
+    {
+      "name": "weight_files_policy",
+      "passed": true,
+      "detail": {
+        "weight_extensions": [
+          ".bin",
+          ".ckpt",
+          ".gguf",
+          ".onnx",
+          ".pt",
+          ".pth",
+          ".safetensors"
+        ],
+        "unapproved_weight_files": [],
+        "authorized_qwen3_0_6b_weights": [
+          "data/models/Qwen3-0.6B/model.safetensors"
+        ],
+        "authorized_qwen3_5_4b_weights": [
+          "models/qwen3.5-4b-gguf/Qwen3.5-4B-Q4_K_M.gguf"
+        ],
+        "qwen_download_verified": true,
+        "qwen35_download_verified": true,
+        "known_cpu_experiment_checkpoints": [
+          "data/cpu_pilot/continuity_v0.1/checkpoints/latest.pt",
+          "data/cpu_pilot/continuity_v0.1/checkpoints/step_005000.pt",
+          "data/cpu_pilot/continuity_v0.1/checkpoints/step_010000.pt",
+          "data/cpu_pilot/continuity_v0.1/checkpoints/step_015000.pt",
+          "data/cpu_pilot/continuity_v0.1/checkpoints/step_020000.pt",
+          "data/cpu_pilot/continuity_v0.1/checkpoints/step_025000.pt",
+          "data/cpu_pilot/continuity_v0.1/checkpoints/step_030000.pt",
+          "data/cpu_pilot/continuity_v0.1/checkpoints/step_035000.pt",
+          "data/cpu_pilot/continuity_v0.1/checkpoints/step_040000.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/original_seed13_step200.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/original_seed13_step600.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/original_seed29_step200.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/original_seed29_step600.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/original_seed7_step200.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/original_seed7_step600.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/permuted_seed13_step200.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/permuted_seed13_step600.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/permuted_seed29_step200.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/permuted_seed29_step600.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/permuted_seed7_step200.pt",
+          "data/l1_fact_binding_v0.1/checkpoints/permuted_seed7_step600.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/latest.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000050.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000100.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000150.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000200.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000250.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000300.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000350.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000400.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000450.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000500.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000550.pt",
+          "data/m41_runs/cpu_v0.3_smoke_seed7_200steps/checkpoints/step_000600.pt",
+          "data/m41_runs/smoke_v0.1_20steps/checkpoints/latest.pt",
+          "data/m41_runs/smoke_v0.1_20steps/checkpoints/step_000010.pt",
+          "data/m41_runs/smoke_v0.1_20steps/checkpoints/step_000020.pt",
+          "data/m45_lora_runs/lora_v0.3_r8_alpha16_seed7_300steps/adapter/adapter_model.pt",
+          "data/m45_lora_runs/lora_v0.3_r8_alpha16_seed7_300steps/snapshots/step_000100/adapter_model.pt",
+          "data/m45_lora_runs/lora_v0.3_r8_alpha16_seed7_300steps/snapshots/step_000200/adapter_model.pt",
+          "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/adapter/adapter_model.pt",
+          "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/snapshots/step_000016/adapter_model.pt",
+          "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/snapshots/step_000032/adapter_model.pt",
+          "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/snapshots/step_000048/adapter_model.pt",
+          "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_alpha16_seed7_16steps/adapter/adapter_model.pt",
+          "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_alpha16_seed7_16steps/snapshots/step_000008/adapter_model.pt",
+          "data/param_learning_v0.1/checkpoints/t0.pt",
+          "data/param_learning_v0.1/checkpoints/t1.pt",
+          "data/param_learning_v0.1/checkpoints/t2.pt",
+          "data/param_learning_v0.2/checkpoints/149k_seed13_v1.pt",
+          "data/param_learning_v0.2/checkpoints/149k_seed29_v1.pt",
+          "data/param_learning_v0.2/checkpoints/149k_seed7_v1.pt",
+          "data/param_learning_v0.2/checkpoints/694k_seed13_v1.pt",
+          "data/param_learning_v0.2/checkpoints/694k_seed29_v1.pt",
+          "data/param_learning_v0.2/checkpoints/694k_seed7_v1.pt",
+          "data/param_learning_v0.3/checkpoints/149k_seed13_base.pt",
+          "data/param_learning_v0.3/checkpoints/149k_seed29_base.pt",
+          "data/param_learning_v0.3/checkpoints/149k_seed7_base.pt",
+          "data/param_learning_v0.3/checkpoints/694k_seed13_base.pt",
+          "data/param_learning_v0.3/checkpoints/694k_seed29_base.pt",
+          "data/param_learning_v0.3/checkpoints/694k_seed7_base.pt",
+          "data/param_learning_v0.4/replay-budget/checkpoints/149k_seed13_base.pt",
+          "data/param_learning_v0.4/replay-budget/checkpoints/149k_seed29_base.pt",
+          "data/param_learning_v0.4/replay-budget/checkpoints/149k_seed7_base.pt",
+          "data/param_learning_v0.4/replay-budget/checkpoints/694k_seed13_base.pt",
+          "data/param_learning_v0.4/replay-budget/checkpoints/694k_seed29_base.pt",
+          "data/param_learning_v0.4/replay-budget/checkpoints/694k_seed7_base.pt",
+          "data/param_learning_v0.4/version-condition/checkpoints/149k_seed13_base.pt",
+          "data/param_learning_v0.4/version-condition/checkpoints/149k_seed29_base.pt",
+          "data/param_learning_v0.4/version-condition/checkpoints/149k_seed7_base.pt",
+          "data/param_learning_v0.4/version-condition/checkpoints/694k_seed13_base.pt",
+          "data/param_learning_v0.4/version-condition/checkpoints/694k_seed29_base.pt",
+          "data/param_learning_v0.4/version-condition/checkpoints/694k_seed7_base.pt",
+          "data/param_learning_v0.5/checkpoints/149k_seed13_base.pt",
+          "data/param_learning_v0.5/checkpoints/149k_seed29_base.pt",
+          "data/param_learning_v0.5/checkpoints/149k_seed7_base.pt",
+          "data/param_learning_v0.5/checkpoints/694k_seed13_base.pt",
+          "data/param_learning_v0.5/checkpoints/694k_seed29_base.pt",
+          "data/param_learning_v0.5/checkpoints/694k_seed7_base.pt"
+        ],
+        "note": "用户 2026-12-23 明确授权从开源仓库下载资源；仅 data/models/Qwen3-0.6B/model.safetensors 经 HF 元数据哈希全量核对通过后允许；student_eval/m5_plan 零权重"
+      }
+    },
+    {
+      "name": "environment_snapshot",
+      "passed": true,
+      "detail": {
+        "cpu_count": 2,
+        "mem_gb": 3.94,
+        "disk_free_gb": 10167.33,
+        "gpu_available": false,
+        "gpu": "nvidia-smi not found",
+        "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35"
+      }
+    },
+    {
+      "name": "transformers_version_present",
+      "passed": true,
+      "detail": {
+        "installed": "5.24.1",
+        "note": "仅记录，不等于训练环境已验证"
+      }
+    },
+    {
+      "name": "authorization_boundary",
+      "passed": true,
+      "detail": {
+        "download_weights_authorized": true,
+        "training_authorized": true,
+        "inference_authorized": true,
+        "cloud_api_authorized": false,
+        "promotion_authorized": false,
+        "authorization_basis": "user: 继续完成项目，一切资源直接在开源仓库里面下载（2026-12-23）",
+        "real_model_execution_status": "AUTHORIZED_CPU_LOCAL"
+      }
+    }
+  ]
+}

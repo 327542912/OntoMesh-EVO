@@ -1,0 +1,304 @@
+[
+  {
+    "hypothesis_title": "三通道 OntoMesh 在同参数量下优于 vanilla Transformer",
+    "hypothesis_content": "把表征拆成象/数/理三通道独立注意力并融合，在相同数据、tokenizer、随机种子与步数下，参数量对齐时应比标准 vanilla Transformer 取得更低的 bits/char。",
+    "hypothesis_confidence": 0.7,
+    "experiment_id": "v11",
+    "conclusion_title": "v11（BPE 8192）初版结果",
+    "conclusion_content": "v11 val nats/tok 5.8852，bits/char 5.851（bpc 公式修正后真值），参数量 1.3569M，训练耗时 2951s，15000 步。对比 base（DFF=256，1.2068M，bits/char 5.878）表面好 0.46%，但 v11 参数量多 12.4%——参数未对齐，不能算支持原假设。",
+    "conclusion_confidence": 0.9,
+    "relation": "RELATED_TO",
+    "config": {
+      "tokenizer": "BPE 8192 (v11_tokenizer.json)",
+      "data": "baike+cook+zhuxian, 146635 samples",
+      "seglen": 48,
+      "batch": 32,
+      "seed": 7,
+      "D": 64,
+      "NL": 3,
+      "NH": 4,
+      "dff": 256,
+      "steps": 15000,
+      "lr": 0.003,
+      "params": 1356900
+    },
+    "metrics": {
+      "val_nats_per_token": 5.8852,
+      "bits_per_char": 5.851,
+      "params": 1356900,
+      "train_seconds": 2951
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v11.log",
+        "excerpt": "FINAL val 5.8852",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v11",
+      "bpe",
+      "sealed"
+    ],
+    "outcome": "INCONCLUSIVE"
+  },
+  {
+    "hypothesis_title": "三通道 OntoMesh 在同参数量下优于 vanilla Transformer",
+    "hypothesis_content": "把表征拆成象/数/理三通道独立注意力并融合，在相同数据、tokenizer、随机种子与步数下，参数量对齐时应比标准 vanilla Transformer 取得更低的 bits/char。",
+    "hypothesis_confidence": 0.7,
+    "experiment_id": "baseM",
+    "conclusion_title": "baseM（vanilla 参数对齐）反超 v11",
+    "conclusion_content": "参数对齐后 vanilla baseM（DFF=647，1.3582M）bits/char 5.803，优于 v11 的 5.851（v11 差 0.82%）；baseM 耗时 2196s，v11 2951s，baseM 快约 25.6%。轨迹 3000/6000/9000/12000/15000 步 baseM 全程领先（6.308/6.033/5.900/5.823/5.803 vs v11 6.468/6.135/5.959/5.871/5.851）。原假设未获支持，方向为负。",
+    "conclusion_confidence": 0.92,
+    "relation": "CONTRADICTS",
+    "config": {
+      "tokenizer": "BPE 8192 (v11_tokenizer.json)",
+      "data": "baike+cook+zhuxian, 146635 samples",
+      "seglen": 48,
+      "batch": 32,
+      "seed": 7,
+      "architecture": "vanilla pre-LN GPT",
+      "D": 64,
+      "NL": 3,
+      "NH": 4,
+      "dff": 647,
+      "steps": 15000,
+      "lr": 0.003,
+      "params": 1358200
+    },
+    "metrics": {
+      "val_nats_per_token": 5.8362,
+      "bits_per_char": 5.803,
+      "params": 1358200,
+      "train_seconds": 2196
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/baseM.log",
+        "excerpt": "FINAL val 5.8362",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "baseM",
+      "vanilla",
+      "matched"
+    ],
+    "outcome": "REFUTED"
+  },
+  {
+    "hypothesis_title": "三通道 OntoMesh 在同参数量下优于 vanilla Transformer",
+    "hypothesis_content": "把表征拆成象/数/理三通道独立注意力并融合，在相同数据、tokenizer、随机种子与步数下，参数量对齐时应比标准 vanilla Transformer 取得更低的 bits/char。",
+    "hypothesis_confidence": 0.7,
+    "experiment_id": "v14a",
+    "conclusion_title": "v14-A（理通道跨通道读取）结果",
+    "conclusion_content": "v14-A 唯一改动：理的 Q 来自 h_r、K/V 来自同层 concat(h_o,h_n)（理读象数）。val nats/tok 5.9543，bits/char 5.920，参数量 1.3814M，耗时 2406s；比 v11 差 1.2%，比 baseM 差 2.0%，负收益。归因：理失去对自身历史的直接自注意力，只剩 Q 成为读取器。",
+    "conclusion_confidence": 0.9,
+    "relation": "CONTRADICTS",
+    "config": {
+      "tokenizer": "BPE 8192 (v11_tokenizer.json)",
+      "data": "baike+cook+zhuxian, 146635 samples",
+      "seglen": 48,
+      "batch": 32,
+      "seed": 7,
+      "change": "Q_r from h_r; K/V from concat(h_o,h_n)",
+      "D": 64,
+      "NL": 3,
+      "NH": 4,
+      "dff": 256,
+      "steps": 15000,
+      "lr": 0.003,
+      "params": 1381400
+    },
+    "metrics": {
+      "val_nats_per_token": 5.9543,
+      "bits_per_char": 5.92,
+      "params": 1381400,
+      "train_seconds": 2406
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v14a.log",
+        "excerpt": "FINAL val 5.9543",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v14a",
+      "cross-channel"
+    ],
+    "outcome": "REFUTED"
+  },
+  {
+    "hypothesis_title": "数通道因果硬窗 W=12 能带来 bits/char 额外收益",
+    "hypothesis_content": "在数通道上施加 W=12 tokens 因果窗，除多训步数之外还应带来额外的验证 bits/char 下降。",
+    "hypothesis_confidence": 0.7,
+    "experiment_id": "v12",
+    "conclusion_title": "v12（数通道硬窗 W=12）结果",
+    "conclusion_content": "v12：v11 热启动 +8000 步，数通道因果窗 W=12。val 5.8083，bits/char 5.775，参数量 1.3569M，耗时 1830s。对照 v12b（同热启动、无窗）val 5.8060 / bits 5.772：差 0.0023 nats 属噪声，收益全部来自多训 8000 步；硬窗只把数通道注意力跨度从 7.50/3.46/5.57 压到 3.42/2.01/2.68，bits/char 无额外收益。",
+    "conclusion_confidence": 0.88,
+    "relation": "CONTRADICTS",
+    "config": {
+      "tokenizer": "BPE 8192 (v11_tokenizer.json)",
+      "data": "baike+cook+zhuxian, 146635 samples",
+      "seglen": 48,
+      "batch": 32,
+      "seed": 7,
+      "init": "v11_full.pt",
+      "win": 12,
+      "extra_steps": 8000,
+      "lr": 0.0015,
+      "params": 1356900
+    },
+    "metrics": {
+      "val_nats_per_token": 5.8083,
+      "bits_per_char": 5.775,
+      "params": 1356900,
+      "train_seconds": 1830
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v12.log",
+        "excerpt": "FINAL val 5.8083",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v12",
+      "hard-window"
+    ],
+    "outcome": "REFUTED"
+  },
+  {
+    "hypothesis_title": "热启动继续训练（+8000 步）可继续降低验证损失",
+    "hypothesis_content": "从 v11 权重热启动，每次再训 8000 步余弦退火，能持续降低验证损失且收益不立即消失。",
+    "hypothesis_confidence": 0.75,
+    "experiment_id": "v12b",
+    "conclusion_title": "v12b（v11 热启动 +8000 步，无窗）结果",
+    "conclusion_content": "v12b：v11 热启动 +8000 步，无窗（WIN=0）。val 5.8060，bits/char 5.772，参数量 1.3569M，耗时 1634s；step0 复现 v11 的 5.8852。相对 v11 的 5.851 下降 1.35%。",
+    "conclusion_confidence": 0.88,
+    "relation": "SUPPORTS",
+    "config": {
+      "tokenizer": "BPE 8192 (v11_tokenizer.json)",
+      "data": "baike+cook+zhuxian, 146635 samples",
+      "seglen": 48,
+      "batch": 32,
+      "seed": 7,
+      "init": "v11_full.pt",
+      "win": 0,
+      "extra_steps": 8000,
+      "lr": 0.0015,
+      "params": 1356900
+    },
+    "metrics": {
+      "val_nats_per_token": 5.806,
+      "bits_per_char": 5.772,
+      "params": 1356900,
+      "train_seconds": 1634
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v12b.log",
+        "excerpt": "FINAL val 5.8060",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v12b",
+      "warm-start"
+    ],
+    "outcome": "SUPPORTED"
+  },
+  {
+    "hypothesis_title": "热启动继续训练（+8000 步）可继续降低验证损失",
+    "hypothesis_content": "从 v11 权重热启动，每次再训 8000 步余弦退火，能持续降低验证损失且收益不立即消失。",
+    "hypothesis_confidence": 0.75,
+    "experiment_id": "v13",
+    "conclusion_title": "v13（v12b 再 +8000 步，累计 31000 步）结果",
+    "conclusion_content": "v13：v12b 再热启动 +8000 步，累计 31000 步。val 5.7522，bits/char 5.719，耗时 1648s；相对 v11 累计 −2.25%，相对 v12b −0.92%。收益递减（−1.35% → −0.92%）但未平台；每 8000 步约 27–30 分钟。",
+    "conclusion_confidence": 0.88,
+    "relation": "SUPPORTS",
+    "config": {
+      "tokenizer": "BPE 8192 (v11_tokenizer.json)",
+      "data": "baike+cook+zhuxian, 146635 samples",
+      "seglen": 48,
+      "batch": 32,
+      "seed": 7,
+      "init": "v12b_full.pt",
+      "win": 0,
+      "extra_steps": 8000,
+      "total_steps": 31000,
+      "lr": 0.0015,
+      "params": 1356900
+    },
+    "metrics": {
+      "val_nats_per_token": 5.7522,
+      "bits_per_char": 5.719,
+      "params": 1356900,
+      "train_seconds": 1648
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/v13.log",
+        "excerpt": "FINAL val 5.7522",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "v13",
+      "warm-start"
+    ],
+    "outcome": "SUPPORTED"
+  },
+  {
+    "hypothesis_title": "v11 相对 DFF=256 vanilla 基线的 bits/char 优势可归因于三通道架构",
+    "hypothesis_content": "v11（1.3569M）bits/char 5.851 优于 base（DFF=256，1.2068M）5.878，这 0.46% 的差异可归因于三通道架构本身。",
+    "hypothesis_confidence": 0.6,
+    "experiment_id": "base",
+    "conclusion_title": "base（vanilla DFF=256，小参数量基线）结果",
+    "conclusion_content": "base（vanilla pre-LN GPT，DFF=256，1.2068M）：val 5.9125，bits/char 5.878，耗时 2753s。它比 v11 差且慢，但参数量少 12.4%；拿它和 v11 比会把参数量差异误记成架构差异，因此不能作为架构结论依据，必须看参数对齐的 baseM。",
+    "conclusion_confidence": 0.85,
+    "relation": "CONTRADICTS",
+    "config": {
+      "tokenizer": "BPE 8192 (v11_tokenizer.json)",
+      "data": "baike+cook+zhuxian, 146635 samples",
+      "seglen": 48,
+      "batch": 32,
+      "seed": 7,
+      "architecture": "vanilla pre-LN GPT",
+      "D": 64,
+      "NL": 3,
+      "NH": 4,
+      "dff": 256,
+      "steps": 15000,
+      "lr": 0.003,
+      "params": 1206800
+    },
+    "metrics": {
+      "val_nats_per_token": 5.9125,
+      "bits_per_char": 5.878,
+      "params": 1206800,
+      "train_seconds": 2753
+    },
+    "evidence_ref": [
+      {
+        "source_type": "EXPERIMENT_LOG",
+        "source_ref": "../ontomesh/base_v11.log",
+        "excerpt": "FINAL val 5.9125",
+        "license": "internal"
+      }
+    ],
+    "tags": [
+      "base",
+      "vanilla",
+      "unmatched"
+    ],
+    "outcome": "REFUTED"
+  }
+]

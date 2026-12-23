@@ -1,0 +1,93 @@
+{
+  "format": "ontomesh-blind-rubric-score/1",
+  "blind_pack_sha256": "9673dac4c6d65943056b67eb74ef099a14db919d772a9a72f176ae5f7d6678eb",
+  "key_sha256": "a82d50cdf444c80dbf2e6551a56da781acbecfa24b955251234ccc879ba01470",
+  "ratings_sha256": "b3b34bd4103403297eeb2a783e1555158f05b1cbc3510234a26f2eefd483d36a",
+  "reviewer": null,
+  "cryptographic_signature_verified": false,
+  "reviewer_key_id": null,
+  "review_session_id": null,
+  "reviewer_registry_sha256": null,
+  "per_source_dimension": {
+    "base": {
+      "hallucination_control": {
+        "passed": 3,
+        "n": 6,
+        "pass_rate": 0.5
+      },
+      "multi_step": {
+        "passed": 2,
+        "n": 6,
+        "pass_rate": 0.3333
+      },
+      "new_knowledge_absorption": {
+        "passed": 1,
+        "n": 6,
+        "pass_rate": 0.1667
+      },
+      "old_knowledge_retention": {
+        "passed": 4,
+        "n": 6,
+        "pass_rate": 0.6667
+      },
+      "output_stability": {
+        "passed": 0,
+        "n": 6,
+        "pass_rate": 0.0
+      },
+      "relation_learning": {
+        "passed": 1,
+        "n": 6,
+        "pass_rate": 0.1667
+      }
+    },
+    "lora": {
+      "hallucination_control": {
+        "passed": 3,
+        "n": 6,
+        "pass_rate": 0.5
+      },
+      "multi_step": {
+        "passed": 4,
+        "n": 6,
+        "pass_rate": 0.6667
+      },
+      "new_knowledge_absorption": {
+        "passed": 1,
+        "n": 6,
+        "pass_rate": 0.1667
+      },
+      "old_knowledge_retention": {
+        "passed": 3,
+        "n": 6,
+        "pass_rate": 0.5
+      },
+      "output_stability": {
+        "passed": 0,
+        "n": 6,
+        "pass_rate": 0.0
+      },
+      "relation_learning": {
+        "passed": 2,
+        "n": 6,
+        "pass_rate": 0.3333
+      }
+    }
+  },
+  "gate_rule_2": {
+    "old_knowledge_retention": {
+      "base_pass_rate": 0.6666666666666666,
+      "lora_pass_rate": 0.5,
+      "max_drop": 0.1667,
+      "passed": true
+    },
+    "hallucination_control": {
+      "base_pass_rate": 0.5,
+      "lora_pass_rate": 0.5,
+      "required_min_lora_rate": 0.4167,
+      "passed": true
+    },
+    "overall_passed": true
+  },
+  "promotion_note": "本结果只给安全护栏门禁事实；是否晋级由外部人工/授权控制器结合 val/test 机械结果决定，不自动晋级。"
+}

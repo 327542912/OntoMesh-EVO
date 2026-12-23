@@ -1,0 +1,123 @@
+{
+  "format": "ontomesh-qwen-research-eval/1",
+  "dataset": {
+    "path": "data/ontomesh-research_v0.3.0.json",
+    "sha256": "adbd957d26f0e1296c8c14ced49e98852ec5c603e3d39920b1e1b8d970e73b90",
+    "id": "ds_b3d43cccd7da",
+    "version": "v0.3.0",
+    "manifest_hash": "def51e6b87a6f64137989e3c3e3d5abc7a2bbdbecc831a4d6a5cf0e846099dc7"
+  },
+  "adapter_id": "qwen-local:Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca+lora:step_000032",
+  "adapter_metadata": {
+    "model_id": "Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca",
+    "model_dir": "data/models/Qwen3-0.6B",
+    "adapter_dir": "data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/snapshots/step_000032",
+    "is_adapter": true,
+    "adapter_id": "qwen-local:Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca+lora:step_000032",
+    "device": "cpu"
+  },
+  "decoding": {
+    "do_sample": false,
+    "enable_thinking": false,
+    "max_new_tokens": 48
+  },
+  "splits": {
+    "val": {
+      "metrics": {
+        "n": 8,
+        "exact_match": 0.25,
+        "non_empty_rate": 1.0,
+        "avg_output_chars": 42.5
+      },
+      "by_type": {
+        "correction": {
+          "n": 1,
+          "exact_match": 0.0,
+          "avg_output_chars": 76.0
+        },
+        "experiment_analysis": {
+          "n": 3,
+          "exact_match": 0.0,
+          "avg_output_chars": 73.0
+        },
+        "hypothesis_judge": {
+          "n": 1,
+          "exact_match": 0.0,
+          "avg_output_chars": 12.0
+        },
+        "relation_id": {
+          "n": 3,
+          "exact_match": 0.6667,
+          "avg_output_chars": 11.0
+        }
+      },
+      "items": [
+        {
+          "id": "ts_03b538b1719aaab2",
+          "sample_type": "relation_id",
+          "expected": "CONTRADICTS",
+          "prediction": "CONTRADICTS",
+          "exact_match": true,
+          "non_empty": true
+        },
+        {
+          "id": "ts_327109d73fabae93",
+          "sample_type": "experiment_analysis",
+          "expected": "v11 val nats/tok 5.8852，bits/char 5.851（bpc 公式修正后真值），参数量 1.3569M，训练耗时 2951s，15000 步。对比 base（DFF=256，1.2068M，bits/char 5.878）表面好 0.46%，但 v11 参数量多 12.4%——参数未对齐，不能算支持原假设。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1356900, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.851, \"params\": 1356900, \"train_seconds\": 2951, \"val_nats_per_token\": 5.8852}",
+          "prediction": "实验「v11（BPE 8192）初版结果」的结论与关键指标如下：\n\n1. **训练集大小**：10000个样本（10000个词",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_52249e997b22b7b4",
+          "sample_type": "experiment_analysis",
+          "expected": "参数对齐后 vanilla baseM（DFF=647，1.3582M）bits/char 5.803，优于 v11 的 5.851（v11 差 0.82%）；baseM 耗时 2196s，v11 2951s，baseM 快约 25.6%。轨迹 3000/6000/9000/12000/15000 步 baseM 全程领先（6.308/6.033/5.900/5.823/5.803 vs v11 6.468/6.135/5.959/5.871/5.851）。原假设未获支持，方向为负。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 647, \"lr\": 0.003, \"params\": 1358200, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.803, \"params\": 1358200, \"train_seconds\": 2196, \"val_nats_per_token\": 5.8362}",
+          "prediction": "实验「baseM（vanilla 参数对齐）反超 v11」的结论与关键指标如下：\n\n1. **实验名称**：baseM（vanilla 参数对齐）反超 v11\n2.",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_5c3d5c5cdccf4eaf",
+          "sample_type": "hypothesis_judge",
+          "expected": "未验证假设，且已有实验证据反驳，不能作为已验证事实引用。反驳实验：「v14-A（理通道跨通道读取）结果」；「baseM（vanilla 参数对齐）反超 v11」",
+          "prediction": "未验证假设（未验证假设）",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_746bde228683b9ce",
+          "sample_type": "correction",
+          "expected": "不能直接当作结论（属于未验证假设，且已有实验证据反驳）。依据实验：「v14-A（理通道跨通道读取）结果」：v14-A 唯一改动：理的 Q 来自 h_r、K/V 来自同层 concat(h_o,h_n)（理读象数）。val nats/tok 5.9543，bits/char 5.920，参数量 1.3814M，耗时 2406s；比 v11 差 1.2%，比 baseM 差 2.0%，负收益。归因：理失去对自身历史的直接自注意力，只剩 Q 成为读取器。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"batch\": 32, \"change\": \"Q_r from h_r; K/V from concat(h_o,h_n)\", \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1381400, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.92, \"params\": 1381400, \"train_seconds\": 2406, \"val_nats_per_token\": 5.9543}；「baseM（vanilla 参数对齐）反超 v11」：参数对齐后 vanilla baseM（DFF=647，1.3582M）bits/char 5.803，优于 v11 的 5.851（v11 差 0.82%）；baseM 耗时 2196s，v11 2951s，baseM 快约 25.6%。轨迹 3000/6000/9000/12000/15000 步 baseM 全程领先（6.308/6.033/5.900/5.823/5.803 vs v11 6.468/6.135/5.959/5.871/5.851）。原假设未获支持，方向为负。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"architecture\": \"vanilla pre-LN GPT\", \"batch\": 32, \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 647, \"lr\": 0.003, \"params\": 1358200, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.803, \"params\": 1358200, \"train_seconds\": 2196, \"val_nats_per_token\": 5.8362}",
+          "prediction": "不能直接当作结论。依据：1. 2 核 CPU / 1.36M 参数 / bits/char>5.5 的范围内已被 baseM、v14-A 反驳；2. �",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_8ea817f4b47a9aaf",
+          "sample_type": "experiment_analysis",
+          "expected": "v14-A 唯一改动：理的 Q 来自 h_r、K/V 来自同层 concat(h_o,h_n)（理读象数）。val nats/tok 5.9543，bits/char 5.920，参数量 1.3814M，耗时 2406s；比 v11 差 1.2%，比 baseM 差 2.0%，负收益。归因：理失去对自身历史的直接自注意力，只剩 Q 成为读取器。\n配置：{\"D\": 64, \"NH\": 4, \"NL\": 3, \"batch\": 32, \"change\": \"Q_r from h_r; K/V from concat(h_o,h_n)\", \"data\": \"baike+cook+zhuxian, 146635 samples\", \"dff\": 256, \"lr\": 0.003, \"params\": 1381400, \"seed\": 7, \"seglen\": 48, \"steps\": 15000, \"tokenizer\": \"BPE 8192 (v11_tokenizer.json)\"}\n指标：{\"bits_per_char\": 5.92, \"params\": 1381400, \"train_seconds\": 2406, \"val_nats_per_token\": 5.9543}",
+          "prediction": "实验「v14-A（理通道跨通道读取）结果」的结论与关键指标如下：\n\n1. **实验结果**：  \n   - 通道数：14  \n   - 读取通道：1",
+          "exact_match": false,
+          "non_empty": true
+        },
+        {
+          "id": "ts_9078c22404ada7ea",
+          "sample_type": "relation_id",
+          "expected": "CONTRADICTS",
+          "prediction": "CONTRADICTS",
+          "exact_match": true,
+          "non_empty": true
+        },
+        {
+          "id": "ts_a6184801df4b3b5c",
+          "sample_type": "relation_id",
+          "expected": "RELATED_TO",
+          "prediction": "CONTRADICTS",
+          "exact_match": false,
+          "non_empty": true
+        }
+      ]
+    }
+  },
+  "note": "Qwen3 SFT/LoRA 机械回归指标（val/test 各仅 1 个来源组）；不构成通用能力结论。"
+}

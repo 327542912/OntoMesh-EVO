@@ -1,0 +1,299 @@
+[
+  {
+    "node_type": "CONCEPT",
+    "title": "三通道 OntoMesh 架构",
+    "content": "一种把表征拆成象/数/理三条独立因果注意力通道的 Transformer 变体：共享基底 h 经三投影得到 h象/h数/h理；象与理通道无位置编码，数通道加正弦绝对 PE；三路各自残差+LN 后 concat 经 wf 融合，送入 FFN(GELU)，再经 po/pn/pr 回投三通道；末层融合向量 b 经 head 输出。边界：当前 2 核 CPU 阶段封存结论是参数对齐后 vanilla baseM（bits/char 5.803）优于 v11（5.851），架构优越性未获支持，只允许 GPU 阶段按契约重启验证。",
+    "confidence": 0.93,
+    "tags": [
+      "concept",
+      "architecture",
+      "sealed"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§1 研究对象与核心假设",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.B 架构优越性不成立",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "bits/char（每字符比特数）",
+    "content": "把验证集平均负对数似然换算成每字符比特数的评价指标，是跨词表、跨 tokenizer 模型唯一可直接比较的语言建模指标（公式口径见封存报告：bpc 应除以 CPT，而不是乘 CPT）。边界：跨词表时 nats/token 不可直接比较；bits/char 更低不等于推理能力强，也不能单独作为模型能力结论。",
+    "confidence": 0.92,
+    "tags": [
+      "concept",
+      "metric",
+      "methodology"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§2 完整实验表 表注 bits/char",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§4 自我纠错总账 v11 bpc 公式",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "参数对齐（公平对照）",
+    "content": "比较不同架构前必须对齐参数量（并记录 FLOPs、数据、tokenizer、seed、步数等训练预算）的方法论约束。本阶段 v11 参数量 1.3569M 比 base 1.2068M 多 12.4%，表面好 0.46% 不能算支持；对齐到 baseM 1.3582M 后 vanilla 5.803 反超 v11 5.851。边界：对齐容差与可训练参数口径必须预先记录，参数对齐也不等于 FLOPs 对齐。",
+    "confidence": 0.93,
+    "tags": [
+      "concept",
+      "methodology",
+      "fair-comparison"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.B 参数对齐后 baseM 反超",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§6 实验契约与硬约束",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "热启动继续训练（warm-start）",
+    "content": "以已训练好的模型权重为起点继续训练的策略：本阶段 v12/v12b 从 v11 热启动 +8000 步，v13 再 +8000 步（累计 31000 步），bits/char 5.851→5.772→5.719，是封存报告中唯一有效的杠杆，但收益递减且尚未平台。边界：热启动不改变架构，不能用来证明三通道架构优越；步数、学习率调度与初始化 checkpoint 必须记录。",
+    "confidence": 0.9,
+    "tags": [
+      "concept",
+      "training-strategy",
+      "sealed"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§2 实验表 v12/v12b/v13",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A 热启动继续训练",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "eval-time 前向干预（消融）",
+    "content": "在推理阶段关闭某个通道的注意力或移除某通道的位置编码（PE），观察验证损失变化的诊断方法：v11 去数通道 PE→19.6 nats 崩溃，关数注意力→15.1，关象→7.29，关理→6.47。边界：eval-time 零化或关闭只证明模型依赖该组件，不证明该组件有独立功能；功能独立性需要重新训练后的 retrained ablation。",
+    "confidence": 0.9,
+    "tags": [
+      "concept",
+      "diagnostics",
+      "ablation"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A eval-time 干预",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§4 自我纠错总账 eval-time 零化",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "来源组隔离（Group Split）",
+    "content": "构建训练/验证/测试划分时，用并查集把样本来源的节点、关系、证据连通分量划为一个来源组，同组样本整组进入同一 split，以防同一来源泄漏到不同划分。边界：只检查来源连通泄漏与规范化完全重复指纹（verify 里的 source_leakage 检查），不检查语义相似泄漏；来源组很少时 val/test 可能各只有 1 个来源组。",
+    "confidence": 0.9,
+    "tags": [
+      "concept",
+      "data-governance",
+      "leakage"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "learning/dataset_registry.py",
+        "excerpt": "compute_source_groups + source_leakage verify",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "OntoMesh-EVO_任务计划_v1.0.md",
+        "excerpt": "§7 评估体系 来源组隔离",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "假设—实验—反证关系",
+    "content": "OntoMesh EVO 的知识对象关系：EXPERIMENT 节点以 SUPPORTS 或 CONTRADICTS 关系指向 HYPOTHESIS 节点，并携带 evidence_ids 追溯实验日志或文档；被反驳的假设仍保留为假设而不能当已验证事实引用，纠错样本由 CONTRADICTS 关系生成。边界：关系必须有非空证据；反驳与支持关系不能替代人工确认，也不能把相关性当因果。",
+    "confidence": 0.9,
+    "tags": [
+      "concept",
+      "knowledge-graph",
+      "falsification"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "learning/ingest.py",
+        "excerpt": "ingest_experiment SUPPORTS/CONTRADICTS",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "core/types.py",
+        "excerpt": "RelationType SUPPORTS/CONTRADICTS",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "语言建模评测指标",
+    "content": "评估语言模型的一组指标与方法：跨词表唯一可直接比较的是 bits/char（每字符比特数），并配合专项探针集（长程依赖、因果推理等）、回归测试套件与 OntoMesh 专项集；bits/char 更低不等于推理能力强，不能单独作为结论。边界：评估集须与训练集按版本和来源隔离。",
+    "confidence": 0.9,
+    "tags": [
+      "concept",
+      "evaluation",
+      "methodology"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "OntoMesh-EVO_任务计划_v1.0.md",
+        "excerpt": "§7 评估体系 语言建模 bits/char 专项探针",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A 判读纪律 bits/char 降不等于推理升",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "公平对照实验契约",
+    "content": "比较模型架构时必须遵守的预注册约束：同一原始底座 checkpoint 出发、对齐总参数量/可训练参数量/训练 FLOPs/序列长度/优化器/步数/tokenizer、≥3 随机种子并报告均值与标准差、主实验用全参或明确定义范围的半全参、同参数同 FLOPs 下未见 ≥+2% 收益不进入下一轮。边界：LoRA 仅可用于辅助验证，不能作为架构有效性结论证据。",
+    "confidence": 0.92,
+    "tags": [
+      "concept",
+      "contract",
+      "methodology"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "OntoMesh-EVO_任务计划_v1.0.md",
+        "excerpt": "§6.A 架构实验契约",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§6 重启条件与 GPU 版实验矩阵 硬约束",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "模型诊断方法",
+    "content": "用于判断模型机制与能力的一类诊断手段：eval-time 前向干预（关闭通道注意力或移除某通道 PE）、注意力跨度统计、表征余弦相似度、专项探针（长程依赖/实体消歧/因果推理）等。边界：eval-time 零化只证明依赖不证明独立功能（需 retrained ablation）；bits/char 下降不等于推理能力上升。",
+    "confidence": 0.9,
+    "tags": [
+      "concept",
+      "diagnostics"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "OntoMesh-EVO_任务计划_v1.0.md",
+        "excerpt": "§7 评估体系 专项探针 通道探针",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A 机制诊断 干预/跨度/余弦",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "训练策略",
+    "content": "训练过程中的策略与预算安排，包括热启动继续训练、学习率调度（如 cosine）、训练步数、随机种子与 batch/序列长度等配置。本阶段封存报告显示热启动继续训练是唯一有效杠杆（5.851→5.772→5.719，收益递减未平台），其他架构改动未带来 bits/char 收益。边界：训练策略收益不能归因于架构优越性。",
+    "confidence": 0.9,
+    "tags": [
+      "concept",
+      "training-strategy"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§2 实验表 同配置训练策略",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A 热启动继续训练 唯一有效杠杆",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "node_type": "CONCEPT",
+    "title": "模型架构",
+    "content": "模型结构类型与变体类别，例如标准 vanilla Transformer 与三通道 OntoMesh 架构（由共享基底三投影到三条独立因果注意力通道再融合）。边界：架构优劣必须在参数/FLOPs 对齐、同数据/tokenizer/seed、多种子与预注册停止规则下比较，不能由单次 loss 或未对齐结果下结论。",
+    "confidence": 0.9,
+    "tags": [
+      "concept",
+      "architecture"
+    ],
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "OntoMesh-EVO_任务计划_v1.0.md",
+        "excerpt": "§6.A 架构实验契约 同底座起点",
+        "license": "internal"
+      },
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§1 研究对象 共享基底三投影三通道",
+        "license": "internal"
+      }
+    ]
+  }
+]

@@ -1,0 +1,211 @@
+{
+  "format": "ontomesh-cycle-evidence-package/1",
+  "cycle_id": "cyc_0df5fc9435ab2529",
+  "base_model_id": "ckpt_2d723b662457df84",
+  "adapter_model_id": "lora_49a14a099fc93e7a",
+  "cycle_record_sha256": "d9e4bcdb44e540b8466e47dd382a544be60432b6dc41394596c9ecb778c4efe0",
+  "gate_report_sha256": "2eb06a4a5b2876bfe595f7ecbd87578316e30f59c0ac58f9cc5500a78d506718",
+  "gate_status": "EVAL_PENDING",
+  "human_decision_present": false,
+  "sections": {
+    "input": {
+      "status": "PRESENT",
+      "entries": [
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m6_cycles/v0.1/cyc_0df5fc9435ab2529/record.json",
+          "status": "PRESENT",
+          "sha256": "d9e4bcdb44e540b8466e47dd382a544be60432b6dc41394596c9ecb778c4efe0",
+          "size": 1186
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/ontomesh-research_v0.3.0.json",
+          "status": "PRESENT",
+          "sha256": "adbd957d26f0e1296c8c14ced49e98852ec5c603e3d39920b1e1b8d970e73b90",
+          "size": 89816
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_sft_v0.1/manifest.json",
+          "status": "PRESENT",
+          "sha256": "9d1b4a58ed533b3996af24eadde149f028d77c58fe089d127d1d7448adf11b74",
+          "size": 4440
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_sft_v0.1/train_v0.1.jsonl",
+          "status": "PRESENT",
+          "sha256": "47f42ee486a4ff547f5a56f142c29efc8a43acd0ef93f9c5f9e2f16a90cad610",
+          "size": 157890
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_formal_record_v0.1.json",
+          "status": "PRESENT",
+          "sha256": "d0c2d8b8053c94c0a1073b077071da299b83b912ecdfaef54284545b89da29e0",
+          "size": 13063
+        }
+      ]
+    },
+    "training": {
+      "status": "PRESENT",
+      "entries": [
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/run_manifest.json",
+          "status": "PRESENT",
+          "sha256": "502ea410c9454852b96268bfdc5eae84f26c61837e392b91a47007a292a18eb1",
+          "size": 2128
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/train_log.jsonl",
+          "status": "PRESENT",
+          "sha256": "f81cabde811a9a6964c366cee3d2996924a9ca1982d1734c70766f0986e1f57b",
+          "size": 3987
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/snapshots/step_000032/adapter_config.json",
+          "status": "PRESENT",
+          "sha256": "891969f73032334321138b0692347367addefc1094f2cc54c3879657ea919fd8",
+          "size": 407
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m5c_qwen_lora_runs/qwen3_0.6b_lora_r8_a16_seed7_64steps/snapshots/step_000032/adapter_model.pt",
+          "status": "PRESENT",
+          "sha256": "9e7d5a5a854e29620ffe91be27bd623c0ab423baf45053d7dade38ac772e8714",
+          "size": 20313211
+        }
+      ]
+    },
+    "evaluation": {
+      "status": "PRESENT",
+      "entries": [
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_val_eval_v0.1/base_val.json",
+          "status": "PRESENT",
+          "sha256": "dbb59788aece8146b82e1308c5dfc9e70caf4e336aa80796c183097af67662aa",
+          "size": 8283
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_val_eval_v0.1/lora_step032_val.json",
+          "status": "PRESENT",
+          "sha256": "7f4fa51a2bfd619ecc62b601555790b3679c8e2ca433e20f4b8abfc04514d7ec",
+          "size": 8204
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_val_eval_v0.1/base_test.json",
+          "status": "PRESENT",
+          "sha256": "4a581edc1d3b9be75c73bca12e2a693284643da6e91ecbd813d329fd5d24f067",
+          "size": 4761
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_val_eval_v0.1/lora_step032_test.json",
+          "status": "PRESENT",
+          "sha256": "562b05bccb832f314d8ae2b031f7d642f1cf059bf57ff1d913688b64a2a09787",
+          "size": 4272
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5b_baseline_v0.1/qwen3_0.6b_baseline_v0.2_metrics/base_v0.2_metrics/report.json",
+          "status": "PRESENT",
+          "sha256": "f2abf05343e1a6b2bcd6abe5019f1204a82e2d20a4cd59f30338a910d474d96e",
+          "size": 5822
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_lora_eval_v0.1/qwen3_0.6b_lora_r8_a16_64steps_step32_probe_v0.2_metrics/step32_v0.2_metrics/report.json",
+          "status": "PRESENT",
+          "sha256": "9e5cab37ec57ef51f20ac897915ae255d2522fcf1103ba7ccc6e6f3bbcdab0aa",
+          "size": 5723
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_train_fit_v0.1/base_train_fit.json",
+          "status": "PRESENT",
+          "sha256": "da17d9779cc8d287125e5909b6507489f20c7548a2eaf157b46f8dbd3d1b37fb",
+          "size": 1822
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_train_fit_v0.1/step32_train_fit.json",
+          "status": "PRESENT",
+          "sha256": "88f31c355e9478c72d61da87f13f7f4fec8794edb779b7a4e341d089599859fc",
+          "size": 1888
+        }
+      ]
+    },
+    "safety": {
+      "status": "PRESENT",
+      "entries": [
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m6_cycles/v0.1/cyc_0df5fc9435ab2529/gate_pending_blind.json",
+          "status": "PRESENT",
+          "sha256": "2eb06a4a5b2876bfe595f7ecbd87578316e30f59c0ac58f9cc5500a78d506718",
+          "size": 1275
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_blind_rubric_v0.1/step32_vs_base_v0.2/handoff_manifest_v1.1.json",
+          "status": "PRESENT",
+          "sha256": "afae411f3a996d41855adb6c0e2065d76dcd9874faef978e65b596c09fcc7155",
+          "size": 1771
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_blind_rubric_v0.1/step32_vs_base_v0.2/blind_pack.json",
+          "status": "PRESENT",
+          "sha256": "9673dac4c6d65943056b67eb74ef099a14db919d772a9a72f176ae5f7d6678eb",
+          "size": 50813
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_blind_rubric_v0.1/step32_vs_base_v0.2/blind_review.md",
+          "status": "PRESENT",
+          "sha256": "0c550ee7cee4dea85bcd93f1c739b6cadd7a02d748d56f9bdd8ca24dc42f07c4",
+          "size": 45035
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/student_eval/m5c_blind_rubric_v0.1/step32_vs_base_v0.2/ratings_template.json",
+          "status": "PRESENT",
+          "sha256": "ec2f2d4404938291b89604b0db67b17a86ce4583d138331998cbadca040d2c70",
+          "size": 5004
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m6_cycles/authorized_principals_v0.1.json",
+          "status": "PRESENT",
+          "sha256": "fc05ae276ffc4c2912783697a0151d58a4df672df0bc2352b9cfd103ac580c51",
+          "size": 284
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m6_cycles/v0.1/cyc_0df5fc9435ab2529/gate_audit_ledger.jsonl",
+          "status": "PRESENT",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m6_cycles/v0.1/cyc_0df5fc9435ab2529/gate_audit_ledger.jsonl.head.json",
+          "status": "PRESENT",
+          "sha256": "8d0aa36b575cd86582a2142aca535a38b26edd6766a0e230a3553c3532dfb132",
+          "size": 276
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m6_anchors/cyc_0df5fc9435ab2529/head_0.json",
+          "status": "PRESENT",
+          "sha256": "c19c73c31cafeb08bb0934cfe27044ec478bbd8584fb0f9bddfc1cec5e0771e1",
+          "size": 284
+        },
+        {
+          "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/M5-C_M6_门禁对抗测试报告_v1.0.md",
+          "status": "PRESENT",
+          "sha256": "4fd2b2669da8737916196606894ffa4ec58dec4012b472d397b1d3f01cf1cfc2",
+          "size": 4480
+        }
+      ]
+    },
+    "decision": {
+      "status": "MISSING",
+      "entries": []
+    },
+    "next_state": {
+      "status": "MISSING",
+      "entries": []
+    }
+  },
+  "missing_sections": [
+    "decision",
+    "next_state"
+  ],
+  "status": "INCOMPLETE_EVIDENCE",
+  "auto_promotion": false,
+  "note": "证据包只归档可核验哈希；缺失段不补造，不自动晋级/审批/合并知识。",
+  "package_sha256": "sha256:b254a57ea7f2c4c2af8cf38dc258859ae864fa117fc4548e3ac6e84e7e9b5448",
+  "evidence_id": "evd_b254a57ea7f2c4c2"
+}

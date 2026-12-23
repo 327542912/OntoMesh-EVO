@@ -1,0 +1,13 @@
+{
+  "version": "v0.1",
+  "status": "FROZEN",
+  "frozen_at": "2026-12-22",
+  "scope": "当前 2 核 CPU / 4GB 内存 / PyTorch 2.15.0+cpu / Tiny GPT 实现与合成 token 测量负载下的默认起点；不是其他 CPU 或其他数据集的通用保证。",
+  "defaults": {
+    "149k": {"params_measured": 149184, "batch_size": [4, 8], "seq_len": [128, 256], "position": "常规机制实验默认起点", "checkpoint_every_steps": 100},
+    "694k": {"params_measured": 694400, "batch_size": [2, 4], "seq_len": [128, 256], "position": "中等规模机制对照", "checkpoint_every_steps": 100},
+    "2.03m": {"params_measured": 2028864, "batch_size": "视实验需要", "seq_len": "视实验需要", "position": "小规模对照，不作默认配置", "checkpoint_every_steps": 100}
+  },
+  "evidence": ["data/cpu_pilot/cpu-boundary-v0.1.json", "data/cpu_pilot/continuity_v0.1/report.json", "data/cpu_pilot/real-data-overhead-v0.1.json"],
+  "does_not_grant": ["下载 Qwen 权重", "启动 GPU 任务", "修改 M5 冻结计划"]
+}

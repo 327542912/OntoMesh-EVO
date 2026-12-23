@@ -1,0 +1,216 @@
+{
+  "version": "v0.1",
+  "audited_at": "2026-12-22",
+  "audit_method": "HuggingFace 官方 API (api/models/deepseek-ai/<repo>?blobs=true) + 下载 raw LICENSE/README.md/config.json 原文归档（未下载任何权重）",
+  "common_license_sha256": "1c8f573e830ca9b3ebfeb7ace1823146e22b66f99ee223840e7637c9e745e1c7",
+  "models": [
+    {
+      "id": "DeepSeek-R1-Distill-Qwen-7B",
+      "slug": "r1_distill_qwen_7b",
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+      "last_modified": "2025-02-24T03:32:20.000Z",
+      "license": "MIT",
+      "license_file": "candidates/r1_distill_qwen_7b__LICENSE.txt",
+      "base_model": "Qwen2.5-Math-7B",
+      "base_license": "Apache-2.0（HF API cardData.license=apache-2.0；R1 README 亦载明 Qwen-2.5 系原为 Apache 2.0）",
+      "params": "7B 级 dense（Qwen2ForCausalLM：28 层，hidden 3584，heads 28，vocab 152064）",
+      "weight_format": "safetensors, bfloat16, 2 shards",
+      "weights_gb": 15.2,
+      "context_length": 131072,
+      "quantization_options": [
+        "官方 bf16 权重",
+        "第三方 4-bit/8-bit 量化（AWQ/GPTQ/GGUF；属衍生权重，需另记来源与哈希，本审计未核任何第三方量化件）"
+      ],
+      "recommended_frameworks": [
+        "vLLM",
+        "SGLang",
+        "llama.cpp（需 GGUF）",
+        "Transformers"
+      ],
+      "min_deploy": {
+        "bf16": {
+          "min_vram_gb": 24,
+          "min_gpu_count": 1,
+          "ram_gb": 16,
+          "disk_gb": 30,
+          "note": "估算：权重 15.2GB + KV/激活/框架开销；24GB 单卡（3090/4090）可行"
+        },
+        "4bit_est": {
+          "min_vram_gb": 12,
+          "min_gpu_count": 1,
+          "ram_gb": 16,
+          "disk_gb": 20,
+          "note": "估算：4-bit 权重约 5–6GB；质量与精度损失未验证，须单独登记"
+        }
+      },
+      "screening_24q_suitable": true,
+      "tier": "低成本首测候选"
+    },
+    {
+      "id": "DeepSeek-R1-Distill-Qwen-14B",
+      "slug": "r1_distill_qwen_14b",
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+      "revision": "1df8507178afcc1bef68cd8c393f61a886323761",
+      "last_modified": "2025-02-24T03:31:45.000Z",
+      "license": "MIT",
+      "license_file": "candidates/r1_distill_qwen_14b__LICENSE.txt",
+      "base_model": "Qwen2.5-14B",
+      "base_license": "Apache-2.0（HF API cardData.license=apache-2.0；R1 README 亦载明 Qwen-2.5 系原为 Apache 2.0）",
+      "params": "14B 级 dense（Qwen2ForCausalLM：48 层，hidden 5120，heads 40，vocab 152064）",
+      "weight_format": "safetensors, bfloat16, 4 shards",
+      "weights_gb": 29.5,
+      "context_length": 131072,
+      "quantization_options": [
+        "官方 bf16 权重",
+        "第三方 4-bit/8-bit 量化（需另记来源与哈希，本审计未核）"
+      ],
+      "recommended_frameworks": [
+        "vLLM",
+        "SGLang",
+        "llama.cpp（需 GGUF）",
+        "Transformers"
+      ],
+      "min_deploy": {
+        "bf16": {
+          "min_vram_gb": 40,
+          "min_gpu_count": 1,
+          "ram_gb": 32,
+          "disk_gb": 45,
+          "note": "估算：权重 29.5GB；单卡 A100-40G/A6000-48G，或 2×24GB 张量并行"
+        },
+        "4bit_est": {
+          "min_vram_gb": 16,
+          "min_gpu_count": 1,
+          "ram_gb": 24,
+          "disk_gb": 30,
+          "note": "估算：4-bit 权重约 8–9GB；质量未验证"
+        }
+      },
+      "screening_24q_suitable": true,
+      "tier": "中等成本候选"
+    },
+    {
+      "id": "DeepSeek-R1-Distill-Qwen-32B",
+      "slug": "r1_distill_qwen_32b",
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+      "revision": "711ad2ea6aa40cfca18895e8aca02ab92df1a746",
+      "last_modified": "2025-02-24T03:31:29.000Z",
+      "license": "MIT",
+      "license_file": "candidates/r1_distill_qwen_32b__LICENSE.txt",
+      "base_model": "Qwen2.5-32B",
+      "base_license": "Apache-2.0（HF API cardData.license=apache-2.0；R1 README 亦载明 Qwen-2.5 系原为 Apache 2.0）",
+      "params": "32B 级 dense（Qwen2ForCausalLM：64 层，hidden 5120，heads 40，vocab 152064）",
+      "weight_format": "safetensors, bfloat16, 8 shards",
+      "weights_gb": 65.5,
+      "context_length": 131072,
+      "quantization_options": [
+        "官方 bf16 权重",
+        "第三方 4-bit/8-bit 量化（需另记来源与哈希，本审计未核）"
+      ],
+      "recommended_frameworks": [
+        "vLLM（官方示例 --tensor-parallel-size 2）",
+        "SGLang（官方示例 --tp 2）",
+        "Transformers"
+      ],
+      "min_deploy": {
+        "bf16": {
+          "min_vram_gb": 80,
+          "min_gpu_count": 1,
+          "ram_gb": 64,
+          "disk_gb": 80,
+          "note": "估算：权重 65.5GB；单卡 80GB（A100/H100）或 2×48GB 张量并行"
+        },
+        "4bit_est": {
+          "min_vram_gb": 24,
+          "min_gpu_count": 1,
+          "ram_gb": 32,
+          "disk_gb": 45,
+          "note": "估算：4-bit 权重约 18–20GB；24GB 卡偏紧，32GB+ 更稳；质量未验证"
+        }
+      },
+      "screening_24q_suitable": true,
+      "tier": "较高成本候选（需 80GB 卡或 2 卡）"
+    },
+    {
+      "id": "DeepSeek-R1",
+      "slug": "r1_full",
+      "repo": "deepseek-ai/DeepSeek-R1",
+      "revision": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+      "last_modified": "2025-03-27T04:01:59.000Z",
+      "license": "MIT",
+      "license_file": "candidates/r1_full__LICENSE.txt",
+      "base_model": "DeepSeek-V3-Base（R1 README：trained based on DeepSeek-V3-Base）",
+      "base_license": "本仓库自带 LICENSE 为 MIT（基础模型另见 V3-Base 仓库，本审计未单独核 V3-Base）",
+      "params": "671B 总参数 / 37B 激活（官方 README 表），MoE，61 层，256 路由专家，8 激活",
+      "weight_format": "safetensors, FP8 (e4m3, block 128×128), 163 shards",
+      "weights_gb": 688.6,
+      "context_length": 128000,
+      "quantization_options": [
+        "官方 FP8 权重（约 688.6GB）",
+        "bf16 约 1.3TB 级（不推荐本地）"
+      ],
+      "recommended_frameworks": [
+        "vLLM/SGLang（多机多卡）",
+        "官方指引用 DeepSeek-V3 仓库说明部署"
+      ],
+      "min_deploy": {
+        "fp8": {
+          "min_vram_gb": 800,
+          "min_gpu_count": 8,
+          "ram_gb": 256,
+          "disk_gb": 800,
+          "note": "估算：权重 688.6GB + KV/激活；需 8×80GB 级或更高（如 8×H200 141GB）；24 题筛选不推荐"
+        },
+        "bf16": {
+          "min_vram_gb": 1400,
+          "min_gpu_count": 16,
+          "ram_gb": 512,
+          "disk_gb": 1400,
+          "note": "估算：bf16 权重约 1.3TB 级，需 16×80GB 级"
+        }
+      },
+      "screening_24q_suitable": false,
+      "tier": "不用于 24 题小规模筛选（多机多卡）"
+    },
+    {
+      "id": "DeepSeek-V3-0324",
+      "slug": "v3_0324",
+      "repo": "deepseek-ai/DeepSeek-V3-0324",
+      "revision": "e9b33add76883f293d6bf61f6bd89b497e80e335",
+      "last_modified": "2025-03-27T04:01:53.000Z",
+      "license": "MIT",
+      "license_file": "candidates/v3_0324__LICENSE.txt",
+      "base_model": "DeepSeek-V3（0324 更新版）",
+      "base_license": "本仓库 LICENSE 为 MIT；README 未列总参数（权重体积实测 688.6GB/163 shards，MoE ~685B 级；GPT 表记 684B）",
+      "params": "MoE，61 层，256 路由专家，8 激活，hidden 7168（README 未列总参数；按权重体积 688.6GB/163 shards 记录）",
+      "weight_format": "safetensors, FP8 (e4m3, block 128×128), 163 shards",
+      "weights_gb": 688.6,
+      "context_length": 163840,
+      "quantization_options": [
+        "官方 FP8 权重（约 688.6GB）"
+      ],
+      "recommended_frameworks": [
+        "vLLM/SGLang（多机多卡）"
+      ],
+      "min_deploy": {
+        "fp8": {
+          "min_vram_gb": 800,
+          "min_gpu_count": 8,
+          "ram_gb": 256,
+          "disk_gb": 800,
+          "note": "估算：权重 688.6GB + KV/激活；需 8×80GB 级或更高；24 题筛选不推荐"
+        }
+      },
+      "screening_24q_suitable": false,
+      "tier": "不用于 24 题小规模筛选（多机多卡）"
+    }
+  ],
+  "notes": [
+    "所有 5 个仓库的 LICENSE 原文 sha256 均为 1c8f573e…（同一份 MIT 文本），但仍是各自仓库的 LICENSE 文件，各自独立存档。",
+    "MIT 许可只对具体仓库/版本有效，不能由 R1 延伸到其他版本；下载时须再次核对 revision 与 LICENSE。",
+    "所有显存/内存/磁盘数字除 weights_gb（HF API 实测 safetensors 总字节）外均为工程估算，不是官方硬性要求；必须由 GPU 环境门禁实测后再定。",
+    "蒸馏版本是独立候选模型，其评测结果不能当作完整 R1 的结果。",
+    "官方 R1 使用建议（temperature 0.5–0.7、避免 system prompt、强制 <think> 起始）与冻结基准（含 system 消息、temperature=0）存在差异；本阶段不改基准，差异作为已知风险记录。"
+  ]
+}

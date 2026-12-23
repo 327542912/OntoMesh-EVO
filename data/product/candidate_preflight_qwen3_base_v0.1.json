@@ -1,0 +1,20 @@
+{
+  "format": "ontomesh-candidate-preflight/1",
+  "candidate": "qwen3_0.6b_base",
+  "model_path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/models/Qwen3-0.6B",
+  "weights_path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/models/Qwen3-0.6B/model.safetensors",
+  "weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "weights_hash_ok": true,
+  "files_ok": true,
+  "production_approved": false,
+  "admission": "CANDIDATE_ONLY_NOT_APPROVED",
+  "eligible_for_production_registry": false,
+  "note": "候选预检不等于生产准入；必须由 user:qiu 完成独立部署验收并显式登记。",
+  "inference_smoke": {
+    "ok": true,
+    "text": "<think>\n好的，用户让我用一句话说明自己是什么模型。首先，我",
+    "latency_ms": 587.9,
+    "total_s": 16.44,
+    "max_new_tokens": 16
+  }
+}

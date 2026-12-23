@@ -1,0 +1,284 @@
+{
+  "format": "ontomesh-m7-cpu-pilot/1",
+  "status": "CPU_PILOT_ONLY_NOT_FORMAL_M7",
+  "dataset": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/ontomesh-research_v0.3.0.json",
+  "train_samples": 64,
+  "val_samples": 8,
+  "config": {
+    "vocab_size": 259,
+    "d_model": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "ffn_dim": 128,
+    "max_seq_len": 512,
+    "dropout": 0.0
+  },
+  "steps": 400,
+  "seeds": [
+    7,
+    13,
+    21
+  ],
+  "eval_every": 100,
+  "vanilla_steps_multiplier": 2.5,
+  "results": [
+    {
+      "seed": 7,
+      "model": "three_channel",
+      "n_params": 204739,
+      "steps": 400,
+      "final_train_batch_loss": 2.164824,
+      "val_answer_nll": 2.664351,
+      "val_bits_per_token": 3.843845,
+      "elapsed_s": 41.831,
+      "eval_curve": [
+        {
+          "step": 100,
+          "val_answer_nll": 2.777847
+        },
+        {
+          "step": 200,
+          "val_answer_nll": 2.666539
+        },
+        {
+          "step": 300,
+          "val_answer_nll": 2.685453
+        },
+        {
+          "step": 400,
+          "val_answer_nll": 2.664351
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "model": "vanilla_matched",
+      "n_params": 205168,
+      "steps": 1000,
+      "final_train_batch_loss": 0.063485,
+      "val_answer_nll": 5.278454,
+      "val_bits_per_token": 7.6152,
+      "elapsed_s": 42.76,
+      "eval_curve": [
+        {
+          "step": 100,
+          "val_answer_nll": 2.930143
+        },
+        {
+          "step": 200,
+          "val_answer_nll": 2.93565
+        },
+        {
+          "step": 300,
+          "val_answer_nll": 3.319075
+        },
+        {
+          "step": 400,
+          "val_answer_nll": 3.731927
+        },
+        {
+          "step": 500,
+          "val_answer_nll": 4.081618
+        },
+        {
+          "step": 600,
+          "val_answer_nll": 4.652948
+        },
+        {
+          "step": 700,
+          "val_answer_nll": 5.008222
+        },
+        {
+          "step": 800,
+          "val_answer_nll": 5.216597
+        },
+        {
+          "step": 900,
+          "val_answer_nll": 5.276141
+        },
+        {
+          "step": 1000,
+          "val_answer_nll": 5.278454
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "model": "three_channel",
+      "n_params": 204739,
+      "steps": 400,
+      "final_train_batch_loss": 2.163273,
+      "val_answer_nll": 2.621024,
+      "val_bits_per_token": 3.781338,
+      "elapsed_s": 44.318,
+      "eval_curve": [
+        {
+          "step": 100,
+          "val_answer_nll": 2.82583
+        },
+        {
+          "step": 200,
+          "val_answer_nll": 2.680724
+        },
+        {
+          "step": 300,
+          "val_answer_nll": 2.599984
+        },
+        {
+          "step": 400,
+          "val_answer_nll": 2.621024
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "model": "vanilla_matched",
+      "n_params": 205168,
+      "steps": 1000,
+      "final_train_batch_loss": 0.059654,
+      "val_answer_nll": 5.371799,
+      "val_bits_per_token": 7.749868,
+      "elapsed_s": 43.045,
+      "eval_curve": [
+        {
+          "step": 100,
+          "val_answer_nll": 3.024848
+        },
+        {
+          "step": 200,
+          "val_answer_nll": 3.025116
+        },
+        {
+          "step": 300,
+          "val_answer_nll": 3.364674
+        },
+        {
+          "step": 400,
+          "val_answer_nll": 3.867034
+        },
+        {
+          "step": 500,
+          "val_answer_nll": 4.323559
+        },
+        {
+          "step": 600,
+          "val_answer_nll": 4.849249
+        },
+        {
+          "step": 700,
+          "val_answer_nll": 5.099715
+        },
+        {
+          "step": 800,
+          "val_answer_nll": 5.28999
+        },
+        {
+          "step": 900,
+          "val_answer_nll": 5.362425
+        },
+        {
+          "step": 1000,
+          "val_answer_nll": 5.371799
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "model": "three_channel",
+      "n_params": 204739,
+      "steps": 400,
+      "final_train_batch_loss": 2.123535,
+      "val_answer_nll": 2.587321,
+      "val_bits_per_token": 3.732716,
+      "elapsed_s": 44.031,
+      "eval_curve": [
+        {
+          "step": 100,
+          "val_answer_nll": 2.802389
+        },
+        {
+          "step": 200,
+          "val_answer_nll": 2.691467
+        },
+        {
+          "step": 300,
+          "val_answer_nll": 2.598537
+        },
+        {
+          "step": 400,
+          "val_answer_nll": 2.587321
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "model": "vanilla_matched",
+      "n_params": 205168,
+      "steps": 1000,
+      "final_train_batch_loss": 0.02854,
+      "val_answer_nll": 5.266207,
+      "val_bits_per_token": 7.597531,
+      "elapsed_s": 44.126,
+      "eval_curve": [
+        {
+          "step": 100,
+          "val_answer_nll": 2.927337
+        },
+        {
+          "step": 200,
+          "val_answer_nll": 2.910658
+        },
+        {
+          "step": 300,
+          "val_answer_nll": 3.264245
+        },
+        {
+          "step": 400,
+          "val_answer_nll": 3.642046
+        },
+        {
+          "step": 500,
+          "val_answer_nll": 4.257488
+        },
+        {
+          "step": 600,
+          "val_answer_nll": 4.708789
+        },
+        {
+          "step": 700,
+          "val_answer_nll": 5.069229
+        },
+        {
+          "step": 800,
+          "val_answer_nll": 5.209435
+        },
+        {
+          "step": 900,
+          "val_answer_nll": 5.255145
+        },
+        {
+          "step": 1000,
+          "val_answer_nll": 5.266207
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "seed": 7,
+      "val_nll_delta_tri_minus_vanilla": -2.614103,
+      "time_ratio_tri_over_vanilla": 0.978
+    },
+    {
+      "seed": 13,
+      "val_nll_delta_tri_minus_vanilla": -2.750775,
+      "time_ratio_tri_over_vanilla": 1.03
+    },
+    {
+      "seed": 21,
+      "val_nll_delta_tri_minus_vanilla": -2.678886,
+      "time_ratio_tri_over_vanilla": 0.998
+    }
+  ],
+  "note": "2 核 CPU 极小规模(约0.2M级)/120或指定步数/仅8条val的工程试点；不满足正式 M7 的 GPU 规模、步数与统计要求，不能作为架构优越性结论；上游 1.35M/15000步已得负结果，本试点不改变封存结论。"
+}

@@ -1,0 +1,45 @@
+{
+  "format": "ontomesh-m8-single-user-trial/1",
+  "status": "PASS",
+  "model_id": "qwen3_0.6b_base",
+  "registry_sha256": "3a4a01fca3dc527e29eeda36a9671d0e013d450ec0b85304b24bd5a5bb61783a",
+  "host": "127.0.0.1",
+  "port": 44583,
+  "model_load_seconds": 18.5,
+  "chat_seconds": 31.3,
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "service": "ontomesh-local",
+      "model_ready": true
+    }
+  },
+  "chat": {
+    "status_code": 200,
+    "body": {
+      "answer": "<think>\n好的，用户问的是热启动继续训练（+8000步）是否能继续降低验证损失。我需要先看一下提供的记忆数据。\n\n首先，找到相关的证据。在记忆数据里，有两个Hypothesis和一个EXPERIMENT。第一个Hypothesis提到热启动继续训练能持续降低验证损失，证据来自实验log，ID是ev_47db9bd99f67，说明验证损失持续下降。第二个EXPERIMENT也提到同样的情况，v12b在热启动+8000步后验证损失降到5.8060，这应该也是验证损失降低的证据。\n\n另外，还有另一个Hypothesis提到字符级训练数据从5千到10万条，验证损失持续下降，证据来自v9的log，但这个可能和当前的问题时间有关，不过用户的问题没有提到时间，所以可能不适用。\n\n用户的问题直接询问热启动是否能继续降低验证损失，所以答案应该基于现有的证据。需要确认这两个证据都是有效的，没有矛盾。同时注意用户提到的memory_data中的每个证据都有对应的来源节点ID，所以引用正确。最后，确保回答准确，没有编造信息，只根据提供的",
+      "decision": "ANSWERABLE",
+      "session_id": "sess_67dec2638eb341a9abe8594056915139",
+      "turn_persisted": true,
+      "model_id": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/models/Qwen3-0.6B",
+      "refusal_reason": ""
+    }
+  },
+  "unauthenticated_rejected": true,
+  "session_turns": [
+    {
+      "turn_id": "turn_6471814ef9604f6f8f14ccf1f31a9819",
+      "turn_index": 1,
+      "decision": "ANSWERABLE",
+      "model_id": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/models/Qwen3-0.6B",
+      "adapter_id": "hf",
+      "user_text": "热启动继续训练（+8000 步）可继续降低验证损失"
+    }
+  ],
+  "research_db_sha256_before": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+  "research_db_sha256_after": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+  "research_db_unchanged": true,
+  "token_recorded": false,
+  "note": "本地单用户试运行；不是 M5-C 晋级，不改变 step32 NOT_PROMOTED 状态。"
+}

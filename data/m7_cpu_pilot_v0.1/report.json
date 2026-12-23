@@ -1,0 +1,102 @@
+{
+  "format": "ontomesh-m7-cpu-pilot/1",
+  "status": "CPU_PILOT_ONLY_NOT_FORMAL_M7",
+  "dataset": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/ontomesh-research_v0.3.0.json",
+  "train_samples": 64,
+  "val_samples": 8,
+  "config": {
+    "vocab_size": 259,
+    "d_model": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "ffn_dim": 128,
+    "max_seq_len": 512,
+    "dropout": 0.0
+  },
+  "steps": 120,
+  "seeds": [
+    7,
+    13,
+    21
+  ],
+  "results": [
+    {
+      "seed": 7,
+      "model": "three_channel",
+      "n_params": 204739,
+      "steps": 120,
+      "final_train_batch_loss": 2.305836,
+      "val_answer_nll": 2.882907,
+      "val_bits_per_token": 4.159155,
+      "elapsed_s": 12.844
+    },
+    {
+      "seed": 7,
+      "model": "vanilla_matched",
+      "n_params": 205168,
+      "steps": 120,
+      "final_train_batch_loss": 2.290452,
+      "val_answer_nll": 3.028376,
+      "val_bits_per_token": 4.369022,
+      "elapsed_s": 5.071
+    },
+    {
+      "seed": 13,
+      "model": "three_channel",
+      "n_params": 204739,
+      "steps": 120,
+      "final_train_batch_loss": 2.084602,
+      "val_answer_nll": 2.853507,
+      "val_bits_per_token": 4.116741,
+      "elapsed_s": 12.984
+    },
+    {
+      "seed": 13,
+      "model": "vanilla_matched",
+      "n_params": 205168,
+      "steps": 120,
+      "final_train_batch_loss": 1.921044,
+      "val_answer_nll": 3.036961,
+      "val_bits_per_token": 4.381409,
+      "elapsed_s": 5.089
+    },
+    {
+      "seed": 21,
+      "model": "three_channel",
+      "n_params": 204739,
+      "steps": 120,
+      "final_train_batch_loss": 2.562209,
+      "val_answer_nll": 2.873313,
+      "val_bits_per_token": 4.145315,
+      "elapsed_s": 13.385
+    },
+    {
+      "seed": 21,
+      "model": "vanilla_matched",
+      "n_params": 205168,
+      "steps": 120,
+      "final_train_batch_loss": 2.445656,
+      "val_answer_nll": 3.01356,
+      "val_bits_per_token": 4.347649,
+      "elapsed_s": 5.105
+    }
+  ],
+  "paired": [
+    {
+      "seed": 7,
+      "val_nll_delta_tri_minus_vanilla": -0.145469,
+      "time_ratio_tri_over_vanilla": 2.533
+    },
+    {
+      "seed": 13,
+      "val_nll_delta_tri_minus_vanilla": -0.183454,
+      "time_ratio_tri_over_vanilla": 2.551
+    },
+    {
+      "seed": 21,
+      "val_nll_delta_tri_minus_vanilla": -0.140247,
+      "time_ratio_tri_over_vanilla": 2.622
+    }
+  ],
+  "note": "2 核 CPU 极小规模(约0.2M级)/120步/仅8条val的工程试点；不满足正式 M7 的 GPU 规模、步数与统计要求，不能作为架构优越性结论；上游 1.35M/15000步已得负结果，本试点不改变封存结论。"
+}

@@ -1,0 +1,22 @@
+{
+  "format": "ontomesh-candidate-preflight/1",
+  "candidate": "qwen3_5_4b_q4km",
+  "adapter_kind": "llamacpp",
+  "model_path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/models/qwen3.5-4b-gguf",
+  "weights_path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/models/qwen3.5-4b-gguf/Qwen3.5-4B-Q4_K_M.gguf",
+  "weights_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "weights_hash_ok": true,
+  "files_ok": true,
+  "production_approved": false,
+  "admission": "CANDIDATE_ONLY_NOT_APPROVED",
+  "eligible_for_production_registry": false,
+  "note": "候选预检不等于生产准入；必须由 user:qiu 完成独立部署验收并显式登记。",
+  "inference_smoke": {
+    "ok": true,
+    "text": "我是 Qwen3.5，阿里巴巴最新推出的通义千问大语言模型，具备强大的语言理解、逻辑",
+    "latency_ms": 18402.9,
+    "load_s": 13.97,
+    "total_s": 32.4,
+    "max_new_tokens": 24
+  }
+}

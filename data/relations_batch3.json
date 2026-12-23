@@ -1,0 +1,206 @@
+[
+  {
+    "source_title": "热启动继续训练（+8000 步）可继续降低验证损失",
+    "source_type": "HYPOTHESIS",
+    "target_title": "热启动继续训练（warm-start）",
+    "target_type": "CONCEPT",
+    "relation_type": "RELATED_TO",
+    "confidence": 0.9,
+    "rationale": "该假设直接检验热启动继续训练这一训练策略。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A 热启动继续训练 唯一有效杠杆",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "参数对齐后 vanilla 反超三通道（封存判决）",
+    "source_type": "FACT",
+    "target_title": "参数对齐（公平对照）",
+    "target_type": "CONCEPT",
+    "relation_type": "RELATED_TO",
+    "confidence": 0.9,
+    "rationale": "封存判决是参数对齐方法的直接实例结果。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.B 参数对齐判决",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "跨词表模型比较只能使用 bits/char",
+    "source_type": "FACT",
+    "target_title": "bits/char（每字符比特数）",
+    "target_type": "CONCEPT",
+    "relation_type": "RELATED_TO",
+    "confidence": 0.9,
+    "rationale": "该事实说明 bits/char 指标的适用边界。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§4 跨词表只能比 bits/char",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "去掉数通道位置编码会使 v11 崩溃",
+    "source_type": "FACT",
+    "target_title": "eval-time 前向干预（消融）",
+    "target_type": "CONCEPT",
+    "relation_type": "RELATED_TO",
+    "confidence": 0.88,
+    "rationale": "该事实是 eval-time 前向干预方法得到的诊断结果。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A eval-time 干预 去数 PE 崩溃",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "三通道表征近正交（v11 末层）",
+    "source_type": "FACT",
+    "target_title": "三通道 OntoMesh 架构",
+    "target_type": "CONCEPT",
+    "relation_type": "RELATED_TO",
+    "confidence": 0.88,
+    "rationale": "该事实是三通道架构的一个机制观测。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A 三通道表征近正交",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "三通道注意力视野自发分化（v11 三层）",
+    "source_type": "FACT",
+    "target_title": "三通道 OntoMesh 架构",
+    "target_type": "CONCEPT",
+    "relation_type": "RELATED_TO",
+    "confidence": 0.88,
+    "rationale": "该事实是三通道架构的机制观测。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A 注意力视野自发分化",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "v11 前向干预：三通道协同而非冗余",
+    "source_type": "EXPERIMENT",
+    "target_title": "eval-time 前向干预（消融）",
+    "target_type": "CONCEPT",
+    "relation_type": "RELATED_TO",
+    "confidence": 0.88,
+    "rationale": "该实验采用 eval-time 前向干预方法。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A v11 eval-time 干预实验",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "bits/char（每字符比特数）",
+    "source_type": "CONCEPT",
+    "target_title": "语言建模评测指标",
+    "target_type": "CONCEPT",
+    "relation_type": "PART_OF",
+    "confidence": 0.9,
+    "rationale": "bits/char 是语言建模评测指标的一种。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "OntoMesh-EVO_任务计划_v1.0.md",
+        "excerpt": "§7 评估体系 语言建模 bits/char",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "参数对齐（公平对照）",
+    "source_type": "CONCEPT",
+    "target_title": "公平对照实验契约",
+    "target_type": "CONCEPT",
+    "relation_type": "PART_OF",
+    "confidence": 0.9,
+    "rationale": "参数对齐是对照实验契约的组成部分。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "OntoMesh-EVO_任务计划_v1.0.md",
+        "excerpt": "§6.A 架构实验契约 参数/FLOPs 对齐",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "eval-time 前向干预（消融）",
+    "source_type": "CONCEPT",
+    "target_title": "模型诊断方法",
+    "target_type": "CONCEPT",
+    "relation_type": "PART_OF",
+    "confidence": 0.9,
+    "rationale": "eval-time 前向干预属于模型诊断方法之一。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A eval-time 干预 诊断手段",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "三通道 OntoMesh 架构",
+    "source_type": "CONCEPT",
+    "target_title": "模型架构",
+    "target_type": "CONCEPT",
+    "relation_type": "PART_OF",
+    "confidence": 0.9,
+    "rationale": "三通道 OntoMesh 架构是一种模型架构变体。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§1 研究对象 三通道架构",
+        "license": "internal"
+      }
+    ]
+  },
+  {
+    "source_title": "热启动继续训练（warm-start）",
+    "source_type": "CONCEPT",
+    "target_title": "训练策略",
+    "target_type": "CONCEPT",
+    "relation_type": "PART_OF",
+    "confidence": 0.9,
+    "rationale": "热启动继续训练是一种训练策略。",
+    "evidence_refs": [
+      {
+        "source_type": "DOCUMENT",
+        "source_ref": "../ontomesh/阶段封存报告_2026-12-21.md",
+        "excerpt": "§3.A 热启动继续训练 训练策略",
+        "license": "internal"
+      }
+    ]
+  }
+]

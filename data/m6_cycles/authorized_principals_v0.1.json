@@ -1,0 +1,6 @@
+{
+  "format": "ontomesh-authorized-principals/1",
+  "role": "M6 cycle RETAIN/REJECT approver",
+  "authorized_principals": ["user:qiu"],
+  "note": "仅用于门禁人工决策的本地授权清单；不是密码学身份认证。真实身份认证/签名机制仍需后续接入。"
+}

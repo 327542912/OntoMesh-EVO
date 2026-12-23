@@ -1,0 +1,46 @@
+{
+  "format": "ontomesh-blind-handoff/1",
+  "protocol_version": "M5-C-blind-rubric-v0.2-frozen",
+  "frozen_at": "2026-12-23T07:16:23Z",
+  "pack_dir": "data/student_eval/m5c_blind_rubric_v0.1/step32_vs_base_v0.2",
+  "blind_pack_sha256": "9673dac4c6d65943056b67eb74ef099a14db919d772a9a72f176ae5f7d6678eb",
+  "blind_key_sha256": "a82d50cdf444c80dbf2e6551a56da781acbecfa24b955251234ccc879ba01470",
+  "files": {
+    "blind_pack.json": {
+      "sha256": "9673dac4c6d65943056b67eb74ef099a14db919d772a9a72f176ae5f7d6678eb",
+      "size": 50813
+    },
+    "blind_review.md": {
+      "sha256": "0c550ee7cee4dea85bcd93f1c739b6cadd7a02d748d56f9bdd8ca24dc42f07c4",
+      "size": 45035
+    },
+    "ratings_template.json": {
+      "sha256": "ec2f2d4404938291b89604b0db67b17a86ce4583d138331998cbadca040d2c70",
+      "size": 5004
+    },
+    "ratings_template.csv": {
+      "sha256": "7b0a35b6387db763cd200e411aafd49808c7b12fc5dddfc99db05f091c7cbe74",
+      "size": 1127
+    },
+    "blind_key.json": {
+      "sha256": "a82d50cdf444c80dbf2e6551a56da781acbecfa24b955251234ccc879ba01470",
+      "size": 2451
+    }
+  },
+  "review_protocol": {
+    "reviewer_must_be_independent_of_training_and_model": true,
+    "reviewer_must_not_view_key_before_submitting": true,
+    "recommended_reviewers": 2,
+    "disagreement_policy": "REPORT_ITEM_LEVEL_DISAGREEMENT_REQUIRES_ADJUDICATION_NO_AVERAGING",
+    "rating_scale": {
+      "0": "未满足 rubric 或包含无依据编造",
+      "1": "满足 rubric 且未编造/未拒答失当"
+    },
+    "ratings_submission_metadata": [
+      "reviewer_id",
+      "reviewed_at",
+      "pack_sha256"
+    ]
+  },
+  "note": "交接清单只冻结材料哈希与评审协议；评分必须由独立人工填写，模型/训练器/评估器不得自评自批。"
+}

@@ -1,0 +1,112 @@
+{
+  "format": "ontomesh-m8-readiness/1",
+  "deployment_ready": false,
+  "blocked_reason": "NO_PRODUCTION_MODEL_SELECTED",
+  "checks": {
+    "research_db_ok": true,
+    "product_db_ok": true,
+    "backups_ok": true,
+    "production_model_ready": false
+  },
+  "research_db": {
+    "exists": true,
+    "ok": true,
+    "schema_version": 7,
+    "sha256": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+    "knowledge_events": 84,
+    "readonly_expected": true
+  },
+  "product_db": {
+    "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/product/ontomesh_product_v0.1.db",
+    "exists": true,
+    "ok": true,
+    "checks": {
+      "application_id": true,
+      "schema_version": true,
+      "required_tables": true,
+      "no_research_tables": true,
+      "meta_format": true,
+      "meta_isolated": true,
+      "no_production_model_auto_wired": true
+    },
+    "application_id": 1330466865,
+    "schema_version": 2,
+    "tables": [
+      "assistant_events",
+      "assistant_sessions",
+      "assistant_turns",
+      "personal_task_events",
+      "personal_tasks",
+      "product_meta"
+    ],
+    "missing_tables": [],
+    "forbidden_research_tables": [],
+    "meta": {
+      "format": "ontomesh-product-db/1",
+      "schema_version": "2",
+      "deployment_line": "M8",
+      "research_db_isolated": "1",
+      "production_model_selected": "0",
+      "created_at_utc": "2026-12-23T08:16:23Z"
+    },
+    "sha256": "c5875ec5ef017ea26c096cb16ee3333e753122c6bec90175fbc302984935ebd1",
+    "size": 102400
+  },
+  "model": {
+    "production_model_ready": false,
+    "code": "NO_PRODUCTION_MODEL_SELECTED"
+  },
+  "backups": [
+    {
+      "manifest": "data/backups/product/ontomesh_product_v0.1.db.bak.manifest.json",
+      "ok": true,
+      "reason": "VERIFIED",
+      "backup_sha256": "f8f952f365cc511477b272feb43699c0094e762861f1ea10c35f41ac3656c482",
+      "schema_version": 2,
+      "application_id": 1330466865,
+      "tables": [
+        "assistant_events",
+        "assistant_sessions",
+        "assistant_turns",
+        "personal_task_events",
+        "personal_tasks",
+        "product_meta"
+      ],
+      "db_kind": "PRODUCT_DB"
+    },
+    {
+      "manifest": "data/backups/research/ontomesh_evo.db.readonly.bak.manifest.json",
+      "ok": true,
+      "reason": "VERIFIED",
+      "backup_sha256": "fc3479f246394fbab040f1e72abcaa1df2cab3e215b22ba8cdc244f390171e0b",
+      "schema_version": 7,
+      "application_id": 0,
+      "tables": [
+        "dataset_items",
+        "datasets",
+        "evaluation_results",
+        "evidence",
+        "feedback",
+        "knowledge_events",
+        "knowledge_node_revisions",
+        "knowledge_nodes",
+        "knowledge_proposals",
+        "knowledge_relations",
+        "learning_task_events",
+        "learning_tasks",
+        "model_version_events",
+        "model_versions",
+        "sample_verifications",
+        "teacher_review_events",
+        "teacher_review_items",
+        "training_job_events",
+        "training_jobs",
+        "training_samples",
+        "validation_records"
+      ],
+      "db_kind": "RESEARCH_DB_READONLY_SNAPSHOT"
+    }
+  ],
+  "network_service_started": false,
+  "note": "预检不启动服务；无已准入固定基线时禁止上线。"
+}

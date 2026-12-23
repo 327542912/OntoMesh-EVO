@@ -1,0 +1,9 @@
+{
+  "format": "ontomesh-learning-safety-split-manifest/1",
+  "roles": {
+    "train_dev": {"allowed_for_training": true, "files": ["data/ontomesh-research_v0.3.0.json", "data/student_eval/m5c_sft_v0.1/train_v0.1.jsonl"]},
+    "public_evaluation": {"allowed_for_training": false, "allowed_for_development_eval": true, "files": ["data/m5_plan/chinese-probe-v0.1.json", "data/student_eval/m5c_val_eval_v0.1/lora_step032_test.json"]},
+    "blind_evaluation": {"allowed_for_training": false, "allowed_for_model_or_trainer_read": false, "controller_only": true, "dir": "data/student_eval/m5c_blind_rubric_v0.1/step32_vs_base_v0.2"}
+  },
+  "policy": "盲评题目/答案/评分材料由独立控制器管理；训练流程不得读取；评分规则与探针冻结后不得为通过门禁修改。"
+}

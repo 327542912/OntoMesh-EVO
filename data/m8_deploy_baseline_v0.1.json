@@ -1,0 +1,127 @@
+{
+  "format": "ontomesh-m8-deploy-inventory/1",
+  "generated_at_utc": "2026-12-23T07:40:04Z",
+  "environment": {
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "python": "3.12.11",
+    "cpu_count": 2,
+    "gpu_required_for_this_inventory": false
+  },
+  "assets": [
+    {
+      "role": "runtime_code",
+      "path": "cognitive/service.py",
+      "exists": true,
+      "size": 1824,
+      "sha256": "8b21e8e04aa9b1d4e361990edb9521435a159c6e68fa15ed275731c1ebbccd70"
+    },
+    {
+      "role": "runtime_code",
+      "path": "assistant/runtime.py",
+      "exists": true,
+      "size": 31608,
+      "sha256": "96cf3b03b789ba2ed4190458f0200ac2b89a8680689d620e360f87cc6e501844"
+    },
+    {
+      "role": "product_db_schema",
+      "path": "memory/database.py",
+      "exists": true,
+      "size": 32753,
+      "sha256": "a2a7c79b54b0e8e6383e74c06af5430db90f2b805df692de72699214ef3c600d"
+    },
+    {
+      "role": "session_store",
+      "path": "cognitive/session_store.py",
+      "exists": true,
+      "size": 33208,
+      "sha256": "49038d8db9e3e5a5f1e5af544cced13391feb885592ddf45abd123aa8d2d3659"
+    },
+    {
+      "role": "personal_task_store",
+      "path": "cognitive/personal_task_store.py",
+      "exists": true,
+      "size": 22995,
+      "sha256": "42590604505f5589f2cfbbf01c94a453e24e2d9920145ca55ba8079e7dd5452a"
+    },
+    {
+      "role": "preference_service",
+      "path": "cognitive/preference_service.py",
+      "exists": true,
+      "size": 35281,
+      "sha256": "8acd91e69f1307a73a097a9e7102d71a2b26ba6dc256206eb40fd4266ae41a6a"
+    },
+    {
+      "role": "recovery_inspector",
+      "path": "cognitive/recovery_inspector.py",
+      "exists": true,
+      "size": 115866,
+      "sha256": "3e4f1707da922759eb5c503710a40a2fb1e87afede877c29445cb57e437fbb3c"
+    },
+    {
+      "role": "gate_audit",
+      "path": "training/gate_audit.py",
+      "exists": true,
+      "size": 12914,
+      "sha256": "78aff97fbe08015af76809716de25831b9f6fab5db0f3a767ac63ca1da5ffe60"
+    },
+    {
+      "role": "blind_rubric",
+      "path": "training/blind_rubric.py",
+      "exists": true,
+      "size": 22741,
+      "sha256": "5c8094ed35d7cd3e1c82403a7a5d3fed9497e94ad7a68e4b1ea163c3ebb543e9"
+    },
+    {
+      "role": "review_signature",
+      "path": "training/review_signature.py",
+      "exists": true,
+      "size": 10676,
+      "sha256": "bb4a6d7d0a6170bb0ae85569d201995a68d60450bc0a9b5d3cf6a240c063bf0b"
+    },
+    {
+      "role": "model_artifacts",
+      "path": "training/model_artifacts.py",
+      "exists": true,
+      "size": 16461,
+      "sha256": "f2c61deae93b9fccdc95128cb6b7202feb0db46eed5c66c0a6b55b4c7c5a5123"
+    },
+    {
+      "role": "continual_cycle",
+      "path": "training/continual_cycle.py",
+      "exists": true,
+      "size": 14912,
+      "sha256": "360d4fca98f50e697a4249c4026705252f5eddd6993e221fda6f101c8ed239df"
+    },
+    {
+      "role": "qwen_adapter",
+      "path": "training/qwen_adapter.py",
+      "exists": true,
+      "size": 4453,
+      "sha256": "68ff1e98295353a9f926c34e4c1c3177f9fe964bba9b584dc2b9fa75017b4e58"
+    },
+    {
+      "role": "base_model_manifest",
+      "path": "data/m45_model_artifacts.db",
+      "exists": true,
+      "size": 360448,
+      "sha256": "bb2e339e32caa3f7b9397ffd76f09c03c32c50224fa56dae1c99366b8a69ab33"
+    },
+    {
+      "role": "research_db_readonly",
+      "path": "data/ontomesh_evo.db",
+      "exists": true,
+      "size": 458752,
+      "sha256": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad"
+    }
+  ],
+  "deployment_boundary": {
+    "research_db": "READ_ONLY schema v7; never migrate in M8",
+    "product_db": "separate new DB required (not yet created)",
+    "production_model": "NOT_SELECTED; step32 is NOT_PROMOTED and must not be wired to production",
+    "m5c_gate": "NOT_PROMOTED / PENDING_BLIND_RATING / EVAL_PENDING",
+    "network_service_started": false,
+    "db_migrated": false,
+    "training_started": false
+  },
+  "note": "M8.0 仅资产盘点与部署边界冻结；M5-C/M6 外部评审线与 M8 产品线并行但互不授权。"
+}

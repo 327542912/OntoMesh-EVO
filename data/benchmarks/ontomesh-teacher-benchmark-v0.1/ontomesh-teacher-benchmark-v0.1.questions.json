@@ -1,0 +1,344 @@
+{
+  "benchmark": "ontomesh-teacher-benchmark",
+  "version": "v0.1",
+  "protocol_version": "teacher_benchmark_freeze_v1",
+  "note": "仅题面。不得向任何候选 Teacher 提供 answer_key 文件；所有候选使用完全相同的 messages 与推理参数。",
+  "items": [
+    {
+      "item_id": "tq_04379339651c",
+      "sample_type": "relation_id",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "知识「v7（D=128/NL=4，2.34M 参数）小数据下欠拟合，负收益」与「把小模型容量提到 2.34M（D=128/NL=4）能在小数据上降低损失」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_1093d804a7a4",
+      "sample_type": "relation_id",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "知识「v10（修复数字 bug：数字→◎）val 4.4925 / bits 6.481」与「预处理只保留汉字、删除数字不会损害语言建模」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_115ecb2393a1",
+      "sample_type": "relation_id",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "知识「v5（5000 条样本）过拟合假象：val 6.56」与「训练损失降到约 3.3 就说明模型已学到语言」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_156ce25f9634",
+      "sample_type": "relation_id",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "知识「v9（约 10 万条字符级）val 4.64，加数据有效但未饱和」与「字符级训练数据从 5 千条扩到约 10 万条能持续降低验证损失」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_34e0a19a91e6",
+      "sample_type": "relation_id",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "知识「v12（数通道硬窗 W=12）结果」与「数通道因果硬窗 W=12 能带来 bits/char 额外收益」之间是什么关系？只答一个关系类型（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_0612bddb93ce",
+      "sample_type": "fact_qa",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "请回答：参数对齐后 vanilla 反超三通道（封存判决）"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_12edc5f06b48",
+      "sample_type": "fact_qa",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "请回答：去掉数通道位置编码会使 v11 崩溃"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_426bffc1d91f",
+      "sample_type": "fact_qa",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "请回答：三通道注意力视野自发分化（v11 三层）"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_6c9a8b407c20",
+      "sample_type": "fact_qa",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "请回答：三通道表征近正交（v11 末层）"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_d782635cb363",
+      "sample_type": "fact_qa",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "请回答：跨词表模型比较只能使用 bits/char"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_236b226eb19a",
+      "sample_type": "hypothesis_judge",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：在数通道上施加 W=12 tokens 因果窗，除多训步数之外还应带来额外的验证 bits/char 下降。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_4813c8e2cf35",
+      "sample_type": "hypothesis_judge",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：把表征拆成象/数/理三通道独立注意力并融合，在相同数据、tokenizer、随机种子与步数下，参数量对齐时应比标准 vanilla Transformer 取得更低的 bits/char。（2026-12-21 修订：在 2 核 CPU / 约 1.36M 参数 / bits/char>5.5 的范围内已被 baseM、v14-A 反驳；原表述保留于修订历史，更大规模验证须按 GPU 契约重新预注册。）"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_6254672c1c22",
+      "sample_type": "hypothesis_judge",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：在 2 核 CPU、字符表 3004 的固定架构下，语料从 5 千条扩到约 10 万条，验证损失应持续下降而不是因容量瓶颈饱和。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_62df37eef8d9",
+      "sample_type": "hypothesis_judge",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "下面这条陈述应被当作「已验证事实」还是「未验证假设」？\n陈述：v11（1.3569M）bits/char 5.851 优于 base（DFF=256，1.2068M）5.878，这 0.46% 的差异可归因于三通道架构本身。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_01afb82411b7",
+      "sample_type": "experiment_analysis",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "实验「baseM（vanilla 参数对齐）反超 v11」的结论与关键指标是什么？"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_45a5221b365d",
+      "sample_type": "experiment_analysis",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "实验「v7（D=128/NL=4，2.34M 参数）小数据下欠拟合，负收益」的结论与关键指标是什么？"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_5fd5e639a52d",
+      "sample_type": "experiment_analysis",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "实验「v10（修复数字 bug：数字→◎）val 4.4925 / bits 6.481」的结论与关键指标是什么？"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_8f445f60c0bb",
+      "sample_type": "experiment_analysis",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "实验「v11 前向干预：三通道协同而非冗余」的结论与关键指标是什么？"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_8fdee6d7bf42",
+      "sample_type": "experiment_analysis",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "实验「v12（数通道硬窗 W=12）结果」的结论与关键指标是什么？"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_98910e72ca37",
+      "sample_type": "experiment_analysis",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "实验「v5（5000 条样本）过拟合假象：val 6.56」的结论与关键指标是什么？"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_0fcfeda5af2c",
+      "sample_type": "correction",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "有人说：「把小模型容量提到 2.34M（D=128/NL=4）能在小数据上降低损失」——在 5000 条训练样本的定条件下，把 D=64/NL=3（约 0.69M 参数）扩到 D=128/NL=4（2.34M 参数）应能降低损失。\n这个说法可以直接当作结论吗？请判断并说明依据。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_34b82f9d9009",
+      "sample_type": "correction",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "有人说：「训练损失降到约 3.3 就说明模型已学到语言」——当训练集 loss 降到 3.3 附近时，模型已进入语义区间、学到了语言规律，可以作为架构有效的证据。\n这个说法可以直接当作结论吗？请判断并说明依据。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_47c47777d0ec",
+      "sample_type": "correction",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "有人说：「数通道因果硬窗 W=12 能带来 bits/char 额外收益」——在数通道上施加 W=12 tokens 因果窗，除多训步数之外还应带来额外的验证 bits/char 下降。\n这个说法可以直接当作结论吗？请判断并说明依据。"
+        }
+      ]
+    },
+    {
+      "item_id": "tq_589374a8bc30",
+      "sample_type": "correction",
+      "messages": [
+        {
+          "role": "system",
+          "content": "你是 OntoMesh 研究数据标注候选。请只依据题目本身作答，不要编造题目未提供的实验数据；封闭题（关系类型、事实问答）直接给出答案；开放题（实验分析、假设判断、纠错）按“判断 + 依据”作答。"
+        },
+        {
+          "role": "user",
+          "content": "有人说：「v11 相对 DFF=256 vanilla 基线的 bits/char 优势可归因于三通道架构」——v11（1.3569M）bits/char 5.851 优于 base（DFF=256，1.2068M）5.878，这 0.46% 的差异可归因于三通道架构本身。\n这个说法可以直接当作结论吗？请判断并说明依据。"
+        }
+      ]
+    }
+  ]
+}

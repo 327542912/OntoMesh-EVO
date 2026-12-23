@@ -1,0 +1,124 @@
+{
+  "format": "ontomesh-m8-readiness/1",
+  "deployment_ready": true,
+  "blocked_reason": null,
+  "checks": {
+    "research_db_ok": true,
+    "product_db_ok": true,
+    "backups_ok": true,
+    "production_model_ready": true
+  },
+  "research_db": {
+    "exists": true,
+    "ok": true,
+    "schema_version": 7,
+    "sha256": "e4a1759b074cbbbb18d4692e8800bea58d5255c19da57645568af088b98b2bad",
+    "knowledge_events": 84,
+    "readonly_expected": true
+  },
+  "product_db": {
+    "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/product/ontomesh_product_v0.1.db",
+    "exists": true,
+    "ok": true,
+    "checks": {
+      "application_id": true,
+      "schema_version": true,
+      "required_tables": true,
+      "no_research_tables": true,
+      "meta_format": true,
+      "meta_isolated": true,
+      "no_production_model_auto_wired": true
+    },
+    "application_id": 1330466865,
+    "schema_version": 2,
+    "tables": [
+      "assistant_events",
+      "assistant_sessions",
+      "assistant_turns",
+      "personal_task_events",
+      "personal_tasks",
+      "product_meta"
+    ],
+    "missing_tables": [],
+    "forbidden_research_tables": [],
+    "meta": {
+      "format": "ontomesh-product-db/1",
+      "schema_version": "2",
+      "deployment_line": "M8",
+      "research_db_isolated": "1",
+      "production_model_selected": "0",
+      "created_at_utc": "2026-12-23T08:16:23Z"
+    },
+    "sha256": "269d1bec155aa584369d01ccac089017403160671a678ec6988a11b0be9cd173",
+    "size": 102400
+  },
+  "model": {
+    "production_model_ready": true,
+    "code": "ADMITTED",
+    "decisions": [
+      {
+        "admitted": true,
+        "code": "ADMITTED",
+        "requested_model_id": "qwen3_0.6b_base",
+        "weights_path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/models/Qwen3-0.6B/model.safetensors",
+        "weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+        "model_path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/models/Qwen3-0.6B",
+        "approved_by": "user:qiu",
+        "registry_sha256": "3a4a01fca3dc527e29eeda36a9671d0e013d450ec0b85304b24bd5a5bb61783a"
+      }
+    ]
+  },
+  "backups": [
+    {
+      "manifest": "data/backups/product/ontomesh_product_v0.1.after_trial.bak.manifest.json",
+      "ok": true,
+      "reason": "VERIFIED",
+      "backup_sha256": "687379eae54e8c47cbc3daad794fbbaf3f0a143ca0f1c9accbe851001afc1733",
+      "schema_version": 2,
+      "application_id": 1330466865,
+      "tables": [
+        "assistant_events",
+        "assistant_sessions",
+        "assistant_turns",
+        "personal_task_events",
+        "personal_tasks",
+        "product_meta"
+      ],
+      "db_kind": "PRODUCT_DB"
+    },
+    {
+      "manifest": "data/backups/research/ontomesh_evo.db.readonly.bak.manifest.json",
+      "ok": true,
+      "reason": "VERIFIED",
+      "backup_sha256": "fc3479f246394fbab040f1e72abcaa1df2cab3e215b22ba8cdc244f390171e0b",
+      "schema_version": 7,
+      "application_id": 0,
+      "tables": [
+        "dataset_items",
+        "datasets",
+        "evaluation_results",
+        "evidence",
+        "feedback",
+        "knowledge_events",
+        "knowledge_node_revisions",
+        "knowledge_nodes",
+        "knowledge_proposals",
+        "knowledge_relations",
+        "learning_task_events",
+        "learning_tasks",
+        "model_version_events",
+        "model_versions",
+        "sample_verifications",
+        "teacher_review_events",
+        "teacher_review_items",
+        "training_job_events",
+        "training_jobs",
+        "training_samples",
+        "validation_records"
+      ],
+      "db_kind": "RESEARCH_DB_READONLY_SNAPSHOT"
+    }
+  ],
+  "network_service_started": false,
+  "note": "预检不启动服务；无已准入固定基线时禁止上线。"
+}

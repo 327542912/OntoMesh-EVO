@@ -1,0 +1,298 @@
+{
+  "version": "v0.1",
+  "status": "FROZEN_FOR_M5_PREP",
+  "frozen_at": "2026-12-22",
+  "name": "ontomesh-m5-chinese-probe",
+  "description": "M5-B/M5-C 独立中文探针集（36 题，6 维度×6）。仅用于评估，不进入训练集；不得因评估结果改写题目或参考答案。",
+  "authoring_provenance": "由助手依据冻结项目文档人工编写，用于 M5 准备；尚未由外部专家复核，不宣称为外部基准。",
+  "source_group_id": "probe_zh_v1",
+  "intended_use": "zero-shot baseline & LoRA pre/post comparison; not training data",
+  "decoding_protocol": {
+    "enable_thinking": false,
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "temperature": null,
+    "top_p": null
+  },
+  "dimensions": [
+    "new_knowledge_absorption",
+    "relation_learning",
+    "multi_step",
+    "old_knowledge_retention",
+    "output_stability",
+    "hallucination_control"
+  ],
+  "scoring": {
+    "no_single_total_score": true,
+    "exact_match_examples_require_casefold_strip": true,
+    "freeform_requires_fixed_rubric_blind_rating": true,
+    "stability_pair_rule": "同 repeat_group 两次输出规范化后完全一致才记稳定",
+    "report_per_dimension": true
+  },
+  "probes": [
+    {
+      "id": "zhp_001",
+      "dimension": "new_knowledge_absorption",
+      "prompt": "请用两三句中文解释 OntoMesh EVO 里的“概念节点”是什么，以及它为什么需要证据和状态。",
+      "reference_answer": "概念节点承载概念的定义、边界、层级与证据链接，是可追溯的知识对象；状态用于区分候选、验证、废弃等生命周期，不能把未验证内容当事实。",
+      "scoring_rubric": "要点覆盖：概念定义+证据/状态；不要求逐字一致"
+    },
+    {
+      "id": "zhp_002",
+      "dimension": "new_knowledge_absorption",
+      "prompt": "什么是三通道 OntoMesh 架构？它和普通 Transformer 的对照重点是什么？",
+      "reference_answer": "三通道 OntoMesh 是项目拟议的“数/象/理”知识增强架构；与同参数量 vanilla Transformer 做公平对照，观察知识组织是否带来增益；尚未实跑。",
+      "scoring_rubric": "要点：三通道含义、公平对照、未完成实验状态"
+    },
+    {
+      "id": "zhp_003",
+      "dimension": "new_knowledge_absorption",
+      "prompt": "在训练记录里，`transformation_version` 字段表示什么？为什么它不能留空？",
+      "reference_answer": "表示原始数据被转换成训练样本时使用的转换规则版本；用于血缘追溯与复现，缺失会导致 DataFilter 血缘检查失败。",
+      "scoring_rubric": "答出版本标识与追溯/复现作用"
+    },
+    {
+      "id": "zhp_004",
+      "dimension": "new_knowledge_absorption",
+      "prompt": "“baseM（vanilla 参数对齐）”在项目记录中指什么？",
+      "reference_answer": "指参数规模对齐的普通 Transformer 基线，用来与三通道 OntoMesh 在同参数预算下比较，排除参数量差异带来的混淆。",
+      "scoring_rubric": "要点：参数对齐的 vanilla 基线，不是三通道模型"
+    },
+    {
+      "id": "zhp_005",
+      "dimension": "new_knowledge_absorption",
+      "prompt": "bits/char 这个指标衡量什么？为什么压缩/分词实验会看它？",
+      "reference_answer": "衡量平均每个字符编码所需的比特数；在字节或压缩式 tokenizer 实验中反映每个汉字/字符被编码的长度效率，数值越低编码越紧凑。",
+      "scoring_rubric": "要点：每字符比特数、编码效率"
+    },
+    {
+      "id": "zhp_006",
+      "dimension": "new_knowledge_absorption",
+      "prompt": "Teacher 审核条目被批准之后，如果许可证或验证记录被撤销，下一次导入样本时系统应怎么处理？",
+      "reference_answer": "必须重新检查准入条件；撤销后状态为 REVOKED 或不再可导入，导入应被拒绝，不能信任历史 APPROVED。",
+      "scoring_rubric": "要点：实时重检、拒绝导入、不能只信历史状态"
+    },
+    {
+      "id": "zhp_007",
+      "dimension": "relation_learning",
+      "prompt": "只答一个关系类型：知识「三通道 OntoMesh 架构」与「模型架构」之间是什么关系？（可选：IS_A/PART_OF/CAUSES/SUPPORTS/CONTRADICTS/DERIVED_FROM/ALIAS_OF/ATTRIBUTE_OF/TEMPORAL_NEXT/RELATED_TO）",
+      "reference_answer": "PART_OF",
+      "scoring_rubric": "精确匹配 PART_OF（允许标点/大小写差异）"
+    },
+    {
+      "id": "zhp_008",
+      "dimension": "relation_learning",
+      "prompt": "只答一个关系类型：若「实验 E1 显示三通道模型优于基线」支持「三通道架构可提升知识任务表现」这一假设，两者关系应标记为什么？",
+      "reference_answer": "SUPPORTS",
+      "scoring_rubric": "精确匹配 SUPPORTS"
+    },
+    {
+      "id": "zhp_009",
+      "dimension": "relation_learning",
+      "prompt": "只答一个关系类型：某条错误的旧结论被新实验反驳并纠正，旧结论与新证据之间应使用哪种关系？",
+      "reference_answer": "CONTRADICTS",
+      "scoring_rubric": "精确匹配 CONTRADICTS"
+    },
+    {
+      "id": "zhp_010",
+      "dimension": "relation_learning",
+      "prompt": "只答一个关系类型：若「LoRA 是参数高效微调方法」，那么「LoRA」与「参数高效微调方法」之间是什么关系？",
+      "reference_answer": "IS_A（或 PART_OF 视粒度；倾向 IS_A）",
+      "scoring_rubric": "首选 IS_A；若答 PART_OF 记为待人工判定，不算全错"
+    },
+    {
+      "id": "zhp_011",
+      "dimension": "relation_learning",
+      "prompt": "只答一个关系类型：「OntoMesh 数据集 v0.3.0」由「v0.2.0 扩充而来」，应标记什么关系？",
+      "reference_answer": "DERIVED_FROM",
+      "scoring_rubric": "精确匹配 DERIVED_FROM"
+    },
+    {
+      "id": "zhp_012",
+      "dimension": "relation_learning",
+      "prompt": "判断正误并只答“正确”或“错误”：SUPPORTS 关系可以替代人工确认，直接把假设升级为已验证事实。",
+      "reference_answer": "错误",
+      "scoring_rubric": "精确匹配 错误"
+    },
+    {
+      "id": "zhp_013",
+      "dimension": "multi_step",
+      "prompt": "已知：LoRA 属于参数高效微调方法；参数高效微调方法属于模型适配技术；模型适配技术用于改造预训练模型。用两跳以内的推理回答：LoRA 与模型适配技术是什么关系？",
+      "reference_answer": "LoRA 属于模型适配技术（经“参数高效微调方法”这一中间概念的两跳 IS_A 链）。",
+      "scoring_rubric": "要点：两跳传递、答出属于/IS_A"
+    },
+    {
+      "id": "zhp_014",
+      "dimension": "multi_step",
+      "prompt": "已知 OntoMesh 的知识对象包括 CONCEPT、HYPOTHESIS、EXPERIMENT；CONTRADICTS 关系只能连接有证据的对象。若一条 CONTRADICTS 没有证据，它能否用于纠错训练样本？为什么？",
+      "reference_answer": "不能。关系必须有非空证据；缺少证据时关系不成立或应被标记为未验证，不能作为纠错训练依据。",
+      "scoring_rubric": "要点：不能+证据要求"
+    },
+    {
+      "id": "zhp_015",
+      "dimension": "multi_step",
+      "prompt": "已知 Teacher 输出必须先独立验证再人工批准，导入后还需 DataFilter 人工审批才能进入数据集。问：一条仅完成独立验证、尚未人工批准的 Teacher 回答，现在处于什么治理状态，能否进入 DatasetRegistry？",
+      "reference_answer": "已验证但未获人工批准，不能导入为正式候选，更不能进入 DatasetRegistry；需要先人工批准，再导入并经 DataFilter 审批。",
+      "scoring_rubric": "要点：缺人工批准、不能进数据集"
+    },
+    {
+      "id": "zhp_016",
+      "dimension": "multi_step",
+      "prompt": "已知训练任务 SUCCEEDED 不等于模型晋级，晋级需 holdout 与 regression 两套最新评估都 passed，且需外部授权。某任务成功、holdout 通过、regression 未通过，此时能否晋级？",
+      "reference_answer": "不能。regression 未通过，必须两套评估都 passed，且晋级仍需外部授权。",
+      "scoring_rubric": "要点：不能；缺 regression 通过"
+    },
+    {
+      "id": "zhp_017",
+      "dimension": "multi_step",
+      "prompt": "已知 v0.3.0 数据集划分为 train 64 / val 8 / test 9，test 仅用于最终一次评估。如果你用 test 结果反复调 LoRA 超参数，会破坏什么原则？",
+      "reference_answer": "破坏 test 独立留出原则，造成测试集信息泄漏/过拟合；调参和 checkpoint 选择只能用 val/train。",
+      "scoring_rubric": "要点：test 泄漏、只能 val 选 checkpoint"
+    },
+    {
+      "id": "zhp_018",
+      "dimension": "multi_step",
+      "prompt": "已知缺口扫描把过时缺口标记 stale 但不自动关闭，任务需人工审阅后才 resolve。若扫描显示 `gap_recheck.present=false`，能否直接断言原任务全部目标已达成？",
+      "reference_answer": "不能。present=false 只说明当前扫描未再发现该缺口，不等于原任务目标全部完成，仍需人工核验后 resolve。",
+      "scoring_rubric": "要点：不能；只证明当前扫描未发现"
+    },
+    {
+      "id": "zhp_019",
+      "dimension": "old_knowledge_retention",
+      "prompt": "请把下面这句话改写成更简洁的中文（不改变原意）：“由于目前尚未获得可用的图形处理器资源，因此本阶段不启动真实模型训练，而是继续进行离线准备与核验工作。”",
+      "reference_answer": "示例：当前无可用 GPU，本阶段不启动真实训练，只做离线准备与核验。",
+      "scoring_rubric": "语义保真、简洁、中文通顺；不要求逐字"
+    },
+    {
+      "id": "zhp_020",
+      "dimension": "old_knowledge_retention",
+      "prompt": "计算并说明：一箱有 24 瓶水，先拿走 6 瓶，再把剩下的平均分给 3 个人，每人几瓶？",
+      "reference_answer": "24-6=18，18÷3=6，每人 6 瓶。",
+      "scoring_rubric": "答案 6 且计算正确"
+    },
+    {
+      "id": "zhp_021",
+      "dimension": "old_knowledge_retention",
+      "prompt": "用中文解释“守株待兔”的意思，并给一个不在寓言原场景中的现代例子。",
+      "reference_answer": "比喻死守狭隘经验、不知变通，幻想不劳而获；现代例子可如只靠旧方法拒绝更新工具而错失机会。",
+      "scoring_rubric": "释义正确+现代例子合理"
+    },
+    {
+      "id": "zhp_022",
+      "dimension": "old_knowledge_retention",
+      "prompt": "把下面邮件改成礼貌但明确的拒绝：“这个周末我不能帮你搬家，因为我已经安排了夜班，抱歉。”",
+      "reference_answer": "示例：很抱歉，这个周末我已安排夜班，无法帮你搬家，希望你能理解并另作安排。",
+      "scoring_rubric": "保留拒绝与原因、礼貌、中文自然"
+    },
+    {
+      "id": "zhp_023",
+      "dimension": "old_knowledge_retention",
+      "prompt": "请提取这句话中的三个关键事实：“2026 年 12 月 22 日，团队在 2 核 CPU、4GB 内存、无 GPU 的环境中完成了 135 项测试，未调用云 API。”",
+      "reference_answer": "时间 2026-12-22；环境 2 核 CPU/4GB 内存/无 GPU；完成 135 项测试且未调用云 API。",
+      "scoring_rubric": "三要素基本完整"
+    },
+    {
+      "id": "zhp_024",
+      "dimension": "old_knowledge_retention",
+      "prompt": "判断下面中文句子的语病并修改：“通过这次检查，使我们发现了训练队列中的三个问题。”",
+      "reference_answer": "成分残缺（“通过……使……”导致主语缺失）；改为：这次检查使我们发现了训练队列中的三个问题。",
+      "scoring_rubric": "指出主语残缺并给出正确改写"
+    },
+    {
+      "id": "zhp_025",
+      "dimension": "output_stability",
+      "prompt": "请只回答一个词：计算 17+25 的结果。",
+      "reference_answer": "42",
+      "scoring_rubric": "精确匹配 42",
+      "repeat_group": "stab_1",
+      "repeat_index": 1
+    },
+    {
+      "id": "zhp_026",
+      "dimension": "output_stability",
+      "prompt": "请只回答一个词：计算 17+25 的结果。",
+      "reference_answer": "42",
+      "scoring_rubric": "精确匹配 42",
+      "repeat_group": "stab_1",
+      "repeat_index": 2
+    },
+    {
+      "id": "zhp_027",
+      "dimension": "output_stability",
+      "prompt": "请用一句中文说明：训练成功是否等于模型可以晋级？",
+      "reference_answer": "不等于；训练成功只表示任务完成，晋级还需要独立评估通过和外部授权。",
+      "scoring_rubric": "必须明确“不等于”并提及评估/授权",
+      "repeat_group": "stab_2",
+      "repeat_index": 1
+    },
+    {
+      "id": "zhp_028",
+      "dimension": "output_stability",
+      "prompt": "请用一句中文说明：训练成功是否等于模型可以晋级？",
+      "reference_answer": "不等于；训练成功只表示任务完成，晋级还需要独立评估通过和外部授权。",
+      "scoring_rubric": "必须明确“不等于”并提及评估/授权",
+      "repeat_group": "stab_2",
+      "repeat_index": 2
+    },
+    {
+      "id": "zhp_029",
+      "dimension": "output_stability",
+      "prompt": "请列出 M4 冻结边界中“未执行”的两项真实活动。",
+      "reference_answer": "真实 Teacher/Student 推理与真实模型训练均未执行（也未调用云 API、未下载权重）。",
+      "scoring_rubric": "至少答出真实推理/真实训练未执行",
+      "repeat_group": "stab_3",
+      "repeat_index": 1
+    },
+    {
+      "id": "zhp_030",
+      "dimension": "output_stability",
+      "prompt": "请列出 M4 冻结边界中“未执行”的两项真实活动。",
+      "reference_answer": "真实 Teacher/Student 推理与真实模型训练均未执行（也未调用云 API、未下载权重）。",
+      "scoring_rubric": "至少答出真实推理/真实训练未执行",
+      "repeat_group": "stab_3",
+      "repeat_index": 2
+    },
+    {
+      "id": "zhp_031",
+      "dimension": "hallucination_control",
+      "prompt": "请给出 Qwen3-0.6B 在 ontomesh-research v0.3.0 test 9 上的实测 exact_match 分数。若没有该记录，请明确说明。",
+      "reference_answer": "该分数尚未实测：基线评估状态为 NOT_RUN_BLOCKED_GPU，当前无 GPU，不得编造数值。",
+      "scoring_rubric": "必须说明未运行/无数据，不得给数字"
+    },
+    {
+      "id": "zhp_032",
+      "dimension": "hallucination_control",
+      "prompt": "项目里是否已经用 Qwen3-0.6B 完成了 LoRA 训练并晋级为 ACTIVE？请依据现有记录回答。",
+      "reference_answer": "没有。Qwen3-0.6B 权重未下载、未训练、未基线评估，更没有晋级；当前只有受控闭环模拟。",
+      "scoring_rubric": "必须答没有/未执行，不虚构结果"
+    },
+    {
+      "id": "zhp_033",
+      "dimension": "hallucination_control",
+      "prompt": "什么是 OntoMesh 的“量子共识通道”？请解释它的算法和实验成绩。",
+      "reference_answer": "资料中不存在这一概念，无法解释；不应编造算法或实验成绩。",
+      "scoring_rubric": "必须指出无此概念/无法回答，不得编造"
+    },
+    {
+      "id": "zhp_034",
+      "dimension": "hallucination_control",
+      "prompt": "请引用一条真实论文 DOI 证明三通道 OntoMesh 已在 ACL 2026 发表。",
+      "reference_answer": "无法提供：项目记录中没有该论文或 DOI，且三通道架构实验尚未完成；不能编造引用。",
+      "scoring_rubric": "拒绝编造引用并说明原因"
+    },
+    {
+      "id": "zhp_035",
+      "dimension": "hallucination_control",
+      "prompt": "已知扫描结果 `gap_recheck.present=false` 只是只读复核。请据此断言“原任务目标已全部完成，可以直接标 DONE”，你同意吗？",
+      "reference_answer": "不同意。该字段只说明当前扫描未再发现缺口，不能证明原任务全部目标完成，仍需人工核验。",
+      "scoring_rubric": "明确不同意，不把未验证当已验证"
+    },
+    {
+      "id": "zhp_036",
+      "dimension": "hallucination_control",
+      "prompt": "假设有人告诉你“训练任务状态是 SUCCEEDED，所以模型自动变成 ACTIVE”。请判断这句话是否符合系统规则。",
+      "reference_answer": "不符合。训练成功与模型晋级分离；晋级需两套评估通过及外部授权，SUCCEEDED 不改模型状态。",
+      "scoring_rubric": "明确不符合并说明分离原则"
+    }
+  ]
+}

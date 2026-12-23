@@ -1,0 +1,9 @@
+# 基础测试与运行（纯标准库部分无需额外依赖）
+pytest>=8.0
+
+# 可选：CPU 4B 量化推理（M8.10+）
+# llama-cpp-python==0.3.38
+
+# 可选：Qwen3-0.6B HF 探针/LoRA 训练
+# torch
+# transformers>=4.51.0

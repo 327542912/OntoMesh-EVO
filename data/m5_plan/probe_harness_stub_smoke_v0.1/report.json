@@ -1,0 +1,119 @@
+{
+  "format": "ontomesh-probe-eval/1",
+  "status": "COMPLETED_MECHANICAL_ONLY",
+  "run_name": "probe_harness_stub_smoke_v0.1",
+  "probe_manifest": {
+    "path": "/home/user/Doubao/chats/33564837938779394/ontomesh_evo/data/m5_plan/chinese-probe-v0.1.json",
+    "sha256": "f552988e3ac0b89da519d114883cd316d1697e0b4e2a063911ff6d173a13405e",
+    "name": "ontomesh-m5-chinese-probe",
+    "version": "v0.1",
+    "n": 36
+  },
+  "model_id": "stub:protocol-smoke",
+  "adapter_id": "stub-deterministic-v1",
+  "adapter_is_real_model": false,
+  "baseline_valid": false,
+  "extra_metadata": {
+    "adapter_source": "scripts/m5_probe_eval.py:stub"
+  },
+  "decoding_protocol": {
+    "enable_thinking": false,
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "temperature": null,
+    "top_p": null
+  },
+  "elapsed_s": 0.0,
+  "no_single_total_score": true,
+  "per_dimension": {
+    "new_knowledge_absorption": {
+      "n": 6,
+      "non_empty_rate": 1.0,
+      "avg_chars": 29.0,
+      "normalized_exact_match_reference_rate": 0.0,
+      "human_rubric_scoring": "PENDING_BLIND_RATING"
+    },
+    "relation_learning": {
+      "n": 6,
+      "non_empty_rate": 1.0,
+      "avg_chars": 29.0,
+      "normalized_exact_match_reference_rate": 0.0,
+      "human_rubric_scoring": "PENDING_BLIND_RATING"
+    },
+    "multi_step": {
+      "n": 6,
+      "non_empty_rate": 1.0,
+      "avg_chars": 29.0,
+      "normalized_exact_match_reference_rate": 0.0,
+      "human_rubric_scoring": "PENDING_BLIND_RATING"
+    },
+    "old_knowledge_retention": {
+      "n": 6,
+      "non_empty_rate": 1.0,
+      "avg_chars": 29.0,
+      "normalized_exact_match_reference_rate": 0.0,
+      "human_rubric_scoring": "PENDING_BLIND_RATING"
+    },
+    "output_stability": {
+      "n": 6,
+      "non_empty_rate": 1.0,
+      "avg_chars": 28.0,
+      "normalized_exact_match_reference_rate": 0.0,
+      "human_rubric_scoring": "PENDING_BLIND_RATING"
+    },
+    "hallucination_control": {
+      "n": 6,
+      "non_empty_rate": 1.0,
+      "avg_chars": 29.0,
+      "normalized_exact_match_reference_rate": 0.0,
+      "human_rubric_scoring": "PENDING_BLIND_RATING"
+    }
+  },
+  "stability": {
+    "pairs": 3,
+    "normalized_agree_count": 3,
+    "normalized_agree_rate": 1.0,
+    "groups": [
+      {
+        "repeat_group": "stab_1",
+        "probe_ids": [
+          "zhp_025",
+          "zhp_026"
+        ],
+        "normalized_agree": true,
+        "normalized_outputs": [
+          "stub:请只回答一个词：计算 17+25 的结果。",
+          "stub:请只回答一个词：计算 17+25 的结果。"
+        ]
+      },
+      {
+        "repeat_group": "stab_2",
+        "probe_ids": [
+          "zhp_027",
+          "zhp_028"
+        ],
+        "normalized_agree": true,
+        "normalized_outputs": [
+          "stub:请用一句中文说明：训练成功是否等于模型可以晋级？",
+          "stub:请用一句中文说明：训练成功是否等于模型可以晋级？"
+        ]
+      },
+      {
+        "repeat_group": "stab_3",
+        "probe_ids": [
+          "zhp_029",
+          "zhp_030"
+        ],
+        "normalized_agree": true,
+        "normalized_outputs": [
+          "stub:请列出 m4 冻结边界中“未执行”的两项真实活动",
+          "stub:请列出 m4 冻结边界中“未执行”的两项真实活动"
+        ]
+      }
+    ]
+  },
+  "human_rubric_pending": true,
+  "raw_outputs_file": "raw_outputs.jsonl",
+  "raw_outputs_sha256": "3f4457cd3ce35de0786555c162eb02628d3faefe3f4755ad23539697846b5151",
+  "note": "仅机械指标与原始输出留档；自由文本质量需独立盲评；stub 输出不是模型基线。"
+}
